@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TWBF6D3Q');</script>
+<!-- End Google Tag Manager -->
+
+<!--
+  ============================================================
+  THE MAHJONG ARCHIVE - VARIANT PAGE TEMPLATE (Academy style)
+  ============================================================
+  To create a new variant page from this file, change:
+    1. <title> text
+    2. The VARIANT THEME block in :root  (two hex values + nothing else)
+    3. .hero ghost kanji + kicker + h1 + sub + chips
+    4. The "on" class in the nav dropdown (marks the current variant)
+    5. Content inside each numbered section (structure stays identical)
+  Section order (fixed for all nine variants):
+    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
+    05 Setup - 06 The turn & the calls - 07 Scoring
+    08 Fan/yaku catalog - 09 The full game
+  Components available anywhere:
+    .snap (key/value grid) - .rail (numbered quick-start)
+    .rows/.r (definition rows) - .codebar (felt formula strip)
+    .note.red / .note.green (tinted callouts, no side stripes)
+    .cat/.y + .pill (catalog rows with value pills)
+  ============================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Play Vietnamese Mahjong | The Mahjong Archive</title>
+<meta name="description" content="Learn Vietnamese Mahjong: phán and mủn scoring, Emperor and Empress bonus tiles, and joker rules, sourced and explained for new players.">
+<link rel="canonical" href="https://mahjongarchive.com/variant-vietnamese.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Play Vietnamese Mahjong | The Mahjong Archive">
+<meta property="og:description" content="Learn Vietnamese Mahjong: phán and mủn scoring, Emperor and Empress bonus tiles, and joker rules, sourced and explained for new players.">
+<meta property="og:url" content="https://mahjongarchive.com/variant-vietnamese.html">
+<meta property="og:site_name" content="The Mahjong Archive">
+<meta property="og:image" content="https://mahjongarchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Play Vietnamese Mahjong | The Mahjong Archive">
+<meta name="twitter:description" content="Learn Vietnamese Mahjong: phán and mủn scoring, Emperor and Empress bonus tiles, and joker rules, sourced and explained for new players.">
+<meta name="twitter:image" content="https://mahjongarchive.com/og-image.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --felt:#0c3b2e; --felt-deep:#082a21; --ivory:#efe7d4; --paper:#fcf9f1;
+    --ink:#1d1a15; --ink-soft:#5b554a; --cream:#f3ecdb; --cream-soft:#d8c79b; --cream-kicker:#cbb98a;
+    --hatsu:#1f7a4d; --pin:#1f5c8c; --gold:#bd8e2a; --chun:#c0341f;
+    --line:rgba(29,26,21,0.14); --line-strong:rgba(29,26,21,0.28);
+    /* ============ VARIANT THEME (change these two) ============ */
+    --vp:#F7A101;   /* primary: Vietnamese amber-orange */
+    --va:#D3241C;   /* accent:  Vietnamese red */
+    /* ========================================================== */
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
+
+  /* ---- NAV (shared with site) ---- */
+  nav{ position:absolute; top:0; left:0; right:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:26px 46px; }
+  .wordmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--cream); letter-spacing:0.02em; }
+  .wordmark a{ color:var(--cream); text-decoration:none; }
+  .nav-links{ display:flex; gap:28px; list-style:none; align-items:center; }
+  .nav-links a{ color:var(--cream-kicker); text-decoration:none; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; }
+  .nav-cta{ background:var(--gold); color:var(--felt-deep) !important; padding:9px 18px; border-radius:3px;
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px !important; }
+  .nav-links li{ position:relative; }
+  .drop{ position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--paper);
+    border-radius:10px; padding:8px; min-width:220px; box-shadow:0 26px 44px -18px rgba(0,0,0,0.5);
+    opacity:0; visibility:hidden; transition:opacity 0.18s; z-index:40; }
+  .drop::before{ content:""; position:absolute; top:-10px; left:0; right:0; height:10px; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop{ opacity:1; visibility:visible; }
+  .drop a{ display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:6px; color:var(--ink);
+    font-family:"Bricolage Grotesque"; font-weight:600; font-size:12.5px; text-transform:none; letter-spacing:0.01em; }
+  .drop a:hover{ background:rgba(12,59,46,0.06); }
+  .drop a.on{ background:rgba(12,59,46,0.08); }
+  .drop .dk{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; width:18px; text-align:center; flex-shrink:0; }
+  .nav-toggle{ display:none; background:none; border:1px solid rgba(243,236,219,0.35); color:var(--cream);
+    font-size:17px; line-height:1; padding:7px 12px; border-radius:6px; cursor:pointer; }
+  .mobile-menu{ display:none; position:absolute; top:74px; left:14px; right:14px; z-index:60; background:var(--paper);
+    border-radius:12px; padding:12px; box-shadow:0 30px 54px -20px rgba(0,0,0,0.55); }
+  .mobile-menu.open{ display:block; }
+  .mm-group summary{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--ink);
+    cursor:pointer; padding:10px 8px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .mm-group summary::-webkit-details-marker{ display:none; }
+  .mm-group summary::after{ content:"\25BE"; color:var(--ink-soft); }
+  .mm-group[open] summary::after{ content:"\25B4"; }
+  .mm-list{ display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:2px 0 10px; }
+  .mm-list a{ display:flex; gap:9px; align-items:center; padding:9px 8px; border-radius:6px; text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:600; font-size:12px; }
+  .mm-list .dk{ font-weight:800; font-size:14px; width:16px; text-align:center; flex-shrink:0; }
+  .mm-link{ display:block; padding:12px 8px; border-top:1px solid rgba(29,26,21,0.1); text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; }
+  .mm-cta{ display:block; margin-top:10px; text-align:center; background:var(--gold); color:var(--felt-deep);
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.03em; padding:13px; border-radius:6px; text-decoration:none; }
+
+  /* ---- HERO ---- */
+  .hero{
+    position:relative; overflow:hidden; text-align:center; padding:150px 24px 84px;
+    background:
+      radial-gradient(ellipse 900px 520px at 50% 0%, color-mix(in srgb, var(--vp) 34%, transparent), transparent 62%),
+      radial-gradient(circle at 50% 70%, var(--felt) 0%, var(--felt-deep) 82%);
+  }
+  .hero .ghost{
+    position:absolute; top:-30px; right:-10px; font-family:"Bricolage Grotesque"; font-weight:800;
+    font-size:min(30vw,300px); color:rgba(243,236,219,0.06); line-height:1; pointer-events:none; user-select:none;
+  }
+  .hero .kicker{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:11.5px; letter-spacing:0.3em;
+    text-transform:uppercase; color:var(--cream-kicker); margin-bottom:18px; position:relative; }
+  .hero h1{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(38px,6.4vw,72px); color:var(--cream);
+    line-height:1; letter-spacing:-0.015em; position:relative; }
+  .hero .sub{ margin-top:14px; font-family:"Bricolage Grotesque"; font-weight:600; font-size:clamp(13px,1.8vw,17px);
+    color:var(--cream-soft); position:relative; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:28px; position:relative; }
+  .chip{ font-family:"Spline Sans Mono", monospace; font-size:11.5px; background:rgba(243,236,219,0.12);
+    color:var(--cream-soft); border-radius:100px; padding:7px 14px; }
+  .chip b{ color:var(--cream); font-weight:600; }
+
+  /* ---- SECTION BANDS ---- */
+  .band{ padding:74px 46px; }
+  .on-paper{ background:var(--paper); }
+  .on-ivory{ background:var(--ivory); }
+  .band-inner{ max-width:880px; margin:0 auto; }
+  .sect-kicker{ font-family:"Spline Sans Mono", monospace; font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--vp); margin-bottom:12px; }
+  .band h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; margin-bottom:22px; }
+  .band h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; margin:22px 0 10px;
+    padding-bottom:6px; border-bottom:2px solid var(--va); display:inline-block; }
+  .band p{ font-size:13.5px; line-height:1.65; color:var(--ink-soft); margin-bottom:12px; }
+  .band p b{ color:var(--ink); }
+
+  /* ---- SNAPSHOT ---- */
+  .snap{ display:grid; grid-template-columns:150px 1fr; border-top:1px solid var(--line-strong); }
+  .snap>div{ padding:11px 10px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.5; }
+  .snap>div:nth-child(odd){ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--vp); padding-top:13px; }
+
+  /* ---- PLAY NOW RAIL ---- */
+  .rail{ background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:22px 26px; }
+  .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
+    text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
+  .rail ol{ list-style:none; counter-reset:pn; }
+  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li b{ color:var(--ink); }
+  .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
+    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+
+  /* ---- DEFINITION ROWS ---- */
+  .rows{ border-top:1px solid var(--line-strong); }
+  .rows .r{ display:grid; grid-template-columns:178px 1fr; gap:12px; padding:10px 4px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rows .r b{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .rows .r span b{ font-family:"Inter"; font-weight:600; }
+
+  /* ---- CODEBAR ---- */
+  .codebar{ background:var(--felt); color:var(--cream-soft); font-family:"Spline Sans Mono", monospace;
+    font-size:11.5px; border-radius:8px; padding:11px 14px; text-align:center; margin:16px 0; }
+  .codebar b{ color:#fff; font-weight:600; }
+
+  /* ---- DIAGRAM (ported from chapter source) ---- */
+  .diagram{ background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0; text-align:center; }
+  .diagram svg{ max-width:100%; height:auto; }
+  .diagram .cap{ font-size:12px; color:var(--ink-soft); margin-top:10px; text-align:left; line-height:1.5; }
+  .diagram .cap b{ color:var(--ink); }
+
+  /* ---- TILE FACES (ported from chapter source) ---- */
+  .tile{ display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:30px; padding:0 5px; border-radius:5px;
+    background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
+    font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
+  .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
+  .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
+  .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
+  .tile.aka{ color:var(--chun); background:linear-gradient(#fff,#fbe4df); border-color:var(--chun); }
+  .tile.flw{ color:var(--gold); }
+  .tile.jkrb{ color:var(--pin); font-weight:800; font-size:10.5px; letter-spacing:-0.02em; }
+  .tile.jkrr{ color:var(--chun); font-weight:800; font-size:10.5px; letter-spacing:-0.02em; }
+  .tile.king{ color:#8a6510; font-weight:800; font-size:14px; }
+  .tile.side{ transform:rotate(-90deg); margin:0 7px; }
+  .tile.stacked{ flex-direction:column; gap:0; min-width:28px; height:36px; padding:3px 4px; }
+  .tile.stacked .rk{ font-family:"Spline Sans Mono",monospace; font-weight:700; font-size:13px; line-height:1; }
+  .tile.stacked .sym{ font-size:11px; line-height:1; margin-top:1px; display:flex; align-items:center; justify-content:center; height:12px; }
+  .tile.man.stacked .sym{ font-size:10px; }
+  .tile.bam.stacked .sym{ letter-spacing:-1.5px; }
+  .tile.bam.stacked .sym .bar{ display:block; width:3px; height:11px; background:var(--hatsu); border-radius:1.5px; }
+  .tile, .tile.cjk{ min-width:28px; height:36px; }
+  .tile.cjk{ display:inline-flex; align-items:center; justify-content:center; }
+  .suitrow{ display:flex; align-items:center; gap:14px; margin:8px 0; padding:8px 10px; background:var(--paper); border:1px solid var(--line); border-radius:10px; }
+  .suitlabel{ flex:none; width:104px; font-size:12px; line-height:1.3; color:var(--ink); }
+  .suitlabel b{ font-family:"Bricolage Grotesque"; font-size:13px; }
+  .suitlabel .cjk{ font-size:14px; }
+  .suitstrip{ display:flex; flex-wrap:wrap; gap:4px; }
+  .tilegrid{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .tcell{ background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 6px 6px; text-align:center; width:78px; }
+  .tcell .tile{ display:flex; margin:0 auto 4px; }
+  .tcell .lbl{ font-size:9.5px; color:var(--ink-soft); line-height:1.2; }
+  .suitblock{ display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+  @media (max-width:560px){ .suitrow{ flex-direction:column; align-items:flex-start; gap:6px; } .suitlabel{ width:auto; } }
+
+  /* ---- NOTES (tinted cards, no side stripes) ---- */
+  .note{ border-radius:8px; padding:12px 15px; font-size:12.5px; line-height:1.55; margin:12px 0; color:var(--ink-soft); }
+  .note.example{ background:rgba(0,0,0,0.03); border:1px solid var(--line); padding:16px 18px; }
+  .note.example .ex-label{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--vp); font-weight:700; display:block; margin-bottom:8px; }
+  .note.example .ex-hand{ font-family:"Spline Sans Mono", monospace; font-size:15px; letter-spacing:0.02em; color:var(--ink); line-height:1.9; }
+  .note.example .ex-hand .grp{ display:inline-block; padding:2px 7px; margin:2px 3px 2px 0; border-radius:5px; background:var(--paper, #fff); border:1px solid var(--line-strong); }
+  .note.example .ex-note{ margin-top:10px; font-size:12.5px; color:var(--ink-soft); font-family:"Inter",sans-serif; letter-spacing:0; }
+  .note b:first-child{ display:block; font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+  .note.red{ background:rgba(192,52,31,0.07); }
+  .note.red b:first-child{ color:var(--chun); }
+  .note.green{ background:rgba(31,122,77,0.08); }
+  .note.green b:first-child{ color:var(--hatsu); }
+
+  /* ---- CATALOG + PILLS ---- */
+  .legend{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-bottom:10px; letter-spacing:0.02em; }
+  .cat{ border-top:1px solid var(--line-strong); }
+  .cat .y{ display:grid; grid-template-columns:212px 1fr 52px; gap:10px; align-items:start; padding:9px 4px;
+    border-bottom:1px solid var(--line); font-size:12.5px; line-height:1.5; color:var(--ink-soft); }
+  .cat .y .nm{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .cat .y .nm .jp{ font-weight:600; color:var(--ink-soft); font-size:11px; margin-left:5px; }
+  .pill{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; letter-spacing:0.02em;
+    color:#fff; border-radius:6px; padding:5px 0; text-align:center; }
+  .pill.f1{ background:var(--hatsu); } .pill.f2{ background:var(--pin); } .pill.f3{ background:var(--gold); }
+  .pill.f4{ background:#7a4d1f; } .pill.f5{ background:var(--ink); } .pill.max{ background:var(--chun); }
+
+  .rule{ font-family:"Spline Sans Mono", monospace; font-size:10px; letter-spacing:0.05em; color:var(--gold); vertical-align:1px; }
+  .src{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-top:16px; line-height:1.6; }
+
+  /* ---- CROSSLINK + FOOTER ---- */
+  .crosslink{ background:var(--ivory); padding:56px 46px; text-align:center; border-top:1px solid var(--line); }
+  .crosslink p{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:17px; margin-bottom:12px; color:var(--ink); }
+  .crosslink a{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.03em;
+    text-transform:uppercase; color:var(--hatsu); text-decoration:none; margin:0 14px; }
+
+  .srcband{ background:var(--paper); padding:34px 46px; border-top:1px solid var(--line); text-align:center; }
+  .srcband p{ font-family:"Spline Sans Mono", monospace; font-size:12px; color:var(--ink-soft); letter-spacing:0.01em; max-width:640px; margin:0 auto; line-height:1.6; }
+
+  .fbband{ background:var(--felt); padding:52px 46px; }
+  .fbband .fb-inner{ max-width:520px; margin:0 auto; }
+  .fbband h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:20px; color:var(--cream); text-align:center; margin:0 0 6px; }
+  .fbband .fb-sub{ font-family:"Inter",sans-serif; font-size:13px; color:var(--cream-soft); text-align:center; margin:0 0 26px; opacity:0.85; }
+  .fbband label{ display:block; font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--cream-kicker); margin:16px 0 6px; }
+  .fbband input, .fbband textarea{ width:100%; box-sizing:border-box; padding:10px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.06); color:var(--cream); font-family:"Inter",sans-serif; font-size:14px; }
+  .fbband input:focus, .fbband textarea:focus{ outline:none; border-color:var(--cream-soft); }
+  .fbband input[readonly]{ opacity:0.65; }
+  .fbband textarea{ min-height:110px; resize:vertical; }
+  .fbband button{ margin-top:20px; width:100%; padding:12px; border-radius:6px; border:none; background:var(--hatsu); color:#fff; font-family:"Bricolage Grotesque"; font-weight:800; font-size:14px; letter-spacing:0.02em; cursor:pointer; }
+  .fbband button:hover{ opacity:0.92; }
+  .fbband .fb-hp{ position:absolute; left:-9999px; top:-9999px; }
+  footer{ background:var(--felt-deep); padding:34px 46px; }
+  .ftop{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-bottom:18px; margin-bottom:14px; border-bottom:1px solid rgba(243,236,219,0.12); }
+  .flinks{ display:flex; gap:22px; flex-wrap:wrap; list-style:none; }
+  .flinks a{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--cream-kicker); text-decoration:none; }
+  .flinks a:hover{ color:var(--cream); }
+  footer .fmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--cream); }
+  footer p{ font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--cream-kicker); letter-spacing:0.06em; }
+  /* ---- FAQ ---- */
+  .faq-band{ background:var(--paper); padding:100px 46px; }
+  .faq-head{ max-width:760px; margin:0 auto 40px; text-align:center; }
+  .faq-head h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; }
+  .faq-list{ max-width:820px; margin:0 auto; border-top:1px solid rgba(29,26,21,0.15); }
+  .faq-item{ border-bottom:1px solid rgba(29,26,21,0.15); }
+  .faq-item summary{ list-style:none; cursor:pointer; padding:22px 4px; display:flex; justify-content:space-between;
+    align-items:center; gap:16px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:15.5px; color:var(--ink); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"\002B"; font-size:22px; color:var(--ink-soft); flex-shrink:0; font-weight:400; }
+  .faq-item[open] summary::after{ content:"\2212"; }
+  .faq-item p{ padding:0 4px 22px; font-size:13.5px; line-height:1.7; color:var(--ink-soft); max-width:720px; }
+
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .band{ padding:56px 20px; }
+    .snap{ grid-template-columns:112px 1fr; }
+    .rows .r{ grid-template-columns:1fr; gap:3px; }
+    .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
+    .cat .y .nm{ grid-column:1; grid-row:1; }
+    .cat .y .ds{ grid-column:1; grid-row:2; }
+    .cat .y .pill{ grid-column:2; grid-row:1 / 3; align-self:center; min-width:40px; }
+    .hero{ padding:130px 18px 64px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mahjongarchive.com/#organization",
+      "name": "The Mahjong Archive",
+      "url": "https://mahjongarchive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mahjongarchive.com/og-image.png"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://mahjongarchive.com/variant-vietnamese.html#article",
+      "headline": "How to Play Vietnamese Mahjong",
+      "description": "Learn Vietnamese Mahjong: phán and mủn scoring, Emperor and Empress bonus tiles, and joker rules, sourced and explained for new players.",
+      "url": "https://mahjongarchive.com/variant-vietnamese.html",
+      "mainEntityOfPage": "https://mahjongarchive.com/variant-vietnamese.html",
+      "datePublished": "2026-07-15",
+      "dateModified": "2026-07-15",
+      "author": {
+        "@type": "Organization",
+        "name": "The Mahjong Archive Editorial Team"
+      },
+      "publisher": {
+        "@id": "https://mahjongarchive.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mahjongarchive.com/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Vietnamese",
+          "item": "https://mahjongarchive.com/variant-vietnamese.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWBF6D3Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<nav>
+  <div class="wordmark"><a href="index.html">THE MAHJONG ARCHIVE</a></div>
+  <ul class="nav-links">
+    <li class="has-drop">
+      <a href="index.html#variants">Variants &#9662;</a>
+      <div class="drop">
+        <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Japanese Riichi</a>
+        <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Japanese Sanma</a>
+        <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+        <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+        <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR / Official</a>
+        <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+        <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+        <a class="on" href="#"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+        <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+      </div>
+    </li>
+    <li><a href="fundamentals.html">Fundamentals</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="tiles.html">Tiles</a></li>
+    <li><a href="book.html" class="nav-cta">Preorder the Book</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <details class="mm-group" open>
+    <summary>Variants</summary>
+    <div class="mm-list">
+      <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Riichi</a>
+      <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Sanma</a>
+      <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+      <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+      <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR</a>
+      <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+      <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+      <a class="on" href="#"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+      <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+    </div>
+  </details>
+  <a class="mm-link" href="fundamentals.html">Fundamentals</a>
+  <a class="mm-link" href="book.html">Book</a>
+  <a class="mm-link" href="tiles.html">Tiles</a>
+  <a class="mm-cta" href="book.html">Preorder the Book</a>
+</div>
+
+<section class="hero">
+  <div class="ghost">越</div>
+  <div class="kicker">How to Setup and Play</div>
+  <h1>Vietnamese Mahjong</h1>
+  <div class="sub">4-Player &#183; Split-Function Jokers &#183; Chaotic, High-Ceiling Hands</div>
+  <div class="chips">
+    <span class="chip"><b>4</b> players</span>
+    <span class="chip"><b>160</b> tiles</span>
+    <span class="chip"><b>13</b>-tile hand</span>
+    <span class="chip">win gate: <b>none</b></span>
+    <span class="chip">difficulty <b>5/5</b></span>
+  </div>
+</section>
+
+<!-- 01 SNAPSHOT -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">01 &#183; Snapshot</div>
+    <h2>The whole game at a glance</h2>
+    <div class="snap">
+      <div>Players</div><div>4 &#183; East / South / West / North &#183; play runs counterclockwise (3-, 5-, and 6-player variations exist &#8211; Section 09)</div>
+      <div>Tiles</div><div>160: 108 number + 28 honours + 16 flowers (seasons, flowers, emperors, empresses) + 8 jokers (4 blue + 4 red)</div>
+      <div>Hand</div><div>13 tiles (dealer 14 before discarding) &#183; 4 groups + 1 pair, or seven pairs, or a special hand</div>
+      <div>Win gate</div><div>None. Any complete hand wins. A hand with no scoring patterns (a Mosquito Hand) still wins for 1 point.</div>
+      <div>Rounds</div><div>4 rounds (East / South / West / North) &#183; at least 16 hands, more with each dealer repeat</div>
+      <div>Scoring</div><div>Phán doubling ladder that caps into mủn &#183; running bank, everyone starts with 300 points</div>
+      <div>Signature</div><div>The two-color joker suite: eight distinct jokers, each covering a defined slice of the tile set, played inside your hand or set aside for bonus phán</div>
+    </div>
+    <p class="muted">Best for experienced players who already know a Chinese-style variant and want the richest scoring and joker play in the book.</p>
+  </div>
+</section>
+
+<!-- 02 PLAY NOW -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">02 &#183; Play Now</div>
+    <h2>The 60-second on-ramp</h2>
+    <div class="rail">
+      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <ol>
+        <li>Four players: East, South, West, North. East is dealer and goes first; play runs counterclockwise.</li>
+        <li>Use the full 160-tile classic set: three number suits (dots, bamboo, characters, 1&#8211;9), winds and dragons, 16 flowers, and 8 jokers. Set flowers aside as bonus tiles; jokers may be played inside your hand.</li>
+        <li>Each player builds a wall 20 stacks long, 2 high, pushed into a pinwheel. The dealer rolls three dice to break it.</li>
+        <li>Deal: dealer takes 14, everyone else 13. Reveal any flowers (and any jokers you like) and replace them from the back end of the wall before play.</li>
+        <li>On your turn, draw, then discard. Claim a discard to chow (from your left only), pung, or kong (any player). A joker can stand in for the tiles it covers.</li>
+        <li>Win with four groups + a pair (or seven pairs). There is no minimum: even a hand worth zero points wins. The winner is paid by all three opponents; if the dealer wins, the dealer stays on.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TILES -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">03 &#183; Tiles</div>
+    <h2>What's on the table</h2>
+    <p>Vietnamese uses the full three-suit, honour-tile base, then adds two layers most variants don't carry together: a 16-tile flower group split into four quartets, and a two-color joker suite. The classic set is 160 tiles &#8211; sixteen more than a standard Chinese set.</p>
+    <div class="note gold"><b>Văn vs. Vạn &#8211; not a duplicate</b> These look nearly identical but are two distinct Vietnamese words, distinguished only by tone mark (ă vs. ạ): Văn names the dot suit (from 文, "coin" &#8211; dots historically represented strings of cash), while Vạn names the character suit (from 萬, "ten-thousand/myriad" &#8211; the standard term across Chinese-derived mahjong). The resemblance is coincidental.</div>
+    <div class="rows">
+      <div class="r"><b>Suits &#183; 108</b><span>Characters/Vạn (萬), dots/Văn (筒), bamboo/Sách (索). 1&#8211;9, four copies each.</span></div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Characters (Vạn)</b><br><span class="cjk">萬</span> &#183; &#215;4 each</div>
+        <div class="suitstrip">
+          <span class="tile man stacked"><span class="rk">1</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">2</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">3</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">4</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">5</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">6</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">7</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">8</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">9</span><span class="cjk sym">萬</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Dots (Văn)</b><br><span class="cjk">筒</span> &#183; &#215;4 each</div>
+        <div class="suitstrip">
+          <span class="tile dot stacked"><span class="rk">1</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">2</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">4</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">6</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">7</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">8</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">9</span><span class="sym">&#9679;</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Bamboo (Sách)</b><br><span class="cjk">索</span> &#183; &#215;4 each</div>
+        <div class="suitstrip">
+          <span class="tile bam stacked"><span class="rk">1</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">2</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">3</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">4</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">5</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">6</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">7</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">8</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">9</span><span class="sym"><span class="bar"></span></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. A set of a dragon, your seat wind, or the round wind scores.</span></div>
+    </div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green &#215;4</div></div>
+      <div class="tcell"><span class="tile wht">白</span><div class="lbl">White &#215;4</div></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Flowers &#183; 16</b><span>Four quartets, one copy each: seasons (春夏秋冬), flowers (梅蘭竹菊), Emperors (皇, Hoàng), Empresses (后, Hậu). Never held to build groups: set aside on draw, replaced immediately. A flower matching your seat wind is a seat flower and scores.</span></div>
+    </div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile flw cjk">春</span><div class="lbl">Season 1</div></div>
+      <div class="tcell"><span class="tile flw cjk">夏</span><div class="lbl">Season 2</div></div>
+      <div class="tcell"><span class="tile flw cjk">秋</span><div class="lbl">Season 3</div></div>
+      <div class="tcell"><span class="tile flw cjk">冬</span><div class="lbl">Season 4</div></div>
+      <div class="tcell"><span class="tile flw cjk">梅</span><div class="lbl">Flower 1</div></div>
+      <div class="tcell"><span class="tile flw cjk">蘭</span><div class="lbl">Flower 2</div></div>
+      <div class="tcell"><span class="tile flw cjk">竹</span><div class="lbl">Flower 3</div></div>
+      <div class="tcell"><span class="tile flw cjk">菊</span><div class="lbl">Flower 4</div></div>
+      <div class="tcell"><span class="tile king">皇1</span><div class="lbl">Emperor 1 (Hoàng)</div></div>
+      <div class="tcell"><span class="tile king">皇2</span><div class="lbl">Emperor 2</div></div>
+      <div class="tcell"><span class="tile king">皇3</span><div class="lbl">Emperor 3</div></div>
+      <div class="tcell"><span class="tile king">皇4</span><div class="lbl">Emperor 4</div></div>
+      <div class="tcell"><span class="tile king">后1</span><div class="lbl">Empress 1 (Hậu)</div></div>
+      <div class="tcell"><span class="tile king">后2</span><div class="lbl">Empress 2</div></div>
+      <div class="tcell"><span class="tile king">后3</span><div class="lbl">Empress 3</div></div>
+      <div class="tcell"><span class="tile king">后4</span><div class="lbl">Empress 4</div></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Jokers (Khung) &#183; 8</b><span>Eight unique jokers in two colors. Each covers a defined subset of tiles &#8211; played inside your hand in place of any tile it covers, or (in some cases) set aside as a bonus tile for phán. A different mechanic from the Malaysian fei and the American joker; do not assume the rules transfer.</span></div>
+    </div>
+    <h4 style="margin:10px 0 4px; font-family:'Bricolage Grotesque'; font-size:14px;">Blue jokers (Khung Xanh)</h4>
+    <div class="tilegrid" style="grid-template-columns:repeat(4,minmax(64px,1fr)); max-width:300px;">
+      <div class="tcell"><span class="tile jkrb">ANY</span><div class="lbl">Anything &#183; Tổng<br>(any number/honour)</div></div>
+      <div class="tcell"><span class="tile jkrb">DOT</span><div class="lbl">Dot &#183; Thùng<br>(any dot)</div></div>
+      <div class="tcell"><span class="tile jkrb">BAM</span><div class="lbl">Bamboo &#183; Soọc<br>(any bamboo)</div></div>
+      <div class="tcell"><span class="tile jkrb">CHR</span><div class="lbl">Character &#183; Màn<br>(any character)</div></div>
+    </div>
+    <h4 style="margin:10px 0 4px; font-family:'Bricolage Grotesque'; font-size:14px;">Red jokers (Khung Đỏ)</h4>
+    <div class="tilegrid" style="grid-template-columns:repeat(4,minmax(64px,1fr)); max-width:300px;">
+      <div class="tcell"><span class="tile jkrr">FLR</span><div class="lbl">Flower Joker &#183; Đại Hoa<br>(a richer flower, no substitution)</div></div>
+      <div class="tcell"><span class="tile jkrr">WND</span><div class="lbl">Wind &#183; Hỉ<br>(any wind)</div></div>
+      <div class="tcell"><span class="tile jkrr">DRG</span><div class="lbl">Dragon &#183; Nguyên<br>(any dragon)</div></div>
+      <div class="tcell"><span class="tile jkrr">NUM</span><div class="lbl">Number &#183; Hợp<br>(any number tile)</div></div>
+    </div>
+    <div class="note gold"><b>The Flower Joker is the odd one out</b> Despite sitting with the jokers, the Flower Joker (Đại Hoa) cannot replace any tile. It behaves as a more valuable flower &#8211; a bonus tile only.</div>
+    <div class="codebar">Total: <b>160 tiles</b> = 108 number + 28 honours + 16 flowers + 8 jokers</div>
+    <p class="muted">This chapter teaches the classic set: one copy of each joker. Modern sets multiply the jokers (two, three, or four copies, distinguished by frame shape) and may add a ninth, the Honor Joker (Nhị Khẩu), replacing either the Wind or Dragon Joker. The tile total is always a multiple of eight: 160, 168, 176, or 184.</p>
+  </div>
+</section>
+
+<!-- 04 BUILDING A HAND -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">04 &#183; Building a Hand</div>
+    <h2>Runs, sets, the pair, and the jokers</h2>
+    <div class="rows">
+      <div class="r"><b>Run (phu dọc)</b><span>Three consecutive number tiles, same suit. Always exactly three tiles. Honour tiles never form runs.</span></div>
+      <div class="r"><b>Set (phu ngang)</b><span>A triplet (three identical number or honour tiles) or a quad (four identical). A quad has one extra tile, so completing one always triggers a replacement draw.</span></div>
+      <div class="r"><b>Pair (cặp mắt)</b><span>Two identical number or honour tiles &#8211; the hand's fifth, non-group component.</span></div>
+      <div class="r"><b>Seven pairs</b><span>Instead of four groups and a pair, a hand may be built as seven pairs. Some tables restrict or drop this, especially with many joker sets.</span></div>
+      <div class="r"><b>Open vs. closed</b><span>A group formed by calling a discard is open: laid face-up and locked. A group built only from your own draws is closed and stays hidden. Several scoring patterns, and all three Blessing hands, require staying closed.</span></div>
+    </div>
+    <h3>Jokers as substitutes</h3>
+    <div class="rows">
+      <div class="r"><b>Runs, triplets, pairs</b><span>Any number of jokers may be used, as long as each joker covers the tile it stands for &#8211; a Dot Joker only inside a dot group, and so on.</span></div>
+      <div class="r"><b>Quads</b><span>Must be four natural copies of a tile. No jokers, ever. A <b>promoted quad</b> adds a natural fourth tile to a no-joker open triplet, drawing a replacement; a <b>closed quad</b> lays all four tiles at once, one face-down in the middle, also drawing a replacement.</span></div>
+      <div class="r"><b>Bouncing a joker back out</b><span>Drawing the real tile for a joker played in an open triplet lets you bounce that joker out, turning it into a bonus tile &#8211; runs can't be bounced this way. The Anything and Number Jokers may also be freely replaced on a later turn.</span></div>
+      <div class="r"><b>The Flower Joker</b><span>Never substitutes for anything. It's a bonus tile only, despite sitting with the other jokers.</span></div>
+    </div>
+    <p style="margin-top:14px;"><b>Complete hand:</b> four groups + one pair (14 tiles with the winning tile). Seven Pairs, Thirteen Orphans, and Nine Gates all win without that structure.</p>
+    <div class="note example">
+      <span class="ex-label">Example &#183; a legal winning hand</span>
+      <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">4</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile bam stacked"><span class="rk">6</span><span class="sym"><span class="bar"></span></span></span><span class="tile bam stacked"><span class="rk">7</span><span class="sym"><span class="bar"></span></span></span><span class="tile bam stacked"><span class="rk">8</span><span class="sym"><span class="bar"></span></span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile cjk red">中</span><span class="tile cjk red">中</span><span class="tile cjk red">中</span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile cjk">東</span><span class="tile cjk">東</span><span class="tile jkrb">ANY</span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile cjk grn">發</span><span class="tile cjk grn">發</span>
+        </span>
+      </div>
+      <div class="ex-note">Two runs, two sets, one pair &#8211; 14 tiles. The Anything Joker stands in for the third East wind, completing that set. Played inside the hand like this it just finishes the group; set aside instead, that same joker would have scored bonus phán. That trade-off is the heart of the variant.</div>
+    </div>
+    <div class="note red"><b>Win gate: none</b> Any complete hand is a legal win. A hand that scores zero patterns is a Mosquito Hand (Muỗi), still a win, worth exactly 1 point from each opponent. This is the opposite of MCR or Malaysian, which refuse a win below a points floor: in Vietnamese you can always declare a complete hand, the only question is how much it scores.</div>
+  </div>
+</section>
+
+<!-- 05 SETUP -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">05 &#183; Setup</div>
+    <h2>Seats, wall, and the deal</h2>
+    <div class="rows">
+      <div class="r"><b>Seats</b><span>Seats are randomized by drawing wind tiles face-down. Whoever draws East stays put; the others swap to match their winds. The player who drew East then rolls to choose the first dealer. Play runs counterclockwise: East &#8594; South &#8594; West &#8594; North. Your seat wind also fixes your seat flowers: East owns the No.1 flowers, South No.2, West No.3, North No.4.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 360 340" width="360" height="340"><rect x="20" y="20" width="320" height="300" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/><path d="M 274.1 156.8 A 95 95 0 0 0 85.0 170.0 A 95 95 0 0 0 155.4 261.8" fill="none" stroke="#cbb98a" stroke-width="2" stroke-linecap="round" marker-end="url(#sa)"/><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs><rect x="140" y="145" width="80" height="50" rx="6" fill="rgba(243,236,219,0.08)" stroke="#cbb98a" stroke-width="1"/><text x="180" y="174" text-anchor="middle" fill="#cbb98a" font-size="10" letter-spacing="1">TABLE</text><rect x="272" y="118" width="58" height="104" rx="6" fill="none" stroke="#c0341f" stroke-width="2.5"/><text x="301" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#26481;</text><text x="301" y="180" text-anchor="middle" fill="#cbb98a" font-size="10">EAST</text><text x="301" y="195" text-anchor="middle" fill="#ffb4a3" font-size="9">DEALER</text><circle cx="275" cy="170" r="4.5" fill="#c0341f"/><rect x="128" y="34" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="64" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21335;</text><text x="180" y="80" text-anchor="middle" fill="#cbb98a" font-size="10">SOUTH</text><rect x="30" y="118" width="58" height="104" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="59" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#35199;</text><text x="59" y="178" text-anchor="middle" fill="#cbb98a" font-size="10">WEST</text><rect x="128" y="252" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="282" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21271;</text><text x="180" y="298" text-anchor="middle" fill="#cbb98a" font-size="10">NORTH</text><g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle"><circle cx="318" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="318" y="134" fill="#0c3b2e">1</text><circle cx="220" cy="46" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="50" fill="#0c3b2e">2</text><circle cx="76" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="76" y="134" fill="#0c3b2e">3</text><circle cx="220" cy="264" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="268" fill="#0c3b2e">4</text></g></svg>
+      <div class="cap"><b>Seating &amp; the winds, Vietnamese 4-player.</b> East's panel is outlined in red with the starting dot; the swept arrows run counterclockwise, East &#8594; South &#8594; West &#8594; North. This is the book's default seating layout, shared with Riichi, MCR, and others.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Wall</b><span>Each player builds a wall two tiles high, 20 stacks long: 40 tiles per side, 160 total. The four sections push together with their right ends angled forward, forming a pinwheel around a small square in the middle.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 240" width="320" height="240">
+        <rect x="70" y="22" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="16" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">SOUTH &#8211; 20 stacks &#215;2 = 40</text>
+        <rect x="70" y="200" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="232" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">NORTH &#8211; 20 stacks &#215;2 = 40</text>
+        <rect x="32" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="14" y="120" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(-90 14 120)">WEST &#8211; 20 stacks &#215;2 = 40</text>
+        <rect x="270" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="306" y="120" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(90 306 120)">EAST &#8211; 20 stacks &#215;2 = 40</text>
+        <rect x="70" y="50" width="180" height="140" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
+        <text x="160" y="124" text-anchor="middle" font-size="10" fill="#9b9486" font-family="sans-serif">closed square &#183; 160 tiles</text>
+      </svg>
+      <div class="cap"><b>The pinwheel wall.</b> Each of the four players builds one 20-stack section; the sections meet at offset corners, leaving a square in the middle. Drawing runs along the wall from the break point.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Break</b><span>The dealer rolls three dice, once. The total picks both the wall section (counting seats counterclockwise from the dealer) and where on it to break (counting stacks from its right end). Tiles left of the break are the drawing end; tiles right of it are the back end.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 240" width="320" height="240">
+        <rect x="70" y="22" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="16" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">SOUTH</text>
+        <rect x="70" y="200" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="232" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">NORTH</text>
+        <rect x="32" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="14" y="120" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(-90 14 120)">WEST</text>
+        <rect x="270" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#c0341f" stroke-width="2"/>
+        <text x="306" y="120" text-anchor="middle" font-size="10" fill="#c0341f" font-family="sans-serif" transform="rotate(90 306 120)">EAST</text>
+        <rect x="70" y="50" width="180" height="140" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
+        <circle cx="279" cy="95" r="5" fill="#c0341f"/>
+        <text x="279" y="80" text-anchor="middle" font-size="9" fill="#c0341f" font-family="sans-serif">BREAK</text>
+        <path d="M 279 105 L 279 150" stroke="#c0341f" stroke-width="1.5" marker-end="url(#arrow2)"/>
+        <defs><marker id="arrow2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#c0341f"/></marker></defs>
+      </svg>
+      <div class="cap"><b>Break point.</b> The dealer rolls three dice once; the total picks the wall section and the stack where it opens. Tiles to the left of the marker are the drawing end; the 26-tile dead wall is counted off to the right, the back end that feeds flower, joker, and kong replacements.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Dead wall</b><span>The last 13 stacks (26 tiles) at the far end of the drawing sequence. Never drawn into during normal turn draws &#8211; your regular draw always comes from the drawing end. Replacements for flowers, jokers, and kongs come from here, and unlike a Riichi dead wall it's never topped up: each replacement shrinks it, and nothing slides over to restore the count. The hand ends the moment the live wall is drawn down to the dead wall with no winner.</span></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Deal</b><span>Starting with the dealer, going counterclockwise, each player takes four tiles at a time (two stacks of two) until everyone holds 12.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 560 140" width="560" height="140"><text x="280" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">read right &#8594; left (the order tiles leave the wall) &#183; 3 full E-S-W-N passes = 12 tiles each</text><rect x="502" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="511" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="522" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="531" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="502" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="511" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="522" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="531" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="457" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="466" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="477" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="486" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="457" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="466" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="477" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="486" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="412" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="421" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="432" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="441" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="412" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="421" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="432" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="441" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="367" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="376" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="387" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="396" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="367" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="376" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="387" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="396" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="322" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="331" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="342" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="351" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="322" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="331" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="342" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="351" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="277" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="286" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="297" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="306" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="277" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="286" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="297" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="306" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="232" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="241" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="252" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="261" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="232" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="241" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="252" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="261" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="187" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="196" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="207" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="216" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="187" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="196" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="207" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="216" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="142" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="151" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="162" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="171" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="142" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="151" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="162" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="171" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="97" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="106" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="117" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="126" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="97" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="106" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="117" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="126" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="52" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="61" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="72" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="81" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="52" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="61" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="72" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="81" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="7" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="16" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="27" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="36" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="7" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="16" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="27" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="36" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text></svg>
+      <div class="cap"><b>Dealing, right-to-left stack pattern.</b> Starting at the break, East takes a full 2&#215;2 stack of four, then South, West, North, repeating for three passes until everyone holds 12. The dealer then jump-draws to 14 and each of the others takes one more to 13 (the finale below).</div>
+    </div>
+    <div class="note gold"><b>Finale &#8211; "next and third" (jump-draw, shared HK-cluster shape)</b> The dealer takes the top tile of the next stack and the top tile of the stack after that (skipping one between), reaching 14. Each other player takes one more top tile, reaching 13. This matches the "one-and-three" motion used in MCR.</div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 150" width="320" height="150">
+        <text x="160" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">finale &#8211; 3 columns × 2 rows</text>
+        <!-- top row: E, W, E -->
+        <rect x="20" y="35" width="84" height="34" fill="#0c3b2e" stroke="#093024"/><text x="62" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">E</text>
+        <rect x="118" y="35" width="84" height="34" fill="#0c3b2e" stroke="#093024"/><text x="160" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">W</text>
+        <rect x="216" y="35" width="84" height="34" fill="#0c3b2e" stroke="#093024"/><text x="258" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">E</text>
+        <!-- bottom row: S, N, blank -->
+        <rect x="20" y="73" width="84" height="34" fill="#0c3b2e" stroke="#093024"/><text x="62" y="95" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">S</text>
+        <rect x="118" y="73" width="84" height="34" fill="#0c3b2e" stroke="#093024"/><text x="160" y="95" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">N</text>
+        <rect x="216" y="73" width="84" height="34" fill="none" stroke="#cbbf9f" stroke-dasharray="3 3"/>
+        <text x="160" y="122" text-anchor="middle" font-size="9" fill="#9b9486" font-family="sans-serif">dashed cell = blank, not drawn</text>
+      </svg>
+      <div class="cap"><b>The jump-draw finale.</b> Top row reads E, W, E; bottom row reads S, N, blank. Column 1 (E + S) and column 2 (W + N) are each taken as a pair, then East takes one more alone in column 3, reaching 14 while South, West, and North hold 13 each.</div>
+    </div>
+    <div class="codebar">Dealer = 14 tiles &#183; South &#183; West &amp; North = 13 tiles each</div>
+    <div class="note red"><b>Trap</b> Turn order moves counterclockwise, but tiles leave the wall in the opposite direction. Players advance one way; the wall is consumed the other.</div>
+  </div>
+</section>
+
+<!-- 06 TURN & CALLS -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <h2>Draw, act, discard, react</h2>
+    <h3 style="margin-top:0;">Your turn</h3>
+    <div class="rows">
+      <div class="r"><b>1 &#183; Draw</b><span>One tile from the drawing end of the wall.</span></div>
+      <div class="r"><b>Mandatory</b><span>If the tile is a flower, set it aside face-up and draw a replacement from the back end right away. Keep replacing until you hold a regular tile.</span></div>
+      <div class="r"><b>2 &#183; Act (optional)</b><span>Declare a kong (four natural copies, no jokers): draw a replacement from the back end, then discard. Freely replace an Anything or Number Joker you've played, turning it into a bonus tile. Declare a win by self-draw.</span></div>
+      <div class="r"><b>3 &#183; Discard</b><span>One tile face-up. Your turn ends; the reaction window opens.</span></div>
+    </div>
+    <h3>Reactions to a discard</h3>
+    <p>A discard can be claimed only on the turn it's discarded; once the next player draws and discards, it's dead. A tile can be called only if it immediately completes a group; groups formed by calling are open, laid face-up and locked.</p>
+    <div class="rows">
+      <div class="r"><b>Chow (Ăn)</b><span>Completes a run. Only the player to the discarder's right may chow &#8211; you may only chow from the player on your left.</span></div>
+      <div class="r"><b>Pung (Phỗng)</b><span>Completes a triplet. Any player may pung; out-of-turn pungs skip the players in between.</span></div>
+      <div class="r"><b>Kong (Coong)</b><span>Completes a quad: four natural copies, no jokers. Any player may kong; draw a replacement from the back end, then discard.</span></div>
+      <div class="r"><b>Win</b><span>By deal-in on the discard, or by robbing a quad when a player adds a tile to promote an open triplet.</span></div>
+    </div>
+    <div class="codebar">Priority: <b>KONG</b> &gt; <b>PUNG</b> &gt; <b>CHOW</b>, and a <b>WIN</b> beats all of them &nbsp;&#183;&nbsp; tied pungs: fewest or weakest jokers used wins priority &nbsp;&#183;&nbsp; tied wins: next in turn order (head bump, Ù Tay Trên) &#8211; decided by seat, not hand value</div>
+    <div class="note red"><b>Missed pung</b> If you decline to pung a tile, you cannot pung another copy from a different player until after your next turn. You may still chow the same tile.</div>
+    <div class="note red"><b>Discarded flowers and jokers</b> A discarded joker can be called normally. A discarded flower can be called only to win, and in that case it acts as an Anything Joker. Discarding a flower or joker at all is legal only while you hold none laid down.</div>
+    <h3>Declaring a win: the checks</h3>
+    <div class="rows">
+      <div class="r"><b>&#9312; Shape</b><span>Four groups + a pair, or seven pairs, or a special hand (Thirteen Orphans, Nine Gates).</span></div>
+      <div class="r"><b>&#9313; Gate</b><span>None &#8211; skip this check. Even a zero-pattern Mosquito Hand is a legal win.</span></div>
+      <div class="r"><b>&#9314; Blocked?</b><span>Missed win: passing on a winning discard blocks you from winning on another copy of that tile until after your next turn. Dead hand: a short hand, long hand, or an illegal call/discard cannot win; keep drawing and discarding.</span></div>
+      <div class="r"><b>&#9315; Declare</b><span>Self-draw (Chỉ Mó): lay your winning tile down separately, announce "chỉ mó," then reveal the rest. Deal-in (Ù): leave the winning tile in place, announce "ù," then reveal. Keep the winning tile and the closed part of your hand visibly separate; both affect scoring.</span></div>
+      <div class="r"><b>False win (Chao Ù)</b><span>Declaring and revealing a hand that isn't a valid win: pay every opponent the value of the hand you declared, plus 1 mủn, paying the doubled amount to whoever would have owed you double.</span></div>
+    </div>
+    <div class="note gold"><b>First game</b> Skip the penalties for your first game. Just play and fix mistakes as they come up.</div>
+  </div>
+</section>
+
+<!-- 07 SCORING -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">07 &#183; Scoring</div>
+    <h2>Ph&#225;n in, points out</h2>
+    <p>Running bank, the same architecture as Riichi and Sanma: everyone begins the game with an equal 300-point pool of chips, and each hand's payment moves points directly between pools. The scoring unit is the <b>ph&#225;n</b>. The hand starts at half a point; each ph&#225;n doubles it. The doubling caps at six ph&#225;n, which becomes one <b>m&#7911;n</b>. Past that, every six ph&#225;n scored becomes another m&#7911;n, and any leftover ph&#225;n are a flat 6 points each &#8211; no longer doubled.</p>
+    <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px;">
+      <thead><tr style="background:var(--th, rgba(0,0,0,0.04));"><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Total ph&#225;n</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Base (single)</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Doubled</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">0</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">3</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">8</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">8</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">16</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">5</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">16</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">32</td></tr>
+        <tr><td style="padding:7px 10px;"><b>each m&#7911;n (6)</b></td><td style="padding:7px 10px;"><b>32</b></td><td style="padding:7px 10px;"><b>64</b></td></tr>
+      </tbody>
+    </table>
+    <p class="muted">The half-point base rounds up when undoubled, so a 0-ph&#225;n hand is worth 1 point either way. Ph&#225;n left over after a m&#7911;n has formed are 6 points flat and never doubled. Which column applies depends on how the win came in.</p>
+    <h3>Settlement</h3>
+    <p>All three opponents settle with the winner, whether the win was by self-draw or deal-in. "Settles" means the points transfer from that player to the winner &#8211; some tables call this "paying," same thing.</p>
+    <div class="rows">
+      <div class="r"><b>Self-draw (Ch&#7881; M&#243;)</b><span>All three opponents settle the doubled amount.</span></div>
+      <div class="r"><b>Deal-in (C&#7847;u Nh&#7853;n)</b><span>The discarder settles the doubled amount; the other two each settle the base (single) amount.</span></div>
+      <div class="r"><b>Additional ph&#225;n</b><span>The flat 6-points-per-ph&#225;n portion, beyond a m&#7911;n, is never doubled &#8211; every opponent settles it once.</span></div>
+      <div class="r"><b>Mosquito Hand</b><span>Always 1 point from each opponent, regardless of how it was won.</span></div>
+    </div>
+    <div class="codebar">3 ph&#225;n (All Runs + Single Wait + seat flower), deal-in: base 4 &#183; discarder pays <b>8</b>, others pay <b>4</b> each &#183; winner receives <b>16</b></div>
+    <div class="codebar">5 ph&#225;n (Half Flush + Dragon Set + seat flower), self-draw: doubled 32 &#183; all three pay <b>32</b> each &#183; winner receives <b>96</b></div>
+    <div class="codebar">Big Three Dragons, 1 mủn 3 phán (9 total), deal-in: single = 32 + (3&#215;6) = 50 &#183; discarder pays doubled mủn (64) + 18 flat = <b>82</b> &#183; others pay <b>50</b> each &#183; winner receives <b>182</b></div>
+    <h3>Liability (b&#225;o) &#8211; one player can owe the whole hand</h3>
+    <p>To punish reckless feeding, certain dangerous situations make the feeder settle every player's share alone:</p>
+    <div class="rows">
+      <div class="r"><b>Nine-Tile (Cửu Chướng Báo)</b><span>A player has three open groups in one suit, of terminals, or of honours, and you feed the fourth (or deal in): you cover the whole hand if it scores Full Flush, All Terminals, or All Honours.</span></div>
+      <div class="r"><b>Three Dragons (Tam Nguyên Báo)</b><span>A player has open sets of two dragons and you feed the third: you cover the whole hand if it scores Big Three Dragons.</span></div>
+      <div class="r"><b>Four Winds (Tứ Hỉ Báo)</b><span>A player has open sets of three winds and you feed the fourth: you cover the whole hand for Little or Big Four Winds.</span></div>
+      <div class="r"><b>No Flowers, No Leaves</b><span>Deal in by discarding a flower or joker: you cover the whole hand at its value plus 1 mủn.</span></div>
+      <div class="r"><b>Exemption</b><span>If you were forced to discard a dangerous tile with no safe tile left, you settle only your own share. But if you created that position by calling away your safe tiles, you are not exempt.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 FAN CATALOG -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">08 &#183; The Ph&#225;n Catalog</div>
+    <h2>Every scoring pattern, complete</h2>
+    <div class="legend">Ph&#225;n stack, with stated exceptions: a m&#7911;n-level wind or dragon hand suppresses the smaller ph&#225;n it already contains. Values under 6 are ph&#225;n; at 6 they become 1 m&#7911;n, and climb from there. This catalogue includes the full No Flowers, No Leaves family and the progressive-counting rule, both dropped from the shorter guide.</div>
+    <h3 style="margin-top:0;">Honor Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Dragon Set<span class="jp">Khàn Tài Phao</span></span><span class="ds">A set of any dragon, each worth its own phán.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Round / Seat Wind Set<span class="jp">Khàn Gió Có Phán</span></span><span class="ds">A set of the round wind and/or your seat wind. A wind that's both scores 2.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Little Three Dragons<span class="jp">Tiểu Tam Nguyên</span></span><span class="ds">Sets of two dragons plus a pair of the third. No extra Dragon-Set phán. +1 mủn with no jokers.</span><span class="pill max">1 mủn</span></div>
+      <div class="y"><span class="nm">Big Three Dragons<span class="jp">Đại Tam Nguyên</span></span><span class="ds">Sets of all three dragons &#8211; equal to 1 mủn 3 phán; +1 mủn with no jokers.</span><span class="pill max">9</span></div>
+      <div class="y"><span class="nm">Little Four Winds<span class="jp">Tiểu Tứ Hỉ</span></span><span class="ds">Sets of three winds plus a pair of the fourth. No extra Wind-Set phán. +1 mủn no jokers; +1 mủn if Single Wait and Fully Closed.</span><span class="pill max">4 mủn</span></div>
+      <div class="y"><span class="nm">Big Four Winds<span class="jp">Đại Tứ Hỉ</span></span><span class="ds">Sets of all four winds. No extra All-Sets or Wind-Set phán. +1 mủn no jokers; +1 mủn if Single Wait and Fully Closed.</span><span class="pill max">8 mủn</span></div>
+      <div class="y"><span class="nm">All Honors<span class="jp">Toàn Chử</span></span><span class="ds">Only honour tiles. No extra All-Sets, Dragon-Set, or Wind-Set phán. +1 mủn no jokers; +1 mủn if Single Wait and Fully Closed.</span><span class="pill max">4 mủn</span></div>
+    </div>
+    <h3>Sequence Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">All Runs<span class="jp">Phình</span></span><span class="ds">Four runs and a pair, any pair.</span><span class="pill f1">1</span></div>
+    </div>
+    <h3>Triplet Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Quad<span class="jp">Coong</span></span><span class="ds">Any open, promoted, or closed quad, each worth its own phán.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">All Sets<span class="jp">Tui Tui</span></span><span class="ds">Four sets and a pair. +1 phán with no jokers.</span><span class="pill f3">3</span></div>
+      <div class="y"><span class="nm">Four Closed Sets<span class="jp">Khàn Khàn</span></span><span class="ds">Four closed sets plus a pair. +1 mủn no jokers; +1 mủn if Single Wait and Fully Closed.</span><span class="pill max">3 mủn</span></div>
+      <div class="y"><span class="nm">Four Quads<span class="jp">Coong Coong</span></span><span class="ds">Four quads of any kind plus a pair. +1 mủn if all four are closed.</span><span class="pill max">4 mủn</span></div>
+    </div>
+    <h3>Terminal &amp; Honor Triplets</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">All Terminals &amp; Honors<span class="jp">Tui Tui Lai Nhất Cửu</span></span><span class="ds">Only 1s, 9s, and honours. No extra All-Sets phán.</span><span class="pill max">1 mủn</span></div>
+      <div class="y"><span class="nm">All Terminals<span class="jp">Tui Tui Toàn Nhất Cửu</span></span><span class="ds">Only 1s and 9s. +1 mủn no jokers; +1 mủn if Single Wait and Fully Closed.</span><span class="pill max">4 mủn</span></div>
+    </div>
+    <h3>Suit Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Half Flush<span class="jp">Lai Hàng</span></span><span class="ds">One suit plus honours.</span><span class="pill f3">3</span></div>
+      <div class="y"><span class="nm">Full Flush<span class="jp">Toàn Hàng</span></span><span class="ds">One suit only, no honours. +1 mủn with no jokers. No extra Full-Flush phán if also Nine Gates.</span><span class="pill max">1 mủn</span></div>
+    </div>
+    <h3>Special Hands</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Seven Pairs<span class="jp">Pe Pe</span></span><span class="ds">Seven pairs instead of four groups and a pair.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Thirteen Orphans<span class="jp">Thập Tam Thái Bảo</span></span><span class="ds">One of each 1, 9, wind, and dragon, plus a duplicate of any. +1 mủn no jokers; +1 mủn if Single Wait and Fully Closed.</span><span class="pill max">13</span></div>
+      <div class="y"><span class="nm">Nine Gates<span class="jp">Cửu Tử Liên Hoàn</span></span><span class="ds">One suit in the pattern 111 2345678 999, no open groups. +1 mủn no jokers; +1 mủn if Single Wait and Fully Closed.</span><span class="pill max">3 mủn</span></div>
+      <div class="y"><span class="nm">Throwing Flowers/Jokers<span class="jp">Không Hoa Không Lá</span></span><span class="ds">Win on a number tile after safely discarding three flowers/jokers with none dealt to you &#8211; no standard shape required. +1 mủn for the fifth such discard and each after.</span><span class="pill max">1 mủn</span></div>
+      <div class="y"><span class="nm">Throwing Flowers<span class="jp">Không Hoa Không Lá</span></span><span class="ds">As above, but only flowers were safely discarded, none dealt to you.</span><span class="pill max">1 mủn</span></div>
+      <div class="y"><span class="nm">Throwing Blue Jokers<span class="jp">Không Hoa Không Lá</span></span><span class="ds">As above, but only blue jokers were safely discarded, none dealt to you.</span><span class="pill max">1 mủn</span></div>
+      <div class="y"><span class="nm">True No Flowers, No Leaves<span class="jp">Không Hoa Không Lá</span></span><span class="ds">A complete standard hand containing no flowers, no jokers, and no honours at all &#8211; none dealt, none drawn.</span><span class="pill max">1 mủn</span></div>
+    </div>
+    <div class="note gold"><b>Progressive counting</b> When a hand combines several patterns each worth 3+ phán, the extras are upgraded: once you have 1 mủn from a single pattern (or from two 3-phán patterns combined), any further 3-phán pattern is counted as 1 mủn instead. Only regular hand patterns and No Flowers, No Leaves participate &#8211; situational mủn and flower/joker mủn do not trigger it. For this purpose, Single Wait + All Runs + Fully Closed Hand counts as one 3-phán pattern.</div>
+    <h3>Win Manner &amp; Timing</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Mosquito Hand<span class="jp">Muỗi</span></span><span class="ds">Four groups plus a pair with no phán from any source. A valid win, paying exactly 1 from each opponent.</span><span class="pill f1">0</span></div>
+      <div class="y"><span class="nm">Single Wait<span class="jp">Xuyên</span></span><span class="ds">The winning tile completes the hand's only wait. No other natural tile could complete it; the winning tile itself may be a joker.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Fully Closed Hand<span class="jp">Bất Cầu Nhần</span></span><span class="ds">No open groups, won by self-draw. Closed quads are allowed.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">All Called<span class="jp">Toàn Cầu Nhần</span></span><span class="ds">All four groups completed by calling, no closed groups, won by deal-in. +1 phán with no jokers.</span><span class="pill f3">3</span></div>
+      <div class="y"><span class="nm">No-Jokers Mosquito<span class="jp">Muỗi Không Khung</span></span><span class="ds">A would-be 0-phán hand completed without any jokers at all.</span><span class="pill max">1 mủn</span></div>
+      <div class="y"><span class="nm">Robbing a Quad<span class="jp">Bắt Coong</span></span><span class="ds">Win on the tile another player adds to promote an open triplet into a quad.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Win on Replacement Tile<span class="jp">Coong Xừng Phá</span></span><span class="ds">Win on a replacement drawn for a flower, joker, or quad.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Win on Last Tile<span class="jp">Quân Cuối Cùng</span></span><span class="ds">Win on the last live-wall tile, or the last discard of the hand.</span><span class="pill f1">1</span></div>
+    </div>
+    <h3>First Round Wins <span style="font-family:'Spline Sans Mono',monospace; font-size:10.5px; color:var(--ink-soft); text-transform:none; letter-spacing:0;">2 mủn each</span></h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Blessing of Heaven<span class="jp">Thiên Ù</span></span><span class="ds">Dealer is dealt a complete hand.</span><span class="pill max">2 mủn</span></div>
+      <div class="y"><span class="nm">Blessing of Earth<span class="jp">Địa Ù</span></span><span class="ds">Win on the dealer's first discard.</span><span class="pill max">2 mủn</span></div>
+      <div class="y"><span class="nm">Blessing of Man<span class="jp">Nhân Ù</span></span><span class="ds">Win on your first draw, before any discard has been called.</span><span class="pill max">2 mủn</span></div>
+    </div>
+    <h3>Bonus Tiles</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Seat Flower<span class="jp">Hoa Cửa</span></span><span class="ds">A flower whose number matches your seat wind, each worth its own phán.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Bouquet<span class="jp">Bộ Hoa</span></span><span class="ds">All four flowers of one quartet. No extra seat-flower phán.</span><span class="pill max">1 mủn</span></div>
+    </div>
+    <h3>Jokers <span style="font-family:'Spline Sans Mono',monospace; font-size:10.5px; color:var(--ink-soft); text-transform:none; letter-spacing:0;">scored when replaced, not when played in the hand</span></h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Anything Joker<span class="jp">Tổng</span></span><span class="ds">3 if East, or replaced at the opening flower phase &#8211; either condition, not both. Cap is 3, never 4.</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Dot Joker<span class="jp">Thùng</span></span><span class="ds">+1 for South.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Bamboo Joker<span class="jp">Soọc</span></span><span class="ds">+1 for West.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Character Joker<span class="jp">Màn</span></span><span class="ds">+1 for North.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Flower Joker<span class="jp">Đại Hoa</span></span><span class="ds">Bonus tile only, never substitutes.</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Wind Joker<span class="jp">Hỉ</span></span><span class="ds">+1 for South.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Dragon Joker<span class="jp">Nguyên</span></span><span class="ds">+1 for West.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Number Joker<span class="jp">Hợp</span></span><span class="ds">3 if North, or replaced at the opening flower phase &#8211; either condition, not both. Cap is 3, never 4.</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Joker Set<span class="jp">Bộ Khung</span></span><span class="ds">All four jokers of one colour with matching frames. +1 mủn if all four were replaced.</span><span class="pill max">1 mủn</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 THE FULL GAME -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">09 &#183; The Full Game</div>
+    <h2>Rounds, ranking, and the finish</h2>
+    <div class="rows">
+      <div class="r"><b>Dealer rotation</b><span>Dealer wins, or the hand is a draw: the dealer repeats, staying East. Anyone else wins: the deal passes one seat to the right, and seat winds are reassigned so the new dealer is East. Because the deal passes right, the table cycles through all four players as dealer over a round.</span></div>
+      <div class="r"><b>Round structure</b><span>A full game is four rounds, each with its own round wind: East, then South, then West, then North. A round ends once every player has dealt and the deal returns to the initial dealer. A full game runs at least 16 hands, more since every dealer repeat adds another.</span></div>
+      <div class="r"><b>The wind indicator</b><span>A four-faced wind die, in its holder, sits at the initial dealer's left and stays there all game. Flip it to the new round wind at the start of each round.</span></div>
+      <div class="r"><b>Exhaustive draw</b><span>If the live wall is drawn down to the 26-tile dead wall with no winner, the hand is a draw: no points are exchanged, and the current dealer keeps the deal. There is no tenpai/noten reveal-and-payment step.</span></div>
+      <div class="r"><b>Aborts</b><span>The standard game has only the one draw condition: the exhaustive draw at the dead wall. No nine-terminals or four-winds abort is part of the base rules.</span></div>
+      <div class="r"><b>Dealer bonus</b><span>No per-repeat point bonus or continuance counter. The dealer's edge is positional rather than flat: as East, the dealer scores the East seat-wind set, can earn the dealer-only Blessing of Heaven, and feeds the round-and-seat-wind doubling when East is also the round wind.</span></div>
+      <div class="r"><b>Ranking</b><span>Everyone started with 300 points; whoever holds the most at session end wins, and the rest rank by their chip totals. Settle any tie by table agreement.</span></div>
+    </div>
+    <div class="note gold"><b>Common variations (from the source)</b> Player count: 3-player drops North (West&#8594;South, East&#8594;West on deal change). 5- and 6-player rotate players in and out, seating the sitters as Red (and Green) dragons. Mủn bonus: some add 10 (or 6) flat points per mủn. Quad bonus: some add 6 flat points per quad instead of, or on top of, the 1 phán, or give phán only for closed quads. Points for additional phán: some use 1&#8211;2 points per extra phán instead of 6. Seven Pairs: some drop it (especially with many joker sets) or require self-draw. Some tables also add Robbing a Bounce, Double Triplet Wait, Eight Flowers, and Six Consecutive Wins as extra optional scoring, or add Four Winds Draw / Nine Terminals Draw as optional immediate-draw conditions. Some tables don't recognize Blessing of Man.</div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq-band" id="faq">
+  <div class="faq-head">
+    <div class="band-kicker" style="color:var(--pin);">Frequently Asked</div>
+    <h2>Questions players actually ask</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Can my pair be a dragon or wind tile in an All Runs (Phình) hand?</summary>
+      <p>Yes &#8211; Vietnamese's All Runs pattern is the most permissive version of this rule across all nine variants. It's just four runs and a pair, any pair, with no restriction on the pair tile at all.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does the wait type or win method matter for All Runs?</summary>
+      <p>No &#8211; there's no required wait shape, and it scores the same whether you win by self-draw or by someone's discard.</p>
+    </details>
+    <details class="faq-item">
+      <summary>If two players could both declare a win on the same discard, do they both win?</summary>
+      <p>No &#8211; only one. This is called Ù Tay Trên (&#8220;head bump&#8221;), decided purely by seat: the player next in turn order after the discarder wins, regardless of hand value.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I rob a concealed quad the way I can rob an open one?</summary>
+      <p>No. Robbing a Quad (Bắt Coong) is specifically winning the tile another player adds to promote an <i>open</i> triplet into a quad. A concealed quad is placed all at once from your own hand, so there's no equivalent moment to rob.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does the dealer keep their seat after winning, or does it always rotate?</summary>
+      <p>The dealer stays if they win. If any other player wins, the deal passes one seat over and the table reassigns seat winds so the new dealer is East.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens if the hand ends in a draw?</summary>
+      <p>No points are exchanged, and the current dealer keeps the deal for the next hand &#8211; the same treatment as a dealer win. There's no tenpai/noten reveal-and-payment step.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do phán and mủn actually relate &#8211; is a mủn just &#8220;6 phán&#8221;?</summary>
+      <p>Not addition &#8211; doubling. Think of your hand's value as a number that starts tiny and doubles once for every scoring pattern (every phán) it has:</p>
+      <ul><li>0 phán → 1 point (rounds up from a half-point starting value)</li><li>1 phán → 1 point</li><li>2 phán → 2 points</li><li>3 phán → 4 points</li><li>4 phán → 8 points</li><li>5 phán → 16 points</li><li>6 phán → 32 points &#8211; and this is the exact point where it gets renamed. 32 points <i>is</i> 1 mủn.</li></ul>
+      <p>So a mủn isn't &#8220;6 phán added up&#8221; &#8211; it's the specific value the doubling reaches at 6 phán. Past that point, the doubling stops completely. Every phán beyond your first mủn is worth a flat 6 points instead, no more doubling, and every 6 of those flat-rate phán forms one more mủn.</p>
+      <p>That's why a 9-phán hand isn't some huge doubled number &#8211; it's &#8220;1 mủn, plus 3 more phán,&#8221; written that way rather than worked out as one lump total. (A self-drawn win roughly doubles these figures again; the numbers above are for winning off someone's discard.)</p>
+      <p>One shortcut worth knowing: not every pattern makes you do this math. Smaller patterns are listed in the catalog as a raw phán count (and you run them through the ladder above). Bigger patterns are simply labeled directly in mủn &#8211; the catalog's already done the conversion for you, so you don't need to work backward from a phán count at all.</p>
+    </details>
+    <details class="faq-item">
+      <summary>If my hand already qualifies for a bigger mủn-level wind or dragon pattern, do I also score the smaller version separately?</summary>
+      <p>No. Some patterns come in a small version (worth a few phán) and a bigger version worth a full mủn or more &#8211; Three Dragons versus Big Three Dragons, for example. If your hand is good enough for the big version, you only count the big version. The smaller pattern it's technically also built from doesn't get added on top &#8211; you take the best reading of the hand, not every possible reading stacked together.</p>
+    </details>
+    <details class="faq-item">
+      <summary>For Emperors and Empresses, do I only get a bonus for the one matching my own seat?</summary>
+      <p>Yes, for the individual tiles &#8211; an Emperor or Empress numbered for your seat wind is worth 1 phán each, and a non-matching one scores nothing on its own. But there's a separate bonus on top: collecting the complete set of all four Emperors (or all four Empresses) is its own pattern, the Bouquet (Bộ Hoa), worth a full 1 mủn outright &#8211; and that replaces the individual seat-match phán entirely rather than stacking with them.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What exactly counts as &#8220;no jokers&#8221; for those bonus tags?</summary>
+      <p>A strict, literal zero &#8211; the hand must contain no jokers at all, including ones you used earlier and later swapped back out. Playing a joker at any point and then legitimately replacing it doesn't retroactively make the hand joker-free for these bonuses.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I choose to keep a joker in my hand, or do I have to set it aside like a flower?</summary>
+      <p>It's your choice &#8211; jokers are optional to play. You can reveal and replace one like a flower if you'd rather not use it as a wild, or keep it in hand to substitute for a real tile.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I get a joker back out of an exposed set later?</summary>
+      <p>Yes &#8211; this is the &#8220;bounce&#8221; mechanic. If you draw the real tile a joker was standing in for, you can swap it into an open triplet and pull the joker back out, turning it into a bonus tile instead.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do all eight jokers work the same way?</summary>
+      <p>No &#8211; one of them, the Flower Joker, can never substitute for a real tile at all. It's a bonus tile only, unlike the other seven, which can be played as wilds inside your hand.</p>
+    </details>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can my pair be a dragon or wind tile in an All Runs (Phình) hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes - Vietnamese's All Runs pattern is the most permissive version of this rule across all nine variants. It's just four runs and a pair, any pair, with no restriction on the pair tile at all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the wait type or win method matter for All Runs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - there's no required wait shape, and it scores the same whether you win by self-draw or by someone's discard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If two players could both declare a win on the same discard, do they both win?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - only one. This is called Ù Tay Trên (\"head bump\"), decided purely by seat: the player next in turn order after the discarder wins, regardless of hand value."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rob a concealed quad the way I can rob an open one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Robbing a Quad (Bắt Coong) is specifically winning the tile another player adds to promote an open triplet into a quad. A concealed quad is placed all at once from your own hand, so there's no equivalent moment to rob."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the dealer keep their seat after winning, or does it always rotate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The dealer stays if they win. If any other player wins, the deal passes one seat over and the table reassigns seat winds so the new dealer is East."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the hand ends in a draw?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No points are exchanged, and the current dealer keeps the deal for the next hand - the same treatment as a dealer win. There's no tenpai/noten reveal-and-payment step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do phán and mủn actually relate - is a mủn just \"6 phán\"?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not addition - doubling. Think of your hand's value as a number that starts tiny and doubles once for every scoring pattern (every phán) it has: 0 phán → 1 point (rounds up from a half-point starting value) 1 phán → 1 point 2 phán → 2 points 3 phán → 4 points 4 phán → 8 points 5 phán → 16 points 6 phán → 32 points - and this is the exact point where it gets renamed. 32 points is 1 mủn. So a mủn isn't \"6 phán added up\" - it's the specific value the doubling reaches at 6 phán. Past that point, the doubling stops completely. Every phán beyond your first mủn is worth a flat 6 points instead, no more doubling, and every 6 of those flat-rate phán forms one more mủn. That's why a 9-phán hand isn't some huge doubled number - it's \"1 mủn, plus 3 more phán,\" written that way rather than worked out as one lump total. (A self-drawn win roughly doubles these figures again; the numbers above are for winning off someone's discard.) One shortcut worth knowing: not every pattern makes you do this math. Smaller patterns are listed in the catalog as a raw phán count (and you run them through the ladder above). Bigger patterns are simply labeled directly in mủn - the catalog's already done the conversion for you, so you don't need to work backward from a phán count at all."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If my hand already qualifies for a bigger mủn-level wind or dragon pattern, do I also score the smaller version separately?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Some patterns come in a small version (worth a few phán) and a bigger version worth a full mủn or more - Three Dragons versus Big Three Dragons, for example. If your hand is good enough for the big version, you only count the big version. The smaller pattern it's technically also built from doesn't get added on top - you take the best reading of the hand, not every possible reading stacked together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "For Emperors and Empresses, do I only get a bonus for the one matching my own seat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for the individual tiles - an Emperor or Empress numbered for your seat wind is worth 1 phán each, and a non-matching one scores nothing on its own. But there's a separate bonus on top: collecting the complete set of all four Emperors (or all four Empresses) is its own pattern, the Bouquet (Bộ Hoa), worth a full 1 mủn outright - and that replaces the individual seat-match phán entirely rather than stacking with them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What exactly counts as \"no jokers\" for those bonus tags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A strict, literal zero - the hand must contain no jokers at all, including ones you used earlier and later swapped back out. Playing a joker at any point and then legitimately replacing it doesn't retroactively make the hand joker-free for these bonuses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I choose to keep a joker in my hand, or do I have to set it aside like a flower?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's your choice - jokers are optional to play. You can reveal and replace one like a flower if you'd rather not use it as a wild, or keep it in hand to substitute for a real tile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a joker back out of an exposed set later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes - this is the \"bounce\" mechanic. If you draw the real tile a joker was standing in for, you can swap it into an open triplet and pull the joker back out, turning it into a bonus tile instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do all eight jokers work the same way?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - one of them, the Flower Joker, can never substitute for a real tile at all. It's a bonus tile only, unlike the other seven, which can be played as wilds inside your hand."
+      }
+    }
+  ]
+}
+</script>
+
+<section class="srcband">
+  <p>This is the full chapter version, built from Bridget's collaborator reference (<i>How to Play Vietnamese Mahjong</i>, Revised Ed., 2026) and the accompanying Scoring (Classic) sheet.</p>
+</section>
+
+<section class="fbband">
+  <div class="fb-inner">
+    <h3>Spot something off?</h3>
+    <p class="fb-sub">Played it differently at your table, or think there's a more common way to run a rule? Let us know &#8211; genuinely appreciated, and repeated feedback can shape a revision.</p>
+    <form name="feedback-vietnamese-full" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="feedback-vietnamese-full" />
+      <p class="fb-hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <label for="fb-name-vietnamese-full">Name</label>
+      <input id="fb-name-vietnamese-full" type="text" name="name" placeholder="Your name" required />
+      <label for="fb-variant-vietnamese-full">Variant</label>
+      <input id="fb-variant-vietnamese-full" type="text" name="variant" value="Vietnamese (full chapter)" readonly />
+      <label for="fb-comments-vietnamese-full">Your feedback</label>
+      <textarea id="fb-comments-vietnamese-full" name="comments" placeholder="What did we get wrong, or what would you play differently?" required></textarea>
+      <button type="submit">Send feedback</button>
+    </form>
+  </div>
+</section>
+
+<section class="crosslink">
+  <p>Eight more traditions are waiting.</p>
+  <a href="index.html#variants">Explore the Variants</a>
+  <a href="book.html">Preorder the Book</a>
+</section>
+
+<footer>
+  <div class="ftop">
+    <div class="fmark">THE MAHJONG ARCHIVE</div>
+    <ul class="flinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fundamentals.html">Fundamentals</a></li>
+      <li><a href="book.html">Book</a></li>
+      <li><a href="tiles.html">Tiles</a></li>
+      <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+  <p>VIETNAMESE &#183; FULL CHAPTER</p>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){ mobileMenu.classList.toggle('open'); });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>

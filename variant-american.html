@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TWBF6D3Q');</script>
+<!-- End Google Tag Manager -->
+
+<!--
+  ============================================================
+  THE MAHJONG ARCHIVE - VARIANT PAGE TEMPLATE (Academy style)
+  ============================================================
+  To create a new variant page from this file, change:
+    1. <title> text
+    2. The VARIANT THEME block in :root  (two hex values + nothing else)
+    3. .hero ghost kanji + kicker + h1 + sub + chips
+    4. The "on" class in the nav dropdown (marks the current variant)
+    5. Content inside each numbered section (structure stays identical)
+  Section order (fixed for all nine variants):
+    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
+    05 Setup - 06 The turn & the calls - 07 Scoring
+    08 Fan/yaku catalog - 09 The full game
+  Components available anywhere:
+    .snap (key/value grid) - .rail (numbered quick-start)
+    .rows/.r (definition rows) - .codebar (felt formula strip)
+    .note.red / .note.green (tinted callouts, no side stripes)
+    .cat/.y + .pill (catalog rows with value pills)
+  ============================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Play American Mah Jongg | The Mahjong Archive</title>
+<meta name="description" content="Learn American Mah Jongg: the NMJL card system, Charleston, jokers, and dead hands, sourced from the National Mah Jongg League rules.">
+<link rel="canonical" href="https://mahjongarchive.com/variant-american.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Play American Mah Jongg | The Mahjong Archive">
+<meta property="og:description" content="Learn American Mah Jongg: the NMJL card system, Charleston, jokers, and dead hands, sourced from the National Mah Jongg League rules.">
+<meta property="og:url" content="https://mahjongarchive.com/variant-american.html">
+<meta property="og:site_name" content="The Mahjong Archive">
+<meta property="og:image" content="https://mahjongarchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Play American Mah Jongg | The Mahjong Archive">
+<meta name="twitter:description" content="Learn American Mah Jongg: the NMJL card system, Charleston, jokers, and dead hands, sourced from the National Mah Jongg League rules.">
+<meta name="twitter:image" content="https://mahjongarchive.com/og-image.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --felt:#0c3b2e; --felt-deep:#082a21; --ivory:#efe7d4; --paper:#fcf9f1;
+    --ink:#1d1a15; --ink-soft:#5b554a; --cream:#f3ecdb; --cream-soft:#d8c79b; --cream-kicker:#cbb98a;
+    --hatsu:#1f7a4d; --pin:#1f5c8c; --gold:#bd8e2a; --chun:#c0341f;
+    --line:rgba(29,26,21,0.14); --line-strong:rgba(29,26,21,0.28);
+    /* ============ VARIANT THEME (change these two) ============ */
+    --vp:#0A2F5E;   /* primary: American dark navy */
+    --va:#AD1840;   /* accent:  American maroon-pink */
+    /* ========================================================== */
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
+
+  /* ---- NAV (shared with site) ---- */
+  nav{ position:absolute; top:0; left:0; right:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:26px 46px; }
+  .wordmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--cream); letter-spacing:0.02em; }
+  .wordmark a{ color:var(--cream); text-decoration:none; }
+  .nav-links{ display:flex; gap:28px; list-style:none; align-items:center; }
+  .nav-links a{ color:var(--cream-kicker); text-decoration:none; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; }
+  .nav-cta{ background:var(--gold); color:var(--felt-deep) !important; padding:9px 18px; border-radius:3px;
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px !important; }
+  .nav-links li{ position:relative; }
+  .drop{ position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--paper);
+    border-radius:10px; padding:8px; min-width:220px; box-shadow:0 26px 44px -18px rgba(0,0,0,0.5);
+    opacity:0; visibility:hidden; transition:opacity 0.18s; z-index:40; }
+  .drop::before{ content:""; position:absolute; top:-10px; left:0; right:0; height:10px; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop{ opacity:1; visibility:visible; }
+  .drop a{ display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:6px; color:var(--ink);
+    font-family:"Bricolage Grotesque"; font-weight:600; font-size:12.5px; text-transform:none; letter-spacing:0.01em; }
+  .drop a:hover{ background:rgba(12,59,46,0.06); }
+  .drop a.on{ background:rgba(12,59,46,0.08); }
+  .drop .dk{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; width:18px; text-align:center; flex-shrink:0; }
+  .nav-toggle{ display:none; background:none; border:1px solid rgba(243,236,219,0.35); color:var(--cream);
+    font-size:17px; line-height:1; padding:7px 12px; border-radius:6px; cursor:pointer; }
+  .mobile-menu{ display:none; position:absolute; top:74px; left:14px; right:14px; z-index:60; background:var(--paper);
+    border-radius:12px; padding:12px; box-shadow:0 30px 54px -20px rgba(0,0,0,0.55); }
+  .mobile-menu.open{ display:block; }
+  .mm-group summary{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--ink);
+    cursor:pointer; padding:10px 8px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .mm-group summary::-webkit-details-marker{ display:none; }
+  .mm-group summary::after{ content:"\25BE"; color:var(--ink-soft); }
+  .mm-group[open] summary::after{ content:"\25B4"; }
+  .mm-list{ display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:2px 0 10px; }
+  .mm-list a{ display:flex; gap:9px; align-items:center; padding:9px 8px; border-radius:6px; text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:600; font-size:12px; }
+  .mm-list .dk{ font-weight:800; font-size:14px; width:16px; text-align:center; flex-shrink:0; }
+  .mm-link{ display:block; padding:12px 8px; border-top:1px solid rgba(29,26,21,0.1); text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; }
+  .mm-cta{ display:block; margin-top:10px; text-align:center; background:var(--gold); color:var(--felt-deep);
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.03em; padding:13px; border-radius:6px; text-decoration:none; }
+
+  /* ---- HERO ---- */
+  .hero{
+    position:relative; overflow:hidden; text-align:center; padding:150px 24px 84px;
+    background:
+      radial-gradient(ellipse 900px 520px at 50% 0%, color-mix(in srgb, var(--vp) 34%, transparent), transparent 62%),
+      radial-gradient(circle at 50% 70%, var(--felt) 0%, var(--felt-deep) 82%);
+  }
+  .hero .ghost{
+    position:absolute; top:-30px; right:-10px; font-family:"Bricolage Grotesque"; font-weight:800;
+    font-size:min(30vw,300px); color:rgba(243,236,219,0.06); line-height:1; pointer-events:none; user-select:none;
+  }
+  .hero .kicker{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:11.5px; letter-spacing:0.3em;
+    text-transform:uppercase; color:var(--cream-kicker); margin-bottom:18px; position:relative; }
+  .hero h1{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(38px,6.4vw,72px); color:var(--cream);
+    line-height:1; letter-spacing:-0.015em; position:relative; }
+  .hero .sub{ margin-top:14px; font-family:"Bricolage Grotesque"; font-weight:600; font-size:clamp(13px,1.8vw,17px);
+    color:var(--cream-soft); position:relative; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:28px; position:relative; }
+  .chip{ font-family:"Spline Sans Mono", monospace; font-size:11.5px; background:rgba(243,236,219,0.12);
+    color:var(--cream-soft); border-radius:100px; padding:7px 14px; }
+  .chip b{ color:var(--cream); font-weight:600; }
+
+  /* ---- SECTION BANDS ---- */
+  .band{ padding:74px 46px; }
+  .on-paper{ background:var(--paper); }
+  .on-ivory{ background:var(--ivory); }
+  .band-inner{ max-width:880px; margin:0 auto; }
+  .sect-kicker{ font-family:"Spline Sans Mono", monospace; font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--vp); margin-bottom:12px; }
+  .band h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; margin-bottom:22px; }
+  .band h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; margin:22px 0 10px;
+    padding-bottom:6px; border-bottom:2px solid var(--va); display:inline-block; }
+  .band p{ font-size:13.5px; line-height:1.65; color:var(--ink-soft); margin-bottom:12px; }
+  .band p b{ color:var(--ink); }
+
+  /* ---- SNAPSHOT ---- */
+  .snap{ display:grid; grid-template-columns:150px 1fr; border-top:1px solid var(--line-strong); }
+  .snap>div{ padding:11px 10px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.5; }
+  .snap>div:nth-child(odd){ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--vp); padding-top:13px; }
+
+  /* ---- PLAY NOW RAIL ---- */
+  .rail{ background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:22px 26px; }
+  .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
+    text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
+  .rail ol{ list-style:none; counter-reset:pn; }
+  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li b{ color:var(--ink); }
+  .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
+    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+
+  /* ---- DEFINITION ROWS ---- */
+  .rows{ border-top:1px solid var(--line-strong); }
+  .rows .r{ display:grid; grid-template-columns:178px 1fr; gap:12px; padding:10px 4px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rows .r b{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .rows .r span b{ font-family:"Inter"; font-weight:600; }
+
+  /* ---- CODEBAR ---- */
+  .codebar{ background:var(--felt); color:var(--cream-soft); font-family:"Spline Sans Mono", monospace;
+    font-size:11.5px; border-radius:8px; padding:11px 14px; text-align:center; margin:16px 0; }
+  .codebar b{ color:#fff; font-weight:600; }
+
+  /* ---- DIAGRAM (ported from chapter source) ---- */
+  .diagram{ background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0; text-align:center; }
+  .diagram svg{ max-width:100%; height:auto; }
+  .diagram .cap{ font-size:12px; color:var(--ink-soft); margin-top:10px; text-align:left; line-height:1.5; }
+  .diagram .cap b{ color:var(--ink); }
+
+  /* ---- TILE FACES (ported from chapter source) ---- */
+  .tile{ display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:30px; padding:0 5px; border-radius:5px;
+    background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
+    font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
+  .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
+  .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
+  .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
+  .tile.aka{ color:var(--chun); background:linear-gradient(#fff,#fbe4df); border-color:var(--chun); }
+  .tile.flw{ color:var(--gold); }
+  .tile.jok{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:14px; color:var(--gold); letter-spacing:0.02em; }
+  .tile.side{ transform:rotate(-90deg); margin:0 7px; }
+  .tile.stacked{ flex-direction:column; gap:0; min-width:28px; height:36px; padding:3px 4px; }
+  .tile.stacked .rk{ font-family:"Spline Sans Mono",monospace; font-weight:700; font-size:13px; line-height:1; }
+  .tile.stacked .sym{ font-size:11px; line-height:1; margin-top:1px; display:flex; align-items:center; justify-content:center; height:12px; }
+  .tile.man.stacked .sym{ font-size:10px; }
+  .tile.bam.stacked .sym{ letter-spacing:-1.5px; }
+  .tile.bam.stacked .sym .bar{ display:block; width:3px; height:11px; background:var(--hatsu); border-radius:1.5px; }
+  .tile, .tile.cjk{ min-width:28px; height:36px; }
+  .tile.cjk{ display:inline-flex; align-items:center; justify-content:center; }
+  .suitrow{ display:flex; align-items:center; gap:14px; margin:8px 0; padding:8px 10px; background:var(--paper); border:1px solid var(--line); border-radius:10px; }
+  .suitlabel{ flex:none; width:104px; font-size:12px; line-height:1.3; color:var(--ink); }
+  .suitlabel b{ font-family:"Bricolage Grotesque"; font-size:13px; }
+  .suitlabel .cjk{ font-size:14px; }
+  .suitstrip{ display:flex; flex-wrap:wrap; gap:4px; }
+  .tilegrid{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .tcell{ background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 6px 6px; text-align:center; width:78px; }
+  .tcell .tile{ display:flex; margin:0 auto 4px; }
+  .tcell .lbl{ font-size:9.5px; color:var(--ink-soft); line-height:1.2; }
+  .suitblock{ display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+  @media (max-width:560px){ .suitrow{ flex-direction:column; align-items:flex-start; gap:6px; } .suitlabel{ width:auto; } }
+
+  /* ---- NOTES (tinted cards, no side stripes) ---- */
+  .note{ border-radius:8px; padding:12px 15px; font-size:12.5px; line-height:1.55; margin:12px 0; color:var(--ink-soft); }
+  .note.example{ background:rgba(0,0,0,0.03); border:1px solid var(--line); padding:16px 18px; }
+  .note.example .ex-label{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--vp); font-weight:700; display:block; margin-bottom:8px; }
+  .note.example .ex-hand{ font-family:"Spline Sans Mono", monospace; font-size:15px; letter-spacing:0.02em; color:var(--ink); line-height:1.9; }
+  .note.example .ex-hand .grp{ display:inline-block; padding:2px 7px; margin:2px 3px 2px 0; border-radius:5px; background:var(--paper, #fff); border:1px solid var(--line-strong); }
+  .note.example .ex-note{ margin-top:10px; font-size:12.5px; color:var(--ink-soft); font-family:"Inter",sans-serif; letter-spacing:0; }
+  .note b:first-child{ display:block; font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+  .note.red{ background:rgba(192,52,31,0.07); }
+  .note.red b:first-child{ color:var(--chun); }
+  .note.green{ background:rgba(31,122,77,0.08); }
+  .note.green b:first-child{ color:var(--hatsu); }
+
+  /* ---- CATALOG + PILLS ---- */
+  .legend{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-bottom:10px; letter-spacing:0.02em; }
+  .cat{ border-top:1px solid var(--line-strong); }
+  .cat .y{ display:grid; grid-template-columns:212px 1fr 52px; gap:10px; align-items:start; padding:9px 4px;
+    border-bottom:1px solid var(--line); font-size:12.5px; line-height:1.5; color:var(--ink-soft); }
+  .cat .y .nm{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .cat .y .nm .jp{ font-weight:600; color:var(--ink-soft); font-size:11px; margin-left:5px; }
+  .pill{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; letter-spacing:0.02em;
+    color:#fff; border-radius:6px; padding:5px 0; text-align:center; }
+  .pill.f1{ background:var(--hatsu); } .pill.f2{ background:var(--pin); } .pill.f3{ background:var(--gold); }
+  .pill.f4{ background:#7a4d1f; } .pill.f5{ background:var(--ink); } .pill.f8{ background:#3d2a52; } .pill.max{ background:var(--chun); }
+
+  .rule{ font-family:"Spline Sans Mono", monospace; font-size:10px; letter-spacing:0.05em; color:var(--gold); vertical-align:1px; }
+  .src{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-top:16px; line-height:1.6; }
+
+  /* ---- CROSSLINK + FOOTER ---- */
+  .crosslink{ background:var(--ivory); padding:56px 46px; text-align:center; border-top:1px solid var(--line); }
+  .crosslink p{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:17px; margin-bottom:12px; color:var(--ink); }
+  .crosslink a{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.03em;
+    text-transform:uppercase; color:var(--hatsu); text-decoration:none; margin:0 14px; }
+
+  .srcband{ background:var(--paper); padding:34px 46px; border-top:1px solid var(--line); text-align:center; }
+  .srcband p{ font-family:"Spline Sans Mono", monospace; font-size:12px; color:var(--ink-soft); letter-spacing:0.01em; max-width:640px; margin:0 auto; line-height:1.6; }
+
+  .fbband{ background:var(--felt); padding:52px 46px; }
+  .fbband .fb-inner{ max-width:520px; margin:0 auto; }
+  .fbband h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:20px; color:var(--cream); text-align:center; margin:0 0 6px; }
+  .fbband .fb-sub{ font-family:"Inter",sans-serif; font-size:13px; color:var(--cream-soft); text-align:center; margin:0 0 26px; opacity:0.85; }
+  .fbband label{ display:block; font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--cream-kicker); margin:16px 0 6px; }
+  .fbband input, .fbband textarea{ width:100%; box-sizing:border-box; padding:10px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.06); color:var(--cream); font-family:"Inter",sans-serif; font-size:14px; }
+  .fbband input:focus, .fbband textarea:focus{ outline:none; border-color:var(--cream-soft); }
+  .fbband input[readonly]{ opacity:0.65; }
+  .fbband textarea{ min-height:110px; resize:vertical; }
+  .fbband button{ margin-top:20px; width:100%; padding:12px; border-radius:6px; border:none; background:var(--hatsu); color:#fff; font-family:"Bricolage Grotesque"; font-weight:800; font-size:14px; letter-spacing:0.02em; cursor:pointer; }
+  .fbband button:hover{ opacity:0.92; }
+  .fbband .fb-hp{ position:absolute; left:-9999px; top:-9999px; }
+  footer{ background:var(--felt-deep); padding:34px 46px; }
+  .ftop{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-bottom:18px; margin-bottom:14px; border-bottom:1px solid rgba(243,236,219,0.12); }
+  .flinks{ display:flex; gap:22px; flex-wrap:wrap; list-style:none; }
+  .flinks a{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--cream-kicker); text-decoration:none; }
+  .flinks a:hover{ color:var(--cream); }
+  footer .fmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--cream); }
+  footer p{ font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--cream-kicker); letter-spacing:0.06em; }
+  /* ---- FAQ ---- */
+  .faq-band{ background:var(--paper); padding:100px 46px; }
+  .faq-head{ max-width:760px; margin:0 auto 40px; text-align:center; }
+  .faq-head h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; }
+  .faq-list{ max-width:820px; margin:0 auto; border-top:1px solid rgba(29,26,21,0.15); }
+  .faq-item{ border-bottom:1px solid rgba(29,26,21,0.15); }
+  .faq-item summary{ list-style:none; cursor:pointer; padding:22px 4px; display:flex; justify-content:space-between;
+    align-items:center; gap:16px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:15.5px; color:var(--ink); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"\002B"; font-size:22px; color:var(--ink-soft); flex-shrink:0; font-weight:400; }
+  .faq-item[open] summary::after{ content:"\2212"; }
+  .faq-item p{ padding:0 4px 22px; font-size:13.5px; line-height:1.7; color:var(--ink-soft); max-width:720px; }
+
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .band{ padding:56px 20px; }
+    .snap{ grid-template-columns:112px 1fr; }
+    .rows .r{ grid-template-columns:1fr; gap:3px; }
+    .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
+    .cat .y .nm{ grid-column:1; grid-row:1; }
+    .cat .y .ds{ grid-column:1; grid-row:2; }
+    .cat .y .pill{ grid-column:2; grid-row:1 / 3; align-self:center; min-width:40px; }
+    .hero{ padding:130px 18px 64px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mahjongarchive.com/#organization",
+      "name": "The Mahjong Archive",
+      "url": "https://mahjongarchive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mahjongarchive.com/og-image.png"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://mahjongarchive.com/variant-american.html#article",
+      "headline": "How to Play American Mah Jongg",
+      "description": "Learn American Mah Jongg: the NMJL card system, Charleston, jokers, and dead hands, sourced from the National Mah Jongg League rules.",
+      "url": "https://mahjongarchive.com/variant-american.html",
+      "mainEntityOfPage": "https://mahjongarchive.com/variant-american.html",
+      "datePublished": "2026-07-15",
+      "dateModified": "2026-07-15",
+      "author": {
+        "@type": "Organization",
+        "name": "The Mahjong Archive Editorial Team"
+      },
+      "publisher": {
+        "@id": "https://mahjongarchive.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mahjongarchive.com/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "American Mah Jongg",
+          "item": "https://mahjongarchive.com/variant-american.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWBF6D3Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<nav>
+  <div class="wordmark"><a href="index.html">THE MAHJONG ARCHIVE</a></div>
+  <ul class="nav-links">
+    <li class="has-drop">
+      <a href="index.html#variants">Variants &#9662;</a>
+      <div class="drop">
+        <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Japanese Riichi</a>
+        <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Japanese Sanma</a>
+        <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+        <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+        <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR / Official</a>
+        <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+        <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+        <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+        <a class="on" href="#"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+      </div>
+    </li>
+    <li><a href="fundamentals.html">Fundamentals</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="tiles.html">Tiles</a></li>
+    <li><a href="book.html" class="nav-cta">Preorder the Book</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <details class="mm-group" open>
+    <summary>Variants</summary>
+    <div class="mm-list">
+      <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Riichi</a>
+      <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Sanma</a>
+      <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+      <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+      <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR</a>
+      <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+      <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+      <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+      <a class="on" href="#"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+    </div>
+  </details>
+  <a class="mm-link" href="fundamentals.html">Fundamentals</a>
+  <a class="mm-link" href="book.html">Book</a>
+  <a class="mm-link" href="tiles.html">Tiles</a>
+  <a class="mm-cta" href="book.html">Preorder the Book</a>
+</div>
+
+<section class="hero">
+  <div class="ghost">美</div>
+  <div class="kicker">How to Setup and Play</div>
+  <h1>American Mah Jongg</h1>
+  <div class="sub">Match the NMJL Card &#183; Jokers &#183; The Charleston</div>
+  <div class="chips">
+    <span class="chip"><b>4</b> players</span>
+    <span class="chip"><b>152</b> tiles</span>
+    <span class="chip"><b>13</b>-tile hand</span>
+    <span class="chip">win gate: <b>match the card</b></span>
+    <span class="chip">difficulty <b>4/5</b></span>
+  </div>
+</section>
+
+<!-- 01 SNAPSHOT -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">01 &#183; Snapshot</div>
+    <h2>The whole game at a glance</h2>
+    <div class="snap">
+      <div>Players</div><div>4 standard &#183; play runs to the right (counterclockwise). The game also documents 2/3/5/6-handed adjustments.</div>
+      <div>Tiles</div><div>152: 108 suits (Craks, Bams, Dots) + 16 winds + 12 dragons + 8 flowers + 8 jokers</div>
+      <div>Hand</div><div>13 tiles in hand (dealer 14) &#183; a winning hand is 14 tiles</div>
+      <div>Win gate</div><div>None beyond matching a card hand. Your 14 tiles must exactly match one printed hand on the current NMJL card &#8211; no free-form sets, no sequences.</div>
+      <div>Rounds</div><div>Pivot Player rounds &#8211; 4 games per round; the Pivot shifts one seat each round</div>
+      <div>Scoring</div><div>Direct payout &#183; the hand's printed card value, with doublers</div>
+      <div>Signature</div><div>The NMJL card: every legal winning hand for the year is printed on a card you buy. You don't invent hands, you copy one of those exact patterns, and the whole catalogue is replaced annually</div>
+    </div>
+    <p class="muted">Best for players who enjoy pattern-matching and puzzle play over free-form set-building, social four-player tables, and groups who don't mind buying a fresh card each year.</p>
+  </div>
+</section>
+
+<!-- 02 PLAY NOW -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">02 &#183; Play Now</div>
+    <h2>The 60-second on-ramp</h2>
+    <div class="rail">
+      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <ol>
+        <li>Four players, and the current year's NMJL card on the table. Every legal winning hand is printed there; your whole job is to copy one of them.</li>
+        <li>Use all 152 tiles: three suits (Craks, Bams, Dots, 1&#8211;9), winds, dragons, 8 flowers (all interchangeable), and 8 jokers (wild).</li>
+        <li>Pick East (the dealer). Each player builds a wall 19 stacks long, 2 high. Deal so the dealer holds 14 tiles and the other three hold 13 each.</li>
+        <li>Charleston first: pass 3 tiles at a time &#8211; right, across, left &#8211; to trade away tiles you can't use. Never pass a joker.</li>
+        <li>East discards (and names it). Play moves to the right: draw a tile, optionally expose a group of 3+, then discard and name it out loud.</li>
+        <li>Claim a named discard only to complete an exposure of 3+ identical tiles, or to win &#8211; never for a single or a pair. Win the instant your 14 tiles match a card hand; the winner is paid the hand's printed value, with at least one player always paying double.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TILES -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">03 &#183; Tiles</div>
+    <h2>What's on the table</h2>
+    <p>American Mah Jongg uses the full three-suit, honour-tile base, plus flowers and jokers. The American names differ from the Asian ones, so learn them once: Craks (characters), Bams (bamboo), and Dots (circles).</p>
+    <div class="rows">
+      <div class="r"><b>Craks, Bams, Dots &#183; 108</b><span>1&#8211;9, four copies each.</span></div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Craks</b><br><span class="cjk">萬</span> &#183; &#215;4 each</div>
+        <div class="suitstrip">
+          <span class="tile man stacked"><span class="rk">1</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">2</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">3</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">4</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">5</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">6</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">7</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">8</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">9</span><span class="cjk sym">萬</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Dots</b><br><span class="cjk">筒</span> &#183; &#215;4 each</div>
+        <div class="suitstrip">
+          <span class="tile dot stacked"><span class="rk">1</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">2</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">4</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">6</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">7</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">8</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">9</span><span class="sym">&#9679;</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Bams</b><br><span class="cjk">索</span> &#183; &#215;4 each</div>
+        <div class="suitstrip">
+          <span class="tile bam stacked"><span class="rk">1</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">2</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">3</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">4</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">5</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">6</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">7</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">8</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">9</span><span class="sym"><span class="bar"></span></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Winds &amp; dragons &#183; 28</b><span>Four each of the winds and dragons. Each dragon is paired with a suit: Red with Craks, Green with Bams, White (almost always called the "Soap") with Dots. In year hands that spell out a date, the Soap doubles as a zero.</span></div>
+    </div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red &#215;4<br>(with Craks)</div></div>
+      <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green &#215;4<br>(with Bams)</div></div>
+      <div class="tcell"><span class="tile wht">白</span><div class="lbl">"Soap" &#215;4<br>(with Dots)</div></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Flowers &#183; 8</b><span>Unlike the Asian sets, which split flowers and seasons into matched pairs, American uses eight identical, fully interchangeable flowers. Any flower is the same as any other. Kept in hand and played in any card hand that calls for flowers &#8211; not revealed and replaced like Asian bonus tiles.</span></div>
+    </div>
+    <div class="tilegrid" style="grid-template-columns:repeat(4,minmax(64px,1fr)); max-width:300px;">
+      <div class="tcell"><span class="tile flw cjk">春</span><div class="lbl">Season 1</div></div>
+      <div class="tcell"><span class="tile flw cjk">夏</span><div class="lbl">Season 2</div></div>
+      <div class="tcell"><span class="tile flw cjk">秋</span><div class="lbl">Season 3</div></div>
+      <div class="tcell"><span class="tile flw cjk">冬</span><div class="lbl">Season 4</div></div>
+      <div class="tcell"><span class="tile flw cjk">梅</span><div class="lbl">Flower 1</div></div>
+      <div class="tcell"><span class="tile flw cjk">蘭</span><div class="lbl">Flower 2</div></div>
+      <div class="tcell"><span class="tile flw cjk">竹</span><div class="lbl">Flower 3</div></div>
+      <div class="tcell"><span class="tile flw cjk">菊</span><div class="lbl">Flower 4</div></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Jokers &#183; 8</b><span>American's wild tile. Stands in for any natural tile, but only inside a group of three or more identical tiles: a pung, kong, quint, or sextet. Never a single, never part of a pair. A different mechanic from the Malaysian fei or the Vietnamese jokers; don't assume it follows their rules.</span></div>
+    </div>
+    <div class="tilegrid" style="grid-template-columns:repeat(4,minmax(64px,1fr)); max-width:300px;">
+      <div class="tcell"><span class="tile jok">J</span><div class="lbl">Joker &#215;8</div></div>
+    </div>
+    <div class="codebar">Total: <b>152 tiles</b> = 36 Craks + 36 Bams + 36 Dots + 16 winds + 12 dragons + 8 flowers + 8 jokers</div>
+  </div>
+</section>
+
+<!-- 04 BUILDING A HAND -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">04 &#183; Building a Hand</div>
+    <h2>Six groupings, no sequences, and the joker</h2>
+    <p>American hands are built from six named groupings, all defined by the card. There are no sequences: every grouping is a single tile, a pair, or a run of identical tiles.</p>
+    <div class="rows">
+      <div class="r"><b>Single</b><span>One tile. No joker allowed.</span></div>
+      <div class="r"><b>Pair</b><span>Two identical tiles. No joker allowed.</span></div>
+      <div class="r"><b>Pung</b><span>Three identical tiles. Joker allowed.</span></div>
+      <div class="r"><b>Kong</b><span>Four identical tiles. Joker allowed.</span></div>
+      <div class="r"><b>Quint</b><span>Five identical tiles. Joker allowed.</span></div>
+      <div class="r"><b>Sextet</b><span>Six identical tiles. Joker allowed.</span></div>
+    </div>
+    <div class="note red"><b>No sequences</b> American Mah Jongg has no chows and no runs. You never build "1-2-3 of a suit." Every grouping on the card is identical tiles, or a single, which is why claiming a discard is only ever to complete a group of 3 or more.</div>
+    <h3>Concealed vs. exposed</h3>
+    <p>Each hand on the card is marked Concealed (C) or Exposed (X). An exposed hand lets you claim discards and turn completed groups face-up on your rack as you build. A concealed hand must be completed without exposing any tiles, though joker exchanges are still allowed, since swapping a joker exposes nothing.</p>
+    <h3>The joker</h3>
+    <div class="rows">
+      <div class="r"><b>Only in groups of 3+</b><span>A joker can stand for any natural tile inside a pung, kong, quint, or sextet. It can never be a single or part of a pair, and never appears in any visual-appeal grouping the card may list.</span></div>
+      <div class="r"><b>Multiple jokers per group</b><span>An exposed group may hold several jokers as long as it contains at least one natural tile, the claimed tile, when you expose it.</span></div>
+      <div class="r"><b>All jokers when concealed</b><span>A concealed group at Mah Jongg may legally be made entirely of jokers, since nothing was exposed.</span></div>
+      <div class="r"><b>A discarded joker is dead</b><span>The instant a joker is thrown it can never be claimed, for an exposure or for a win. It's always safe to discard a joker.</span></div>
+    </div>
+    <p style="margin-top:14px;"><b>Complete hand:</b> 14 tiles that exactly match one printed hand on the current NMJL card. There is no free-form set-building; you pick one specific pattern off the card and assemble precisely those 14 tiles.</p>
+    <div class="note example">
+      <span class="ex-label">Illustrative grouping &#8211; not a real card hand</span>
+      <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile flw cjk">花</span><span class="tile flw cjk">花</span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile man stacked"><span class="rk">5</span><span class="cjk sym">萬</span></span><span class="tile man stacked"><span class="rk">5</span><span class="cjk sym">萬</span></span><span class="tile man stacked"><span class="rk">5</span><span class="cjk sym">萬</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile cjk">西</span><span class="tile cjk">西</span><span class="tile cjk">西</span><span class="tile cjk">西</span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile cjk red">中</span><span class="tile cjk red">中</span><span class="tile cjk red">中</span><span class="tile jok">J</span><span class="tile jok">J</span>
+        </span>
+      </div>
+      <div class="ex-note">A pair, a pung, a kong, and a quint borrowing two jokers &#8211; 14 tiles. This is a structural illustration only, not a hand from any real card: NMJL's printed hands are the League's copyrighted work, so this book teaches you how to read a card rather than reproducing one. Jokers appear only in the quint here, never in the flower pair.</div>
+    </div>
+    <div class="note red"><b>Win gate: none beyond matching a card hand</b> If your 14 tiles match a card line, you win. There is no point or pattern threshold to clear.</div>
+  </div>
+</section>
+
+<!-- 05 SETUP -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">05 &#183; Setup</div>
+    <h2>Seats, wall, the deal, and the Charleston</h2>
+    <div class="rows">
+      <div class="r"><b>Seats</b><span>Host starts as East at home games; in public games, everyone rolls two dice and the highest total is East. Play runs to the right (counterclockwise): East &#8594; South &#8594; West &#8594; North.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 360 340" width="360" height="340"><rect x="20" y="20" width="320" height="300" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/><path d="M 274.1 156.8 A 95 95 0 0 0 85.0 170.0 A 95 95 0 0 0 155.4 261.8" fill="none" stroke="#cbb98a" stroke-width="2" stroke-linecap="round" marker-end="url(#sa)"/><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs><rect x="140" y="145" width="80" height="50" rx="6" fill="rgba(243,236,219,0.08)" stroke="#cbb98a" stroke-width="1"/><text x="180" y="174" text-anchor="middle" fill="#cbb98a" font-size="10" letter-spacing="1">TABLE</text><rect x="272" y="118" width="58" height="104" rx="6" fill="none" stroke="#c0341f" stroke-width="2.5"/><text x="301" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#26481;</text><text x="301" y="180" text-anchor="middle" fill="#cbb98a" font-size="10">EAST</text><text x="301" y="195" text-anchor="middle" fill="#ffb4a3" font-size="8">DEALER / PIVOT</text><circle cx="275" cy="170" r="4.5" fill="#c0341f"/><rect x="128" y="34" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="64" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21335;</text><text x="180" y="80" text-anchor="middle" fill="#cbb98a" font-size="10">SOUTH</text><rect x="30" y="118" width="58" height="104" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="59" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#35199;</text><text x="59" y="178" text-anchor="middle" fill="#cbb98a" font-size="10">WEST</text><rect x="128" y="252" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="282" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21271;</text><text x="180" y="298" text-anchor="middle" fill="#cbb98a" font-size="10">NORTH</text><g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle"><circle cx="318" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="318" y="134" fill="#0c3b2e">1</text><circle cx="220" cy="46" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="50" fill="#0c3b2e">2</text><circle cx="76" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="76" y="134" fill="#0c3b2e">3</text><circle cx="220" cy="264" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="268" fill="#0c3b2e">4</text></g></svg>
+      <div class="cap"><b>Seating &amp; play direction.</b> East's panel is outlined in red with the starting dot and marked Dealer / Pivot. Numbers &#9312;&#8211;&#9315; follow the order of play, which runs to the right (counterclockwise): East, then South, then West, then North. American has no rotating prevailing-wind round of the East/South kind &#8211; instead the seats shift on a fixed schedule through the Pivot Player system (Section 09).</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Wall</b><span>Each player builds a wall 19 stacks long, 2 tiles high: 38 tiles per side, 152 total. Four sections close into the square.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 240" width="320" height="240">
+        <rect x="70" y="22" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="16" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">SOUTH &#8211; 19 stacks &#215;2 = 38</text>
+        <rect x="70" y="200" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="232" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">NORTH &#8211; 19 stacks &#215;2 = 38</text>
+        <rect x="32" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="14" y="120" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(-90 14 120)">WEST &#8211; 19 stacks &#215;2 = 38</text>
+        <rect x="270" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="306" y="120" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(90 306 120)">EAST &#8211; 19 stacks &#215;2 = 38</text>
+        <rect x="70" y="50" width="180" height="140" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
+        <text x="160" y="124" text-anchor="middle" font-size="10" fill="#9b9486" font-family="sans-serif">closed square &#183; 152 tiles</text>
+      </svg>
+      <div class="cap"><b>Wall build.</b> Top-down view of the four wall sections forming the square. With East on the right, South sits at the top (next in turn order), West sits across, and North sits at the bottom, last before play returns to East. East's wall is marked in gold because the dealer's wall is served and broken first.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Serve &amp; break</b><span>East rolls both dice, then serves the wall: pushes its right end toward the center at about 45&#176;. Counting in from that end by the dice total marks the break. Tiles left of the break are used first; tiles right of it are retracted to East's rack and served last, after every other wall is used up.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 340 150" width="340" height="150">
+        <text x="170" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">East's served wall (right end pushed toward center)</text>
+        <!-- wall strip -->
+        <g>
+          <rect x="30" y="40" width="280" height="34" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+          <!-- break gap -->
+          <rect x="232" y="38" width="6" height="38" fill="#efe7d4"/>
+          <line x1="235" y1="34" x2="235" y2="82" stroke="#bd8e2a" stroke-width="2"/>
+          <circle cx="235" cy="30" r="4" fill="#bd8e2a"/>
+          <text x="235" y="20" text-anchor="middle" font-size="9" fill="#8a6510" font-family="sans-serif">BREAK</text>
+        </g>
+        <!-- left-of-break label -->
+        <text x="130" y="60" text-anchor="middle" font-size="9.5" fill="#5b554a" font-family="sans-serif">used first &#8211; drawn starting from the break</text>
+        <path d="M 230 96 L 40 96" stroke="#9b9486" stroke-width="1.2" marker-end="url(#arr3)"/>
+        <defs><marker id="arr3" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#9b9486"/></marker></defs>
+        <text x="230" y="108" text-anchor="middle" font-size="8" fill="#8a6510" font-family="sans-serif">① first</text>
+        <text x="40" y="108" text-anchor="middle" font-size="8" fill="#9b9486" font-family="sans-serif">last in this zone</text>
+        <!-- right-of-break -->
+        <text x="285" y="60" text-anchor="middle" font-size="9" fill="#8a6510" font-family="sans-serif">served</text>
+        <text x="285" y="71" text-anchor="middle" font-size="9" fill="#8a6510" font-family="sans-serif">last</text>
+        <text x="170" y="125" text-anchor="middle" font-size="9" fill="#9b9486" font-family="sans-serif">count in from the right end = the dice total</text>
+      </svg>
+      <div class="cap"><b>Break point.</b> East counts in from the right end of the served wall by the dice total to set the break. Everything left of the break is drawn first (right to left); the short stack right of the break is retracted to East's rack and served last, after all other walls are exhausted.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>No dead wall</b><span>No tiles are carved off as a reserve; play simply continues down the live wall until it runs out. One consequence worth flagging: declaring a kong earns no replacement draw here. You expose the four tiles and take your discard as normal.</span></div>
+      <div class="r"><b>Deal</b><span>Selection begins at the end of the served wall closest to the center. East selects first, 4 tiles at a time, then South, West, North in turn: three full passes until everyone holds 12. If East's wall runs out mid-deal, North (the next player clockwise) serves their wall, and selection continues from it.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 640 150" width="640" height="150">
+        <text x="320" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">read right &#8594; left (chronological order tiles leave the wall) · 3 full passes = 12 tiles each</text>
+        <g font-family="sans-serif" font-size="9" fill="#1d1a15">
+          <!-- 12 stacks, right to left: E S W N  E S W N  E S W N ; each stack a 2x2 block of 4 cells.
+               Block pitch 50px. Rightmost block at x=592. Order labels per block. East blocks gold-outlined. -->
+          <!-- helper geometry done inline -->
+          <!-- Pass 1 -->
+          <g><rect x="592" y="38" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="602" y="52" text-anchor="middle">E</text>
+             <rect x="614" y="38" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="624" y="52" text-anchor="middle">E</text>
+             <rect x="592" y="60" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="602" y="74" text-anchor="middle">E</text>
+             <rect x="614" y="60" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="624" y="74" text-anchor="middle">E</text></g>
+          <g><rect x="542" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="552" y="52" text-anchor="middle">S</text>
+             <rect x="564" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="574" y="52" text-anchor="middle">S</text>
+             <rect x="542" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="552" y="74" text-anchor="middle">S</text>
+             <rect x="564" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="574" y="74" text-anchor="middle">S</text></g>
+          <g><rect x="492" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="502" y="52" text-anchor="middle">W</text>
+             <rect x="514" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="524" y="52" text-anchor="middle">W</text>
+             <rect x="492" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="502" y="74" text-anchor="middle">W</text>
+             <rect x="514" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="524" y="74" text-anchor="middle">W</text></g>
+          <g><rect x="442" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="452" y="52" text-anchor="middle">N</text>
+             <rect x="464" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="474" y="52" text-anchor="middle">N</text>
+             <rect x="442" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="452" y="74" text-anchor="middle">N</text>
+             <rect x="464" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="474" y="74" text-anchor="middle">N</text></g>
+          <!-- Pass 2 -->
+          <g><rect x="392" y="38" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="402" y="52" text-anchor="middle">E</text>
+             <rect x="414" y="38" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="424" y="52" text-anchor="middle">E</text>
+             <rect x="392" y="60" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="402" y="74" text-anchor="middle">E</text>
+             <rect x="414" y="60" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="424" y="74" text-anchor="middle">E</text></g>
+          <g><rect x="342" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="352" y="52" text-anchor="middle">S</text>
+             <rect x="364" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="374" y="52" text-anchor="middle">S</text>
+             <rect x="342" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="352" y="74" text-anchor="middle">S</text>
+             <rect x="364" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="374" y="74" text-anchor="middle">S</text></g>
+          <g><rect x="292" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="302" y="52" text-anchor="middle">W</text>
+             <rect x="314" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="324" y="52" text-anchor="middle">W</text>
+             <rect x="292" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="302" y="74" text-anchor="middle">W</text>
+             <rect x="314" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="324" y="74" text-anchor="middle">W</text></g>
+          <g><rect x="242" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="252" y="52" text-anchor="middle">N</text>
+             <rect x="264" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="274" y="52" text-anchor="middle">N</text>
+             <rect x="242" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="252" y="74" text-anchor="middle">N</text>
+             <rect x="264" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="274" y="74" text-anchor="middle">N</text></g>
+          <!-- Pass 3 -->
+          <g><rect x="192" y="38" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="202" y="52" text-anchor="middle">E</text>
+             <rect x="214" y="38" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="224" y="52" text-anchor="middle">E</text>
+             <rect x="192" y="60" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="202" y="74" text-anchor="middle">E</text>
+             <rect x="214" y="60" width="20" height="20" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="224" y="74" text-anchor="middle">E</text></g>
+          <g><rect x="142" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="152" y="52" text-anchor="middle">S</text>
+             <rect x="164" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="174" y="52" text-anchor="middle">S</text>
+             <rect x="142" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="152" y="74" text-anchor="middle">S</text>
+             <rect x="164" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="174" y="74" text-anchor="middle">S</text></g>
+          <g><rect x="92" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="102" y="52" text-anchor="middle">W</text>
+             <rect x="114" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="124" y="52" text-anchor="middle">W</text>
+             <rect x="92" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="102" y="74" text-anchor="middle">W</text>
+             <rect x="114" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="124" y="74" text-anchor="middle">W</text></g>
+          <g><rect x="42" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="52" y="52" text-anchor="middle">N</text>
+             <rect x="64" y="38" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="74" y="52" text-anchor="middle">N</text>
+             <rect x="42" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="52" y="74" text-anchor="middle">N</text>
+             <rect x="64" y="60" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><text x="74" y="74" text-anchor="middle">N</text></g>
+        </g>
+        <path d="M 636 100 L 40 100" stroke="#9b9486" stroke-width="1.2" marker-end="url(#arrowleft)"/>
+        <defs><marker id="arrowleft" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#9b9486"/></marker></defs>
+        <text x="320" y="118" text-anchor="middle" font-size="9" fill="#9b9486">direction of dealing: right to left, one 4-tile stack at a time, E &#8594; S &#8594; W &#8594; N &#8594; E… (3 full passes = 12 tiles each)</text>
+      </svg>
+      <div class="cap"><b>Dealing, right-to-left stack pattern.</b> Read right to left, the chronological order tiles leave the wall. Three full E-S-W-N passes give everyone 12 tiles (East's stacks outlined in gold); the finale below adds the last tiles.</div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 220 140" width="220" height="140">
+        <text x="110" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">the finale &#8211; 3 columns × 2 rows</text>
+        <!-- top row: E, W, E -->
+        <rect x="20" y="35" width="50" height="34" fill="#0c3b2e" stroke="#093024"/><text x="45" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">E</text>
+        <rect x="85" y="35" width="50" height="34" fill="#0c3b2e" stroke="#093024"/><text x="110" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">W</text>
+        <rect x="150" y="35" width="50" height="34" fill="#0c3b2e" stroke="#093024"/><text x="175" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">E</text>
+        <!-- bottom row: S, N, blank -->
+        <rect x="20" y="73" width="50" height="34" fill="#0c3b2e" stroke="#093024"/><text x="45" y="95" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">S</text>
+        <rect x="85" y="73" width="50" height="34" fill="#0c3b2e" stroke="#093024"/><text x="110" y="95" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">N</text>
+        <rect x="150" y="73" width="50" height="34" fill="none" stroke="#cbbf9f" stroke-dasharray="3 3"/>
+        <text x="110" y="122" text-anchor="middle" font-size="9" fill="#9b9486" font-family="sans-serif">dashed cell = blank, not drawn</text>
+      </svg>
+      <div class="cap"><b>American's finale, verified against the source procedure.</b> Top row reads E, W, E; bottom row reads S, N, blank. East takes the top tile of stack 1 and the top tile of stack 3 (the two E's), reaching 14. South takes the end tile under stack 1, West takes the top tile of stack 2, and North takes the end tile under stack 2 &#8211; each reaching 13. The bottom-right cell is genuinely left untaken, not a colored tile.</div>
+    </div>
+    <div class="codebar">Dealer = 14 tiles &#183; South &#183; West &amp; North = 13 tiles each</div>
+    <div class="note red"><b>Trap</b> Almost everything moves to the right: deal selection and play order both run counterclockwise. The one moment it flips is when a wall runs dry &#8211; the next wall is served by North, clockwise.</div>
+    <h3>The Charleston</h3>
+    <p>Before any tile is discarded, American plays the Charleston: passing unwanted tiles to improve everyone's hand. It's unique to this variant. First, organize your tiles on the sloped rack and pick out the card hands you might chase &#8211; there is no penalty for racking before others finish. Two firm rules throughout: jokers may never be passed, and all passed tiles travel face-down.</p>
+    <div class="rows">
+      <div class="r"><b>First Charleston &#8211; mandatory</b><span>Three passes of exactly 3 tiles: right, then across, then left. On the third pass (left) you may blind-pass 1, 2, or all 3 of the tiles you just received from your right, without looking at them, as long as your total pass is 3. You must not peek at the tiles you blind-pass.</span></div>
+      <div class="r"><b>Second Charleston &#8211; optional</b><span>Passes reverse: left, across, right (the blind pass moves to the final right). It can only be started after the first is fully complete. Any player may object without giving a reason, but must say so before anyone has looked at tiles from its first pass. Object in time and the table skips to the Courtesy Pass; object too late and the second Charleston becomes mandatory for everyone.</span></div>
+      <div class="r"><b>Courtesy Pass &#8211; optional, always last</b><span>One final exchange directly across: each pair of opposite players may swap 0, 1, 2, or 3 tiles, the number set by whoever wants to pass the fewest. It happens even if the second Charleston was skipped, and each opposite pair decides independently.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 360 230" width="360" height="230">
+        <rect x="20" y="20" width="320" height="190" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/>
+        <!-- four seats -->
+        <text x="180" y="44" text-anchor="middle" fill="#f3ecdb" font-size="11" font-family="sans-serif">YOU</text>
+        <text x="316" y="118" text-anchor="middle" fill="#f3ecdb" font-size="11" font-family="sans-serif">RIGHT</text>
+        <text x="180" y="195" text-anchor="middle" fill="#f3ecdb" font-size="11" font-family="sans-serif">ACROSS</text>
+        <text x="44" y="118" text-anchor="middle" fill="#f3ecdb" font-size="11" font-family="sans-serif">LEFT</text>
+        <!-- pass 1: right -->
+        <path d="M 200 48 A 90 90 0 0 1 300 108" fill="none" stroke="#1f7a4d" stroke-width="2" marker-end="url(#cr1)"/>
+        <text x="270" y="64" fill="#9fd9bb" font-size="9" font-family="sans-serif">① right</text>
+        <!-- pass 2: across -->
+        <path d="M 188 56 L 188 182" fill="none" stroke="#cbb98a" stroke-width="2" marker-end="url(#cr2)"/>
+        <text x="198" y="116" fill="#9fc3df" font-size="9" font-family="sans-serif">② across</text>
+        <!-- pass 3: left -->
+        <path d="M 160 48 A 90 90 0 0 0 60 108" fill="none" stroke="#bd8e2a" stroke-width="2" marker-end="url(#cr3)"/>
+        <text x="70" y="64" fill="#e8c878" font-size="9" font-family="sans-serif">③ left</text>
+        <defs>
+          <marker id="cr1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1f7a4d"/></marker>
+          <marker id="cr2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker>
+          <marker id="cr3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#bd8e2a"/></marker>
+        </defs>
+      </svg>
+      <div class="cap"><b>First Charleston pass directions.</b> Three mandatory passes of 3 tiles each: &#9312; right, &#9313; across, &#9314; left (blind pass allowed on the left). The optional second Charleston reverses these to left, across, right; the optional Courtesy Pass is a final across-only swap.</div>
+    </div>
+    <div class="note green"><b>Heavenly &amp; Earthly Hands</b> If East already holds a complete winning hand before the Charleston begins, East may declare immediately &#8211; no Charleston is played, and it pays double as a self-pick. If East's hand completes at the close of any Charleston phase, East may declare then, also doubled; if it comes together mid-phase, that phase must finish first.</div>
+    <p>Once the first Charleston, the optional second Charleston, and the optional Courtesy Pass are done, every player holds their 13 tiles (East holds 14). The game officially begins when East makes the first discard.</p>
+  </div>
+</section>
+
+<!-- 06 TURN & CALLS -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <h2>Draw, act, discard, react</h2>
+    <h3 style="margin-top:0;">Your turn</h3>
+    <div class="rows">
+      <div class="r"><b>1 &#183; Take a tile</b><span>Draw the next tile from the live wall, or take your turn by claiming the previous discard.</span></div>
+      <div class="r"><b>2 &#183; Action (optional)</b><span>If Exposed, turn a completed pung, kong, quint, or sextet face-up on your rack &#8211; a kong earns no replacement draw. Perform a joker exchange. Or declare Mah Jongg by self-pick, checklist first.</span></div>
+      <div class="r"><b>3 &#183; Discard</b><span>Place one tile face-up and name it clearly. Your turn ends; the reaction window opens.</span></div>
+    </div>
+    <div class="note green"><b>Concealed groups stay hidden</b> No need to declare or expose a concealed kong, quint, or sextet. American never announces a concealed group; it just sits in your hand until you reveal the whole hand at Mah Jongg.</div>
+    <h3>The joker exchange</h3>
+    <p>On your turn, after drawing or after completing an exposure, you may swap a matching natural tile from your hand for a joker sitting in any exposed group, yours or an opponent's. You can do several in one turn.</p>
+    <div class="rows">
+      <div class="r"><b>How it works</b><span>Announce it, hand the natural tile to the exposure's owner, they hand you the joker. Place it in your rack, or declare Mah Jongg at once if it completes your hand, treated as self-pick.</span></div>
+      <div class="r"><b>Restrictions</b><span>You cannot claim a discard to do a joker exchange; discards are only for exposures or for winning. You also cannot put a joker from your hand into an existing exposure. Starting an exchange, like discarding, locks all your own exposures for the rest of the game.</span></div>
+    </div>
+    <h3>Reactions to a discard</h3>
+    <p>The window opens the moment a discard is named or hits the table, and closes when the next player takes their next tile and acts.</p>
+    <div class="rows">
+      <div class="r"><b>Claim for an exposure</b><span>Any player may claim the most recent natural discard to complete a pung, kong, quint, or sextet, for an Exposed hand. Never for a single, a pair, or a visual-appeal grouping.</span></div>
+      <div class="r"><b>Declare Mah Jongg</b><span>Claim the discard if it completes your 14-tile card hand. Checklist first.</span></div>
+    </div>
+    <div class="note red"><b>No chow calls</b> There are no sequences in this game, so a discard is only ever claimed to complete a group of three or more identical tiles &#8211; never to build a run.</div>
+    <div class="codebar">Priority: <b>MAH JONGG</b> &gt; <b>EXPOSURE CLAIM</b> &nbsp;&#183;&nbsp; a discarded joker is dead the instant it's thrown &nbsp;&#183;&nbsp; two identical discards in a row: only the second is claimable</div>
+    <div class="note gold"><b>Simultaneous exposure claims</b> Whichever claimant is next in turn order after the discarder wins &#8211; unless another claimant has already begun exposing tiles. A Mah Jongg claim always beats an exposure claim. An exposure itself can be rearranged freely until you discard or start a joker exchange, at which point it locks for the rest of the game.</div>
+    <h3>Declaring Mah Jongg: the checks</h3>
+    <div class="rows">
+      <div class="r"><b>&#9312; Shape</b><span>Your 14 tiles must exactly match one printed hand on the current card: the right groupings, right suits, right counts.</span></div>
+      <div class="r"><b>&#9313; Gate</b><span>None. If the 14 tiles match a card hand, it's a legal win. Skip this check.</span></div>
+      <div class="r"><b>&#9314; Blocked?</b><span>Only a dead hand: an invalid exposure, a wrong tile count, an illegal claim, or a misnamed claimed tile not corrected before the turn ends. Any player may call it. A dead hand sits out for the rest of the round but still pays the winner in full at the end. If the death was caused by an invalid exposure, that exposure is returned to the player's rack; jokers sitting in any of that player's other, valid exposures stay on the table and can still be exchanged for by other players.</span></div>
+      <div class="r"><b>&#9315; Declare</b><span>Self-pick: announce, reveal, keep the winning tile visibly separate. Discard win: announce, reveal, leave the winning tile in the discarder's pool. Joker exchange: declare the instant the exchange hands you the winning tile, counted as self-pick.</span></div>
+      <div class="r"><b>Mah Jongg in error</b><span>A false declaration normally just makes that hand dead; everyone else plays on. Exception: if another player already exposed part of their own hand believing the game was over, the hand ends there, and the dealer pays double the supposed value to every player who did not expose their hand.</span></div>
+    </div>
+    <div class="note gold"><b>First-game sidebar</b> Skip this penalty for your first game. Just play, and fix mistakes as they come.</div>
+  </div>
+</section>
+
+<!-- 07 SCORING -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">07 &#183; Scoring</div>
+    <h2>The printed value, doubled or redoubled</h2>
+    <p>Direct payout: no starting point pool, no running bank. Each hand settles immediately when it ends. The value of a win isn't calculated from patterns; it's simply the point value printed beside that hand on the card. The only rule layered on top is the doubling below: at least one player always pays double, and a fully jokerless win can double again.</p>
+    <p>Read the base value straight off the card line you matched. Then check one thing: were any jokers showing in your hand at the moment you declared? A winning hand exposed with no jokers doubles again, up to four times the base &#8211; judged purely on the tiles showing at declaration, so exchanging a joker out before winning still counts as jokerless. This bonus does not apply to hands in the card's Singles and Pairs section, since those values already assume no jokers are allowed.</p>
+    <h3>Settlement</h3>
+    <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px;">
+      <thead><tr style="background:var(--th, rgba(0,0,0,0.04));"><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Win type</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Discarder settles</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Everyone else settles</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);"><b>By discard</b></td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2&#215; base</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1&#215; base</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);"><b>Self-pick / joker exchange</b></td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">&#8211; no discarder</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2&#215; base, all three</td></tr>
+        <tr><td style="padding:7px 10px;"><b>By discard, jokerless</b></td><td style="padding:7px 10px;">4&#215; base</td><td style="padding:7px 10px;">2&#215; base</td></tr>
+        <tr><td style="padding:7px 10px;"><b>Self-pick, jokerless</b></td><td style="padding:7px 10px;">&#8211;</td><td style="padding:7px 10px;">4&#215; base, all three</td></tr>
+      </tbody>
+    </table>
+    <div class="note gold"><b>Two rules to remember</b> At least one player always settles double. And a player whose error forces them to cover all three shares alone at 4&#215; is said to be "paying for the table."</div>
+    <div class="codebar">Discard win, base 25, jokers used: discarder settles <b>50</b> &#183; each other settles <b>25</b> &#183; winner receives <b>100</b></div>
+    <div class="codebar">Self-pick, base 30, jokers used: all three settle <b>60</b> each &#183; winner receives <b>180</b></div>
+    <div class="codebar">Discard win, base 25, jokerless: discarder settles <b>100</b> &#183; each other settles <b>50</b> &#183; winner receives <b>200</b></div>
+    <div class="codebar">Self-pick, base 30, jokerless: all three settle <b>120</b> each &#183; winner receives <b>360</b></div>
+    <div class="note red"><b>Dead hands settle too</b> A player whose hand was declared dead still settles with the winner for the full calculated value announced. They are not exempt.</div>
+    <div class="note gold"><b>Optional &#8211; a table stake</b> Tables that want to track a stake can agree a simple rate before play starts. The point total converts directly into that stake. This is a table convention layered on top of the point values, not a rule of the game.</div>
+  </div>
+</section>
+
+<!-- 08 FAN CATALOG -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">08 &#183; Reading the Card</div>
+    <h2>Card literacy, not free-form skill</h2>
+    <p>The card is published every year by the National Mah Jongg League (NMJL). It lists roughly fifty-plus hands, grouped into themed sections, each printed with a point value and a C/X designation. This is the real skill in American Mah Jongg &#8211; not building sets on the fly, but reading a printed line correctly and assembling exactly what it asks for.</p>
+    <h3 style="margin-top:0;">How a line is built</h3>
+    <p>A printed hand is a string of groupings &#8211; pairs, pungs, kongs, quints, sextets &#8211; that you reproduce exactly. The card sets how many of each grouping, and in which suits. Nothing is invented at the table; you either match a line or you don't.</p>
+    <h3>C vs. X</h3>
+    <p>Every line is marked Concealed (C) or Exposed (X). A Concealed line can't be built from claimed discards: every tile must come from your own draws or a joker exchange. An Exposed line can use claimed discards freely.</p>
+    <h3>Suit rules</h3>
+    <p>A line often allows the same shape in any one suit, or requires different suits for different groups. The card's own colors and notes tell you which &#8211; there's no single universal rule, so this is read off the card itself each year.</p>
+    <div class="note example">
+      <span class="ex-label">Illustrative grouping &#8211; not a real card hand</span>
+      <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile flw cjk">花</span><span class="tile flw cjk">花</span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile man stacked"><span class="rk">5</span><span class="cjk sym">萬</span></span><span class="tile man stacked"><span class="rk">5</span><span class="cjk sym">萬</span></span><span class="tile man stacked"><span class="rk">5</span><span class="cjk sym">萬</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile cjk">西</span><span class="tile cjk">西</span><span class="tile cjk">西</span><span class="tile cjk">西</span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile cjk red">中</span><span class="tile cjk red">中</span><span class="tile cjk red">中</span><span class="tile jok">J</span><span class="tile jok">J</span>
+        </span>
+      </div>
+      <div class="ex-note">A pair, a pung, a kong, and a five-tile quint. Read as groupings: 2 + 3 + 4 + 5 = 14 tiles. This shape is for illustration only.</div>
+    </div>
+    <div class="note gold"><b>On the card itself</b> The actual printed hands change every year and are the League's copyrighted work, so this book never reproduces them. It teaches you how to read a card; to play, you buy the current one from the NMJL.</div>
+  </div>
+</section>
+
+<!-- 09 THE FULL GAME -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">09 &#183; The Full Game</div>
+    <h2>Rounds, ranking, and the finish</h2>
+    <div class="rows">
+      <div class="r"><b>Dealer rotation</b><span>After every game &#8211; a Mah Jongg win or a wall game &#8211; the East seat rotates one position counterclockwise: South becomes the new East, West becomes South, North becomes West, the old East becomes North. There's no exception for East winning, and no dealer repeat of any kind.</span></div>
+      <div class="r"><b>Wall game (the draw)</b><span>If the live wall is exhausted with no one declaring Mah Jongg, the hand ends as a wall game: no winner. No payments change hands. The deal still rotates exactly as it would after a win.</span></div>
+      <div class="r"><b>Round structure &#8211; the Pivot Player</b><span>American has no East/South prevailing-wind rounds. The initial East is the Pivot Player. A round is four games; after every four games, the Pivot physically swaps seats with the player on the Pivot's right. The other two players don't move. The Pivot keeps the dice and begins the new round.</span></div>
+      <div class="r"><b>Two rotations, don't confuse them</b><span>The deal (the East label) passes right after every single hand, without anyone moving. The Pivot seat-swap happens only once every four hands, and is a real change of chairs, but only between the Pivot and the player to the Pivot's right. They run on different clocks.</span></div>
+      <div class="r"><b>Aborts</b><span>None: no nine-terminals, no four-winds, no equivalent. A hand only ends without a winner when the live wall is exhausted.</span></div>
+      <div class="r"><b>Session end</b><span>No fixed number of rounds ends a session. Play continues, Pivot round after Pivot round, until the table agrees to stop &#8211; commonly after an agreed number of rounds or a set time.</span></div>
+      <div class="r"><b>Ranking</b><span>Whoever holds the most chips, or the highest point tally, when the session ends comes out ahead. No formal tiebreaker; settle a tie however the group prefers.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq-band" id="faq">
+  <div class="faq-head">
+    <div class="band-kicker" style="color:var(--pin);">Frequently Asked</div>
+    <h2>Questions players actually ask</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Is there a minimum score or pattern requirement to win, like other variants?</summary>
+      <p>No &#8211; American has no point or pattern threshold at all. If your 14 tiles match a hand printed on the current NMJL card, that's a legal win, full stop. Nothing to count or clear beyond the match itself.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens to a player whose hand is called dead?</summary>
+      <p>They sit out for the rest of the hand &#8211; no more drawing, no more discarding. If the death is called right after they've drawn or claimed on their own turn, they simply don't discard; the turn passes on without them. If the death was caused by an invalid exposure specifically, that exposure gets pulled back onto their rack (it stops counting as exposed) &#8211; but any jokers sitting in the rest of their valid exposures stay on the table and can still be claimed by other players via joker exchange.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does a dead player still have to pay if someone else wins?</summary>
+      <p>Yes &#8211; this is easy to miss. A dead hand still pays the eventual winner the full announced value at the end of the hand, exactly like everyone else at the table. Being dead only takes away your own chance to win; it doesn't excuse you from paying.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is American's Earthly Hand the same idea as in other variants?</summary>
+      <p>Not quite, and worth knowing if you've read another chapter in this book first. In most other variants, an Earthly Hand means a non-dealer winning off the dealer's very first discard. In American, it's specifically about East: East completing a winning hand at the close of any Charleston phase. Only East can declare either a Heavenly or Earthly Hand here, since only East ever holds 14 tiles. And if East's hand comes together mid-Charleston rather than at the end of one, East can't stop and declare early &#8211; the Charleston has to run to completion first, and East only declares if the hand still stands once it's over.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What's &#8220;paying for the table&#8221;?</summary>
+      <p>It's what happens when a player's own error forces them to cover all three other shares alone, at 4× the hand's value, instead of the settlement being split normally across the table. It's the steepest of American's payment scenarios, reserved for genuine mistakes rather than normal wins.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why does it feel like there are two different rotation systems in American?</summary>
+      <p>Because there are, and the chapter flags this directly as easy to confuse. The deal (who's labeled East) passes one seat to the right after every single hand, no exceptions &#8211; even if East just won. Completely separately, the Pivot seat-swap happens only once every four games: the Pivot player physically swaps chairs with the player to their right, while the other two players don't move at all. One is a label that moves every hand; the other is an actual seat change that happens a quarter as often. They run on entirely different clocks.</p>
+    </details>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a minimum score or pattern requirement to win, like other variants?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - American has no point or pattern threshold at all. If your 14 tiles match a hand printed on the current NMJL card, that's a legal win, full stop. Nothing to count or clear beyond the match itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to a player whose hand is called dead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They sit out for the rest of the hand - no more drawing, no more discarding. If the death is called right after they've drawn or claimed on their own turn, they simply don't discard; the turn passes on without them. If the death was caused by an invalid exposure specifically, that exposure gets pulled back onto their rack (it stops counting as exposed) - but any jokers sitting in the rest of their valid exposures stay on the table and can still be claimed by other players via joker exchange."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a dead player still have to pay if someone else wins?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes - this is easy to miss. A dead hand still pays the eventual winner the full announced value at the end of the hand, exactly like everyone else at the table. Being dead only takes away your own chance to win; it doesn't excuse you from paying."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is American's Earthly Hand the same idea as in other variants?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not quite, and worth knowing if you've read another chapter in this book first. In most other variants, an Earthly Hand means a non-dealer winning off the dealer's very first discard. In American, it's specifically about East: East completing a winning hand at the close of any Charleston phase. Only East can declare either a Heavenly or Earthly Hand here, since only East ever holds 14 tiles. And if East's hand comes together mid-Charleston rather than at the end of one, East can't stop and declare early - the Charleston has to run to completion first, and East only declares if the hand still stands once it's over."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's \"paying for the table\"?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It's what happens when a player's own error forces them to cover all three other shares alone, at 4× the hand's value, instead of the settlement being split normally across the table. It's the steepest of American's payment scenarios, reserved for genuine mistakes rather than normal wins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it feel like there are two different rotation systems in American?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because there are, and the chapter flags this directly as easy to confuse. The deal (who's labeled East) passes one seat to the right after every single hand, no exceptions - even if East just won. Completely separately, the Pivot seat-swap happens only once every four games: the Pivot player physically swaps chairs with the player to their right, while the other two players don't move at all. One is a label that moves every hand; the other is an actual seat change that happens a quarter as often. They run on entirely different clocks."
+      }
+    }
+  ]
+}
+</script>
+
+<section class="srcband">
+  <p>This is the full chapter version, built from <i>How_to_Setup_American_Mahjong.pdf</i>, with the National Mah Jongg League named as the authority on the card itself.</p>
+</section>
+
+<section class="fbband">
+  <div class="fb-inner">
+    <h3>Spot something off?</h3>
+    <p class="fb-sub">Played it differently at your table, or think there's a more common way to run a rule? Let us know &#8211; genuinely appreciated, and repeated feedback can shape a revision.</p>
+    <form name="feedback-american-full" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="feedback-american-full" />
+      <p class="fb-hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <label for="fb-name-american-full">Name</label>
+      <input id="fb-name-american-full" type="text" name="name" placeholder="Your name" required />
+      <label for="fb-variant-american-full">Variant</label>
+      <input id="fb-variant-american-full" type="text" name="variant" value="American (full chapter)" readonly />
+      <label for="fb-comments-american-full">Your feedback</label>
+      <textarea id="fb-comments-american-full" name="comments" placeholder="What did we get wrong, or what would you play differently?" required></textarea>
+      <button type="submit">Send feedback</button>
+    </form>
+  </div>
+</section>
+
+<section class="crosslink">
+  <p>Eight more traditions are waiting.</p>
+  <a href="index.html#variants">Explore the Variants</a>
+  <a href="book.html">Preorder the Book</a>
+</section>
+
+<footer>
+  <div class="ftop">
+    <div class="fmark">THE MAHJONG ARCHIVE</div>
+    <ul class="flinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fundamentals.html">Fundamentals</a></li>
+      <li><a href="book.html">Book</a></li>
+      <li><a href="tiles.html">Tiles</a></li>
+      <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+  <p>AMERICAN &#183; FULL CHAPTER</p>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){ mobileMenu.classList.toggle('open'); });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>

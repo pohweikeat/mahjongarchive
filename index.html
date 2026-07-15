@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TWBF6D3Q');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahjong Rules for Every Variant | The Mahjong Archive</title>
+<meta name="description" content="Nine mahjong variants, one sourced reference: Riichi, Sanma, Hong Kong, MCR, Taiwanese, Singaporean, Malaysian, Vietnamese, and American.">
+<link rel="canonical" href="https://mahjongarchive.com/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mahjong Rules for Every Variant | The Mahjong Archive">
+<meta property="og:description" content="Nine mahjong variants, one sourced reference: Riichi, Sanma, Hong Kong, MCR, Taiwanese, Singaporean, Malaysian, Vietnamese, and American.">
+<meta property="og:url" content="https://mahjongarchive.com/index.html">
+<meta property="og:site_name" content="The Mahjong Archive">
+<meta property="og:image" content="https://mahjongarchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mahjong Rules for Every Variant | The Mahjong Archive">
+<meta name="twitter:description" content="Nine mahjong variants, one sourced reference: Riichi, Sanma, Hong Kong, MCR, Taiwanese, Singaporean, Malaysian, Vietnamese, and American.">
+<meta name="twitter:image" content="https://mahjongarchive.com/og-image.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --felt:#0c3b2e; --felt-deep:#082a21; --ivory:#efe7d4; --paper:#fcf9f1;
+    --ink:#1d1a15; --ink-soft:#5b554a; --cream:#f3ecdb; --cream-soft:#d8c79b; --cream-kicker:#cbb98a;
+    --gold:#bd8e2a; --hatsu:#1f7a4d; --pin:#1f5c8c; --chun:#c0341f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--ivory); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
+
+  nav{ position:absolute; top:0; left:0; right:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:26px 46px; }
+  .wordmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--cream); }
+  .nav-links{ display:flex; gap:28px; list-style:none; align-items:center; }
+  .nav-links a{ color:var(--cream-kicker); text-decoration:none; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; }
+  .nav-cta{ background:var(--gold); color:var(--felt-deep) !important; padding:9px 18px; border-radius:3px;
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px !important; }
+
+  /* ---- Desktop dropdown ---- */
+  .nav-links li{ position:relative; }
+  .drop{
+    position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+    background:var(--paper); border-radius:10px; padding:8px; min-width:220px;
+    box-shadow:0 26px 44px -18px rgba(0,0,0,0.5);
+    opacity:0; visibility:hidden; transition:opacity 0.18s;
+    z-index:40;
+  }
+  .drop::before{ content:""; position:absolute; top:-10px; left:0; right:0; height:10px; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop{ opacity:1; visibility:visible; }
+  .drop a{
+    display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:6px;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:600; font-size:12.5px;
+    text-transform:none; letter-spacing:0.01em;
+  }
+  .drop a:hover{ background:rgba(12,59,46,0.06); }
+  .drop .dk{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; width:18px; text-align:center; flex-shrink:0; }
+
+  /* ---- Mobile menu ---- */
+  .nav-toggle{
+    display:none; background:none; border:1px solid rgba(243,236,219,0.35); color:var(--cream);
+    font-size:17px; line-height:1; padding:7px 12px; border-radius:6px; cursor:pointer;
+  }
+  .mobile-menu{
+    display:none; position:absolute; top:74px; left:14px; right:14px; z-index:60;
+    background:var(--paper); border-radius:12px; padding:12px;
+    box-shadow:0 30px 54px -20px rgba(0,0,0,0.55);
+  }
+  .mobile-menu.open{ display:block; }
+  .mm-group summary{
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--ink);
+    cursor:pointer; padding:10px 8px; list-style:none; display:flex; justify-content:space-between; align-items:center;
+  }
+  .mm-group summary::-webkit-details-marker{ display:none; }
+  .mm-group summary::after{ content:"\25BE"; color:var(--ink-soft); }
+  .mm-group[open] summary::after{ content:"\25B4"; }
+  .mm-list{ display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:2px 0 10px; }
+  .mm-list a{
+    display:flex; gap:9px; align-items:center; padding:9px 8px; border-radius:6px; text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:600; font-size:12px;
+  }
+  .mm-list a:active{ background:rgba(12,59,46,0.08); }
+  .mm-list .dk{ font-weight:800; font-size:14px; width:16px; text-align:center; flex-shrink:0; }
+  .mm-link{
+    display:block; padding:12px 8px; border-top:1px solid rgba(29,26,21,0.1); text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px;
+  }
+  .mm-cta{
+    display:block; margin-top:10px; text-align:center; background:var(--gold); color:var(--felt-deep);
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.03em; padding:13px; border-radius:6px; text-decoration:none;
+  }
+
+  /* ================= HERO / PICKER ================= */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:130px 24px 80px;
+    background:
+      radial-gradient(ellipse 900px 560px at 50% 15%, rgba(31,122,77,0.35), transparent 62%),
+      radial-gradient(circle at 50% 60%, var(--felt) 0%, var(--felt-deep) 80%);
+  }
+  .hero .kicker{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:11.5px; letter-spacing:0.3em;
+    text-transform:uppercase; color:var(--cream-kicker); margin-bottom:20px; }
+  .hero h1{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(32px,5.6vw,58px); color:var(--cream);
+    line-height:1.08; max-width:820px; letter-spacing:-0.01em; }
+  .hero p.sub{ margin-top:16px; font-size:14.5px; color:var(--cream-soft); max-width:460px; }
+
+  .picker{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; max-width:640px; margin:50px auto 0; }
+  .seat{
+    background:var(--paper); border-radius:10px; padding:22px 14px; text-decoration:none; color:var(--ink);
+    display:flex; flex-direction:column; align-items:center; gap:8px; transition:transform 0.22s, box-shadow 0.22s;
+    box-shadow:0 14px 26px -16px rgba(0,0,0,0.5); border-bottom:4px solid var(--acc);
+  }
+  .seat:hover{ transform:translateY(-6px); box-shadow:0 22px 34px -16px rgba(0,0,0,0.55); }
+  .seat .schar{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:34px; color:var(--pri); }
+  .seat .sname{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12px; text-align:center; }
+  .seat .splayers{ font-family:"Spline Sans Mono", monospace; font-size:9px; color:var(--ink-soft); text-transform:uppercase; }
+  .hero-foot{ margin-top:36px; font-family:"Spline Sans Mono", monospace; font-size:11px; color:var(--cream-kicker);
+    text-transform:uppercase; letter-spacing:0.08em; }
+
+  /* ================= LEVEL UP ================= */
+  .levelup{ padding:100px 46px; }
+  .lu-head{ text-align:center; max-width:640px; margin:0 auto 60px; }
+  .lu-head .kicker{ font-family:"Spline Sans Mono", monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--pin); margin-bottom:14px; }
+  .lu-head h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(26px,3.4vw,38px); letter-spacing:-0.01em; }
+
+  .steps{ max-width:1000px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:0; position:relative; }
+  .steps::before{ content:""; position:absolute; top:38px; left:60px; right:60px; height:2px;
+    background:repeating-linear-gradient(90deg, rgba(29,26,21,0.25) 0 8px, transparent 8px 16px); z-index:0; }
+  .step{ position:relative; z-index:1; text-align:center; padding:0 20px; }
+  .step .snum{ width:76px; height:76px; border-radius:50%; background:var(--paper); border:2px solid var(--ink);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-family:"Bricolage Grotesque";
+    font-weight:800; font-size:26px; color:var(--acc); }
+  .step h4{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:16px; margin-bottom:8px; }
+  .step p{ font-size:12.5px; color:var(--ink-soft); line-height:1.55; max-width:230px; margin:0 auto 16px; }
+  .btn{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12px; letter-spacing:0.03em; text-transform:uppercase;
+    padding:13px 24px; border-radius:4px; text-decoration:none; display:inline-block; }
+  .btn-out{ border:1.6px solid var(--ink); color:var(--ink); }
+  .btn-fill{ background:var(--gold); color:var(--felt-deep); }
+  .btn-out-cream{ border:1px solid rgba(243,236,219,0.35); color:var(--cream); }
+
+  /* ================= MANIFESTO ================= */
+  .manifesto{ background:var(--felt); padding:110px 46px; }
+  .manifesto-inner{ max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1.35fr 1fr; gap:60px; align-items:center; }
+  .manifesto h2{
+    font-family:"Bricolage Grotesque"; font-weight:800; text-transform:uppercase;
+    font-size:clamp(48px, 8vw, 116px); line-height:0.86; letter-spacing:-0.03em; color:var(--cream);
+  }
+  .manifesto h2 .one{ color:var(--gold); }
+  .manifesto-copy p{ font-size:14.5px; line-height:1.7; color:var(--cream-soft); margin-bottom:16px; }
+  .manifesto-copy p b{ color:var(--cream); }
+  .mini-facts{ display:flex; gap:34px; margin-top:26px; font-family:"Spline Sans Mono", monospace; }
+  .mini-facts b{ display:block; font-size:22px; color:var(--cream); }
+  .mini-facts span{ font-size:9.5px; color:var(--cream-kicker); text-transform:uppercase; letter-spacing:0.07em; }
+
+  /* ================= THE BOOK ================= */
+  .book-band{ background:var(--ivory); padding:110px 46px; }
+  .book-inner{ max-width:1080px; margin:0 auto; display:flex; gap:70px; align-items:center; flex-wrap:wrap; }
+  .book-visual{ perspective:1400px; flex-shrink:0; margin:0 auto; }
+  .bk{ width:240px; height:336px; position:relative; transform-style:preserve-3d; transform:rotateY(-22deg) rotateX(2deg); }
+  .bk-cover{
+    position:absolute; inset:0; border-radius:3px 12px 12px 3px;
+    background:linear-gradient(155deg,#123f30,#0a2e23);
+    border:1px solid rgba(243,236,219,0.14);
+    box-shadow:26px 28px 56px -18px rgba(0,0,0,0.5), inset -28px 0 40px -30px rgba(0,0,0,0.5);
+    padding:28px 24px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .bk-cover .bkick{ font-family:"Spline Sans Mono", monospace; font-size:9px; letter-spacing:0.16em; text-transform:uppercase; color:var(--cream-kicker); }
+  .bk-cover h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:21px; color:var(--cream); line-height:1.12; margin-top:12px; }
+  .bk-cover .bfoot{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:10.5px; color:var(--cream-soft); }
+  .bk-spine{ position:absolute; left:-15px; top:0; bottom:0; width:15px; background:#082a21;
+    transform:rotateY(-90deg); transform-origin:right center; border-radius:3px 0 0 3px; }
+  .bk-pages{ position:absolute; right:-6px; top:5px; bottom:5px; width:8px; background:var(--paper);
+    transform:rotateY(90deg); transform-origin:left center; }
+
+  .book-copy{ flex:1; min-width:300px; }
+  .band-kicker{ font-family:"Spline Sans Mono", monospace; font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--hatsu); margin-bottom:16px; }
+  .book-copy h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(28px,3.4vw,42px);
+    line-height:1.08; letter-spacing:-0.01em; margin-bottom:18px; }
+  .book-copy p{ font-size:14.5px; line-height:1.68; color:var(--ink-soft); margin-bottom:14px; max-width:520px; }
+  .book-feats{ margin:24px 0 30px; display:flex; flex-direction:column; gap:12px; }
+  .bfeat{ display:flex; gap:14px; align-items:baseline; font-size:13.5px; color:var(--ink-soft); }
+  .bfeat::before{ content:"\25C6"; color:var(--gold); font-size:10px; position:relative; top:-1px; }
+  .bfeat b{ color:var(--ink); }
+  .book-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+
+  /* ================= THE TILES ================= */
+  .tiles-band{ background:var(--paper); padding:110px 46px; border-top:1px solid rgba(29,26,21,0.1); }
+  .tiles-head{ max-width:640px; margin:0 auto 24px; text-align:center; }
+  .tiles-head .band-kicker{ color:var(--pin); }
+  .tiles-head h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(28px,3.4vw,40px); letter-spacing:-0.01em; }
+  .tiles-head p{ margin-top:16px; color:var(--ink-soft); font-size:14.5px; line-height:1.65; }
+  .tilewall{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; max-width:940px; margin:46px auto 20px; }
+  .wtile{
+    width:82px; height:108px; background:var(--paper); border:1.8px solid var(--ink); border-bottom:6px solid var(--wacc);
+    border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    transition:transform 0.22s, box-shadow 0.22s; box-shadow:0 10px 18px -12px rgba(29,26,21,0.35);
+  }
+  .wtile:hover{ transform:translateY(-9px); box-shadow:0 22px 30px -14px rgba(29,26,21,0.4); }
+  .wtile .wchar{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:32px; color:var(--wpri); line-height:1; }
+  .wtile .wname{ font-family:"Spline Sans Mono", monospace; font-size:7.5px; letter-spacing:0.05em; text-transform:uppercase; color:var(--ink-soft); }
+  .tiles-note{ max-width:560px; margin:26px auto 34px; text-align:center; font-size:13px; color:var(--ink-soft); line-height:1.65; }
+  .tiles-cta{ text-align:center; }
+
+  /* ================= STEP 01 - THE NINE TABLES ================= */
+  .variants-band{ background:var(--paper); padding:100px 0 90px; border-top:1px solid rgba(29,26,21,0.1); }
+  .vb-head{ text-align:center; max-width:660px; margin:0 auto 56px; padding:0 24px; }
+  .vb-head .band-kicker{ color:var(--hatsu); }
+  .vb-head h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(26px,3.4vw,38px); letter-spacing:-0.01em; }
+  .vb-head p{ margin-top:16px; color:var(--ink-soft); font-size:14.5px; line-height:1.65; }
+
+  .vrow{ padding:52px 46px; border-top:1px solid rgba(29,26,21,0.12); background:var(--paper); }
+  .vrow.alt{ background:var(--ivory); }
+  .vrow-inner{ max-width:1000px; margin:0 auto; display:flex; align-items:center; gap:54px; }
+  .vrow.flip .vrow-inner{ flex-direction:row-reverse; }
+  .vtile{
+    flex-shrink:0; width:126px; height:164px; background:var(--paper); border:2px solid var(--ink);
+    border-bottom:8px solid var(--vacc); border-radius:10px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:9px; box-shadow:0 18px 30px -16px rgba(29,26,21,0.35);
+    transition:transform 0.22s;
+  }
+  .vrow:hover .vtile{ transform:translateY(-6px) rotate(-2deg); }
+  .vtile .vchar{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:54px; color:var(--vpri); line-height:1; }
+  .vtile .vlabel{ font-family:"Spline Sans Mono", monospace; font-size:8.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); }
+  .vinfo{ flex:1; min-width:0; }
+  .vindex{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); letter-spacing:0.12em; margin-bottom:10px; }
+  .vinfo h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(26px,3.2vw,40px); color:var(--vpri);
+    letter-spacing:-0.015em; line-height:1; margin-bottom:14px; }
+  .vinfo p{ font-size:14px; color:var(--ink-soft); line-height:1.66; max-width:580px; margin-bottom:16px; }
+  .vfacts{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink); letter-spacing:0.05em; text-transform:uppercase; }
+  .vfacts .vdots{ color:var(--vpri); letter-spacing:2px; }
+
+  .matrix-block{ max-width:1000px; margin:80px auto 0; padding:0 46px; }
+  .matrix-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px;
+    padding-bottom:12px; border-bottom:2px solid var(--ink); }
+  .matrix-head h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:19px; }
+  .matrix-head span{ font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--ink-soft); letter-spacing:0.06em; }
+  .matrix-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.matrix{ width:100%; border-collapse:collapse; min-width:760px; }
+  table.matrix thead td{
+    background:rgba(12,59,46,0.07); font-family:"Spline Sans Mono", monospace; font-size:10px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); padding:10px 12px;
+    border-bottom:1px solid rgba(29,26,21,0.13);
+  }
+  table.matrix tbody td{ padding:12px; font-size:12.5px; border-bottom:1px solid rgba(29,26,21,0.13); vertical-align:middle; }
+  table.matrix tbody tr:nth-child(even){ background:rgba(12,59,46,0.03); }
+  .m-variant{ display:flex; align-items:center; gap:9px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; white-space:nowrap; }
+  .m-native{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:17px; }
+  .m-mono{ font-family:"Spline Sans Mono", monospace; color:var(--ink-soft); font-size:11.5px; white-space:nowrap; }
+  .matrix-note{ margin-top:14px; font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--ink-soft); letter-spacing:0.04em; }
+  td.m-go{ text-align:center; }
+  td.m-go a{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:17px; text-decoration:none;
+    display:inline-block; transition:transform 0.15s; }
+  td.m-go a:hover{ transform:translateX(3px); }
+  .vbtn{
+    display:inline-block; margin-top:18px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:11.5px;
+    letter-spacing:0.03em; text-transform:uppercase; padding:11px 20px; border-radius:4px; text-decoration:none;
+    border:1.6px solid var(--vpri); color:var(--vpri); transition:background 0.2s, color 0.2s;
+  }
+  .vbtn:hover{ background:var(--vpri); color:var(--paper); }
+
+  @media (max-width:860px){
+    .vrow{ padding:40px 22px; }
+    .vrow-inner, .vrow.flip .vrow-inner{ flex-direction:column; text-align:center; gap:26px; }
+    .vinfo p{ margin-left:auto; margin-right:auto; }
+    .matrix-block{ padding:0 22px; }
+  }
+
+  /* ================= STATS + FOOTER ================= */
+  .stats{ background:var(--felt); color:var(--cream); padding:56px 46px; display:flex; justify-content:center; gap:70px; flex-wrap:wrap; text-align:center; }
+  .stats div b{ display:block; font-family:"Spline Sans Mono", monospace; font-size:28px; color:var(--gold); }
+  .stats div span{ font-family:"Spline Sans Mono", monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--cream-kicker); }
+
+  /* ---- FAQ ---- */
+  .faq-band{ background:var(--paper); padding:100px 46px; }
+  .faq-head{ max-width:760px; margin:0 auto 40px; text-align:center; }
+  .faq-list{ max-width:820px; margin:0 auto; border-top:1px solid rgba(29,26,21,0.15); }
+  .faq-item{ border-bottom:1px solid rgba(29,26,21,0.15); }
+  .faq-item summary{ list-style:none; cursor:pointer; padding:22px 4px; display:flex; justify-content:space-between;
+    align-items:center; gap:16px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:15.5px; color:var(--ink); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"\002B"; font-size:22px; color:var(--ink-soft); flex-shrink:0; font-weight:400; }
+  .faq-item[open] summary::after{ content:"\2212"; }
+  .faq-item p{ padding:0 4px 22px; font-size:13.5px; line-height:1.7; color:var(--ink-soft); max-width:720px; }
+
+  footer{ background:var(--felt-deep); padding:34px 46px; }
+  .ftop{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-bottom:18px; margin-bottom:14px; border-bottom:1px solid rgba(243,236,219,0.12); }
+  .flinks{ display:flex; gap:22px; flex-wrap:wrap; list-style:none; }
+  .flinks a{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--cream-kicker); text-decoration:none; }
+  .flinks a:hover{ color:var(--cream); }
+  footer .fmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--cream); }
+  footer p{ font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--cream-kicker); letter-spacing:0.06em; }
+
+  @media (max-width:860px){
+    .picker{ gap:10px; }
+    .steps{ grid-template-columns:1fr; gap:50px; }
+    .steps::before{ display:none; }
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .manifesto-inner{ grid-template-columns:1fr; gap:36px; }
+    .book-inner{ justify-content:center; text-align:center; }
+    .book-copy p{ margin-left:auto; margin-right:auto; }
+    .bfeat{ justify-content:center; }
+    .book-ctas{ justify-content:center; }
+    .stats{ gap:30px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mahjongarchive.com/#organization",
+      "name": "The Mahjong Archive",
+      "url": "https://mahjongarchive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mahjongarchive.com/og-image.png"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mahjongarchive.com/#website",
+      "url": "https://mahjongarchive.com/",
+      "name": "The Mahjong Archive",
+      "publisher": {
+        "@id": "https://mahjongarchive.com/#organization"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWBF6D3Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<nav>
+  <div class="wordmark">THE MAHJONG ARCHIVE</div>
+  <ul class="nav-links">
+    <li class="has-drop">
+      <a href="#variants">Variants &#9662;</a>
+      <div class="drop">
+        <a href="#v-riichi"><span class="dk" style="color:#1E110D;">立</span>Japanese Riichi</a>
+        <a href="#v-sanma"><span class="dk" style="color:#004EEF;">三</span>Japanese Sanma</a>
+        <a href="#v-hongkong"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+        <a href="#v-taiwan"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+        <a href="#v-mcr"><span class="dk" style="color:#680002;">标</span>MCR / Official</a>
+        <a href="#v-singapore"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+        <a href="#v-malaysian"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+        <a href="#v-vietnam"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+        <a href="#v-american"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+      </div>
+    </li>
+    <li><a href="fundamentals.html">Fundamentals</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="tiles.html">Tiles</a></li>
+    <li><a href="book.html" class="nav-cta">Join the Waitlist</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <details class="mm-group" open>
+    <summary>Variants</summary>
+    <div class="mm-list">
+      <a href="#v-riichi"><span class="dk" style="color:#1E110D;">立</span>Riichi</a>
+      <a href="#v-sanma"><span class="dk" style="color:#004EEF;">三</span>Sanma</a>
+      <a href="#v-hongkong"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+      <a href="#v-taiwan"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+      <a href="#v-mcr"><span class="dk" style="color:#680002;">标</span>MCR</a>
+      <a href="#v-singapore"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+      <a href="#v-malaysian"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+      <a href="#v-vietnam"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+      <a href="#v-american"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+    </div>
+  </details>
+  <a class="mm-link" href="fundamentals.html">Fundamentals</a>
+  <a class="mm-link" href="book.html">Book</a>
+  <a class="mm-link" href="tiles.html">Tiles</a>
+  <a class="mm-cta" href="book.html">Join the Waitlist</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="kicker">The Complete Mahjong Curriculum</div>
+  <h1>Which table are you sitting at tonight?</h1>
+  <p class="sub">Each one opens a complete mahjong tradition. Sourced, taught, and ready to play.</p>
+  <div class="picker">
+    <a href="#" class="seat" style="--pri:#1E110D; --acc:#D80006;"><div class="schar">立</div><div class="sname">Riichi</div><div class="splayers">4P</div></a>
+    <a href="#" class="seat" style="--pri:#004EEF; --acc:#FAF400;"><div class="schar">三</div><div class="sname">Sanma</div><div class="splayers">3P</div></a>
+    <a href="#" class="seat" style="--pri:#E02B20; --acc:#F7B100;"><div class="schar">港</div><div class="sname">Hong Kong</div><div class="splayers">4P</div></a>
+    <a href="#" class="seat" style="--pri:#00008F; --acc:#F60000;"><div class="schar">台</div><div class="sname">Taiwan</div><div class="splayers">4P</div></a>
+    <a href="#" class="seat" style="--pri:#680002; --acc:#D5C95B;"><div class="schar">标</div><div class="sname">MCR</div><div class="splayers">4P</div></a>
+    <a href="#" class="seat" style="--pri:#C41E3A; --acc:#1E658A;"><div class="schar">新</div><div class="sname">Singapore</div><div class="splayers">4P</div></a>
+    <a href="#" class="seat" style="--pri:#1A4D8F; --acc:#FFDD00;"><div class="schar">马</div><div class="sname">Malaysian</div><div class="splayers">3P</div></a>
+    <a href="#" class="seat" style="--pri:#F7A101; --acc:#D3241C;"><div class="schar">越</div><div class="sname">Vietnam</div><div class="splayers">4P</div></a>
+    <a href="#" class="seat" style="--pri:#0A2F5E; --acc:#AD1840;"><div class="schar">美</div><div class="sname">American</div><div class="splayers">4P</div></a>
+  </div>
+  <div class="hero-foot">Tap a tile &#183; Start In Under Ten Minutes.</div>
+</section>
+
+<!-- ================= LEVEL UP ================= -->
+<section class="levelup">
+  <div class="lu-head">
+    <div class="kicker">Level Up</div>
+    <h2>The rails get you playing tonight. Here's what comes next.</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="snum" style="--acc:#1f7a4d;">01</div>
+      <h4>Learn Free</h4>
+      <p>Every variant's Play Now rail is open &#8211; enough to legally start a game with friends.</p>
+      <a href="#variants" class="btn btn-out">Pick a Table</a>
+    </div>
+    <div class="step">
+      <div class="snum" style="--acc:#1f5c8c;">02</div>
+      <h4>Follow the Book</h4>
+      <p>The manual for all nine tables, still being written. Register interest and lock in founding supporter pricing when it's ready.</p>
+      <a href="book.html" class="btn btn-out">Join the Waitlist</a>
+    </div>
+    <div class="step">
+      <div class="snum" style="--acc:#bd8e2a;">03</div>
+      <h4>Own the Tiles</h4>
+      <p>Learn on the set designed to match the book &#8211; 67 custom-crafted designs, one consistent system.</p>
+      <a href="tiles.html" class="btn btn-out">Explore the Set</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="manifesto">
+  <div class="manifesto-inner">
+    <h2>MAHJONG<br>IS NOT <span class="one">ONE</span><br>GAME.</h2>
+    <div class="manifesto-copy">
+      <p><b>It is nine and more.</b> A hand that wins in Hong Kong is worthless in Tokyo. A dealer who keeps their seat in Taiwan loses it every hand under MCR rules. Most tutorials teach "mahjong" as one generic game &#8211; and leave you with rules that only work at one table.</p>
+      <p>The Archive teaches each tradition as its own complete game. Every rule traces to a named authority &#8211; a tournament rulebook, a national federation, or an explicit editorial ruling where the sources are silent.</p>
+      <div class="mini-facts">
+        <div><b>9</b><span>Traditions</span></div>
+        <div><b>100%</b><span>Source-Traced</span></div>
+        <div><b>&lt;10 Min</b><span>To First Hand</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STEP 01 - THE NINE TABLES ================= -->
+<section class="variants-band" id="variants">
+  <div class="vb-head">
+    <div class="band-kicker">Step 01 &#183; The Nine Tables</div>
+    <h2>Meet the nine &#8211; one table at a time</h2>
+    <p>A short introduction to how each tradition actually plays, then all nine side by side. Every value below comes from that variant's own chapter and its named source.</p>
+  </div>
+
+  <div class="vrow" id="v-riichi">
+    <div class="vrow-inner">
+      <div class="vtile" style="--vpri:#1E110D; --vacc:#D80006;"><div class="vchar">立</div><div class="vlabel">Riichi</div></div>
+      <div class="vinfo">
+        <div class="vindex">JAPAN</div>
+        <h3 style="--vpri:#1E110D;">Japanese Riichi</h3>
+        <p>Concealed hands and the riichi declaration &#8211; a bet that locks your hand and raises the stakes for everyone. Defence is half the game: reading discards to dodge dealing in matters as much as building your own winning shape.</p>
+        <div class="vfacts">4 Players &#183; 136 Tiles &#183; 1 Yaku Min. &#183; Difficulty <span class="vdots" style="--vpri:#D80006;">&#9679;&#9679;&#9679;&#9679;&#9675;</span></div>
+        <a class="vbtn" href="#" style="--vpri:#1E110D;">Learn Japanese Riichi</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vrow alt flip" id="v-sanma">
+    <div class="vrow-inner">
+      <div class="vtile" style="--vpri:#004EEF; --vacc:#FAF400;"><div class="vchar">三</div><div class="vlabel">Sanma</div></div>
+      <div class="vinfo">
+        <div class="vindex">JAPAN</div>
+        <h3 style="--vpri:#004EEF;">Japanese Sanma</h3>
+        <p>Riichi with one seat removed and the 2&#8211;8 of characters stripped from the set. Everything runs hotter &#8211; bonuses stack faster, hands complete sooner, and drawn North tiles are set aside for extra value.</p>
+        <div class="vfacts">3 Players &#183; 108 Tiles &#183; 1 Yaku Min. &#183; Difficulty <span class="vdots" style="--vpri:#004EEF;">&#9679;&#9679;&#9679;&#9675;&#9675;</span></div>
+        <a class="vbtn" href="#" style="--vpri:#004EEF;">Learn Japanese Sanma</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vrow" id="v-hongkong">
+    <div class="vrow-inner">
+      <div class="vtile" style="--vpri:#E02B20; --vacc:#F7B100;"><div class="vchar">港</div><div class="vlabel">Hong Kong</div></div>
+      <div class="vinfo">
+        <div class="vindex">HONG KONG</div>
+        <h3 style="--vpri:#E02B20;">Hong Kong Mahjong</h3>
+        <p>The social baseline of the family: draw, discard, call your triplets openly, and race to four sets and a pair. The 3-faan gate keeps it honest &#8211; a structurally complete hand that scores under the gate is not yet a legal win.</p>
+        <div class="vfacts">4 Players &#183; 144 Tiles &#183; 3 Faan Min. &#183; Difficulty <span class="vdots" style="--vpri:#E02B20;">&#9679;&#9675;&#9675;&#9675;&#9675;</span></div>
+        <a class="vbtn" href="#" style="--vpri:#E02B20;">Learn Hong Kong Mahjong</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vrow alt flip" id="v-taiwan">
+    <div class="vrow-inner">
+      <div class="vtile" style="--vpri:#00008F; --vacc:#F60000;"><div class="vchar">台</div><div class="vlabel">Taiwan</div></div>
+      <div class="vinfo">
+        <div class="vindex">TAIWAN</div>
+        <h3 style="--vpri:#00008F;">Taiwanese Mahjong</h3>
+        <p>The biggest hands in the family &#8211; sixteen tiles, five sets and a pair, not the usual fourteen. There is no minimum gate at all, so a hand closes the moment it is complete and the game moves fast. The dealer also keeps the seat on every win, extending winning streaks.</p>
+        <div class="vfacts">4 Players &#183; 144 Tiles &#183; No Minimum &#183; Difficulty <span class="vdots" style="--vpri:#00008F;">&#9679;&#9679;&#9679;&#9675;&#9675;</span></div>
+        <a class="vbtn" href="#" style="--vpri:#00008F;">Learn Taiwanese Mahjong</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vrow" id="v-mcr">
+    <div class="vrow-inner">
+      <div class="vtile" style="--vpri:#680002; --vacc:#D5C95B;"><div class="vchar">标</div><div class="vlabel">MCR</div></div>
+      <div class="vinfo">
+        <div class="vindex">INTERNATIONAL / CHINA</div>
+        <h3 style="--vpri:#680002;">MCR / Chinese Official</h3>
+        <p>The internationally governed standard: 81 named patterns and an 8-point minimum that forces real hand-building, not just completion. Built for variety &#8211; the scoring rewards a different shape every hand.</p>
+        <div class="vfacts">4 Players &#183; 144 Tiles &#183; 8 Points Min. &#183; Difficulty <span class="vdots" style="--vpri:#680002;">&#9679;&#9679;&#9679;&#9679;&#9679;</span></div>
+        <a class="vbtn" href="#" style="--vpri:#680002;">Learn MCR</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vrow alt flip" id="v-singapore">
+    <div class="vrow-inner">
+      <div class="vtile" style="--vpri:#C41E3A; --vacc:#1E658A;"><div class="vchar">新</div><div class="vlabel">Singapore</div></div>
+      <div class="vinfo">
+        <div class="vindex">SINGAPORE</div>
+        <h3 style="--vpri:#C41E3A;">Singaporean Mahjong</h3>
+        <p>The Hong Kong frame with a livelier bonus layer &#8211; flowers, seasons, and four animal tiles whose pairings pay out on the spot. One tai clears the gate; the bonus tiles carry the rest.</p>
+        <div class="vfacts">4 Players &#183; 148 Tiles &#183; 1 Tai Min. &#183; Difficulty <span class="vdots" style="--vpri:#C41E3A;">&#9679;&#9679;&#9675;&#9675;&#9675;</span></div>
+        <a class="vbtn" href="#" style="--vpri:#C41E3A;">Learn Singaporean Mahjong</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vrow" id="v-malaysian">
+    <div class="vrow-inner">
+      <div class="vtile" style="--vpri:#1A4D8F; --vacc:#FFDD00;"><div class="vchar">马</div><div class="vlabel">Malaysian</div></div>
+      <div class="vinfo">
+        <div class="vindex">MALAYSIA</div>
+        <h3 style="--vpri:#1A4D8F;">Malaysian Mahjong</h3>
+        <p>A three-player original on a stripped set &#8211; only the dots suit survives, joined by winds, dragons, and a flower-and-animal bonus group. The narrow suit keeps every hand fast, and the fei, a true wild, keeps it simple to learn.</p>
+        <div class="vfacts">3 Players &#183; 84 Tiles &#183; 5 Fan Min. &#183; Difficulty <span class="vdots" style="--vpri:#1A4D8F;">&#9679;&#9675;&#9675;&#9675;&#9675;</span></div>
+        <a class="vbtn" href="#" style="--vpri:#1A4D8F;">Learn Malaysian Mahjong</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vrow alt flip" id="v-vietnam">
+    <div class="vrow-inner">
+      <div class="vtile" style="--vpri:#F7A101; --vacc:#D3241C;"><div class="vchar">越</div><div class="vlabel">Vietnam</div></div>
+      <div class="vinfo">
+        <div class="vindex">VIETNAM</div>
+        <h3 style="--vpri:#F7A101;">Vietnamese Mahjong</h3>
+        <p>Emperors, empresses, and eight jokers join the set, and any complete hand is a legal win. The jokers are where this variant finds its own personality &#8211; their flexible, unique use adds flavour and depth beyond a standard hand.</p>
+        <div class="vfacts">4 Players &#183; 160 Tiles &#183; No Minimum &#183; Difficulty <span class="vdots" style="--vpri:#F7A101;">&#9679;&#9679;&#9679;&#9679;&#9679;</span></div>
+        <a class="vbtn" href="#" style="--vpri:#F7A101;">Learn Vietnamese Mahjong</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="vrow" id="v-american">
+    <div class="vrow-inner">
+      <div class="vtile" style="--vpri:#0A2F5E; --vacc:#AD1840;"><div class="vchar">美</div><div class="vlabel">American</div></div>
+      <div class="vinfo">
+        <div class="vindex">UNITED STATES</div>
+        <h3 style="--vpri:#0A2F5E;">American Mah Jongg</h3>
+        <p>A race to match a printed card, not to build free-form sets &#8211; every legal hand is one of the patterns on the year's NMJL card, with jokers filling the gaps. Each hand opens with the Charleston, structured rounds of passing tiles before the first draw.</p>
+        <div class="vfacts">4 Players &#183; 152 Tiles &#183; Match the Card &#183; Difficulty <span class="vdots" style="--vpri:#0A2F5E;">&#9679;&#9679;&#9679;&#9679;&#9675;</span></div>
+        <a class="vbtn" href="#" style="--vpri:#0A2F5E;">Learn American Mah Jongg</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="matrix-block">
+    <div class="matrix-head">
+      <h3>All nine, side by side</h3>
+      <span>VALUES FROM THE VARIANT CHAPTERS</span>
+    </div>
+    <div class="matrix-scroll">
+      <table class="matrix">
+        <thead><tr>
+          <td>Variant</td><td>Players</td><td>Tiles</td><td>Win Gate</td><td>Scoring</td><td>Learn</td>
+        </tr></thead>
+        <tbody>
+          <tr><td class="m-variant"><span class="m-native" style="color:#1E110D;">立</span>Japanese Riichi</td><td class="m-mono">4</td><td class="m-mono">136</td><td class="m-mono">1 Yaku Min.</td><td>Han &amp; fu</td><td class="m-go"><a href="#v-riichi" style="color:#1E110D;">&#8594;</a></td></tr>
+          <tr><td class="m-variant"><span class="m-native" style="color:#004EEF;">三</span>Japanese Sanma</td><td class="m-mono">3</td><td class="m-mono">108</td><td class="m-mono">1 Yaku Min.</td><td>Han &amp; fu</td><td class="m-go"><a href="#v-sanma" style="color:#004EEF;">&#8594;</a></td></tr>
+          <tr><td class="m-variant"><span class="m-native" style="color:#E02B20;">港</span>Hong Kong</td><td class="m-mono">4</td><td class="m-mono">144</td><td class="m-mono">3 Faan Min.</td><td>Faan</td><td class="m-go"><a href="#v-hongkong" style="color:#E02B20;">&#8594;</a></td></tr>
+          <tr><td class="m-variant"><span class="m-native" style="color:#00008F;">台</span>Taiwanese</td><td class="m-mono">4</td><td class="m-mono">144</td><td class="m-mono">None</td><td>Tai</td><td class="m-go"><a href="#v-taiwan" style="color:#00008F;">&#8594;</a></td></tr>
+          <tr><td class="m-variant"><span class="m-native" style="color:#680002;">标</span>MCR / Official</td><td class="m-mono">4</td><td class="m-mono">144</td><td class="m-mono">8 Points Min.</td><td>Points</td><td class="m-go"><a href="#v-mcr" style="color:#680002;">&#8594;</a></td></tr>
+          <tr><td class="m-variant"><span class="m-native" style="color:#C41E3A;">新</span>Singaporean</td><td class="m-mono">4</td><td class="m-mono">148</td><td class="m-mono">1 Tai Min.</td><td>Tai</td><td class="m-go"><a href="#v-singapore" style="color:#C41E3A;">&#8594;</a></td></tr>
+          <tr><td class="m-variant"><span class="m-native" style="color:#1A4D8F;">马</span>Malaysian</td><td class="m-mono">3</td><td class="m-mono">84</td><td class="m-mono">5 Fan Min.</td><td>Fan</td><td class="m-go"><a href="#v-malaysian" style="color:#1A4D8F;">&#8594;</a></td></tr>
+          <tr><td class="m-variant"><span class="m-native" style="color:#F7A101;">越</span>Vietnamese</td><td class="m-mono">4</td><td class="m-mono">160</td><td class="m-mono">None</td><td>Phán &amp; Mủn</td><td class="m-go"><a href="#v-vietnam" style="color:#F7A101;">&#8594;</a></td></tr>
+          <tr><td class="m-variant"><span class="m-native" style="color:#0A2F5E;">美</span>American</td><td class="m-mono">4</td><td class="m-mono">152</td><td class="m-mono">Match the Card</td><td>Card value + doublers</td><td class="m-go"><a href="#v-american" style="color:#0A2F5E;">&#8594;</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="matrix-note">DIFFICULTY DOTS ABOVE FOLLOW THE ARCHIVE'S OWN HONEST 1&#8211;5 RATING &#183; TAIWANESE HANDS USE 16 TILES (5 SETS + PAIR)</div>
+  </div>
+</section>
+
+<!-- ================= THE BOOK ================= -->
+<section class="book-band" id="book">
+  <div class="book-inner">
+    <div class="book-visual">
+      <div class="bk">
+        <div class="bk-spine"></div>
+        <div class="bk-pages"></div>
+        <div class="bk-cover">
+          <div>
+            <div class="bkick">The Mahjong Archive</div>
+            <h3>Nine Ways to Play Mahjong</h3>
+          </div>
+          <div class="bfoot">The Boardgamers' Approach to Learning the Popular Mahjong Variants</div>
+        </div>
+      </div>
+    </div>
+    <div class="book-copy">
+      <div class="band-kicker">Step 02 &#183; The Book &#183; Coming Soon</div>
+      <h2>Graduate from the rails.</h2>
+      <p>Written like a boardgame rulebook, not a wiki. Every variant gets the same six-part structure, so once you have learned one chapter, you know your way around all nine.</p>
+      <div class="book-feats">
+        <div class="bfeat"><span><b>Play Now rails</b> in every chapter &#8211; the same quick-starts you used here, in print.</span></div>
+        <div class="bfeat"><span><b>Full rules behind the rail</b> &#8211; setup, flow, calls, scoring, and the edge cases that end table arguments.</span></div>
+        <div class="bfeat"><span><b>Sourced throughout</b> &#8211; WRC 2025, HKMA 2022, ZC 2021, NMJL, and named community authorities.</span></div>
+      </div>
+      <div class="book-ctas">
+        <a href="book.html" class="btn btn-fill">Join the Waitlist</a>
+        <a href="book.html" class="btn btn-out">About the Book</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE TILES ================= -->
+<section class="tiles-band" id="tiles">
+  <div class="tiles-head">
+    <div class="band-kicker">Step 03 &#183; The Tile Set &#183; Coming Soon</div>
+    <h2>67 custom-crafted designs, one complete system</h2>
+    <p>Dots, bamboo, characters, winds, dragons &#8211; plus every regional bonus tile the nine traditions call for, from Malaysian animals to Vietnamese jokers. Color is rule, not decoration: each face follows the same fundamentals the curriculum teaches.</p>
+  </div>
+
+  <div class="tilewall">
+    <div class="wtile" style="--wpri:#1E110D; --wacc:#D80006;"><div class="wchar">立</div><div class="wname">Riichi</div></div>
+    <div class="wtile" style="--wpri:#004EEF; --wacc:#FAF400;"><div class="wchar">三</div><div class="wname">Sanma</div></div>
+    <div class="wtile" style="--wpri:#E02B20; --wacc:#F7B100;"><div class="wchar">港</div><div class="wname">Hong Kong</div></div>
+    <div class="wtile" style="--wpri:#00008F; --wacc:#F60000;"><div class="wchar">台</div><div class="wname">Taiwan</div></div>
+    <div class="wtile" style="--wpri:#680002; --wacc:#D5C95B;"><div class="wchar">标</div><div class="wname">MCR</div></div>
+    <div class="wtile" style="--wpri:#C41E3A; --wacc:#1E658A;"><div class="wchar">新</div><div class="wname">Singapore</div></div>
+    <div class="wtile" style="--wpri:#1A4D8F; --wacc:#FFDD00;"><div class="wchar">马</div><div class="wname">Malaysian</div></div>
+    <div class="wtile" style="--wpri:#F7A101; --wacc:#D3241C;"><div class="wchar">越</div><div class="wname">Vietnam</div></div>
+    <div class="wtile" style="--wpri:#0A2F5E; --wacc:#AD1840;"><div class="wchar">美</div><div class="wname">American</div></div>
+  </div>
+
+  <p class="tiles-note">Every diagram in the book uses these exact faces &#8211; what you learn on the page is what you will hold at the table.</p>
+  <div class="tiles-cta"><a href="tiles.html" class="btn btn-out">Join the Waitlist</a></div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div><b>9</b><span>Traditions Taught</span></div>
+  <div><b>100%</b><span>Source-Traced</span></div>
+  <div><b>67</b><span>Custom Tile Designs</span></div>
+  <div><b>&lt;10 Min</b><span>To First Hand</span></div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq-band" id="faq">
+  <div class="faq-head">
+    <div class="band-kicker" style="color:var(--pin);">Frequently Asked</div>
+    <h2>The questions every new player has</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Is mahjong the same everywhere?</summary>
+      <p>No. Mahjong is a family of related games, not one game with regional accents. Japanese Riichi, Hong Kong Mahjong, and American Mah Jongg use different tiles, different winning conditions, and completely different scoring, and a hand that wins at one table can be worthless, or even illegal, at another. Treating "mahjong" as one game is the single most common source of confusion for new players.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why do mahjong rules seem to contradict each other online?</summary>
+      <p>Because most guides do not name which variant they are teaching. A page written for Hong Kong Mahjong and a page written for Riichi will give genuinely different, non-overlapping rules, but if neither names its variant, they read as contradictions instead of two correct answers to two different questions. The Archive names the variant in every single rule statement for exactly this reason.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is there one correct way to score a mahjong hand?</summary>
+      <p>Not even within a single game. Mahjong is traditionally a game the table agrees on: house rules, local scoring quirks, and optional add-ons have always been part of it, even within one named variant. What this site provides is not "the one true ruling," but the clearest baseline for each variant, sourced to a named authority where one exists, with any editorial ruling stated plainly as a ruling rather than passed off as universal fact.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What's the difference between Chinese, Japanese, and American mahjong?</summary>
+      <p>Broadly: Chinese-family variants (Hong Kong, MCR, Taiwanese, Singaporean, Malaysian) tend to score by counting patterns in the completed hand, with faan or fan systems. Japanese Riichi and Sanma add a concealed-hand declaration system and a han and fu scoring structure. American Mah Jongg breaks from both, with no sequences and no free-form hands, just matching one of the patterns printed on that year's card. Each has its own full breakdown in the comparison matrix and its own variant chapter.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which mahjong variant should I learn first?</summary>
+      <p>Depends on what you want. Hong Kong Mahjong is the most widely recognized starting point and the closest to what most people picture as "mahjong." Malaysian is faster and simpler to pick up with a smaller tile set. Riichi has the steepest learning curve but the deepest strategy, and it is also the variant with the most platforms to actually play it online, which has made it the fastest-growing variant in the West in recent years. The comparison matrix and difficulty ratings on this page are built to help you pick based on your own group, not a generic recommendation.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How many tiles are in a mahjong set?</summary>
+      <p>It depends on the variant, which is exactly the kind of question a single flat answer gets wrong. Riichi uses 136. Sanma uses 108. Hong Kong, MCR, and Taiwanese use 144. Singaporean uses 148. Malaysian uses 84. Vietnamese uses 160. American Mah Jongg uses 152. There is no universal number; see each variant's own chapter for its exact composition.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are these the official rules?</summary>
+      <p>Every rule on this site traces to a named source: a tournament rulebook, a national federation's published rules, or an explicit editorial ruling where the sources are silent or conflicting. Nothing here is guessed, and nothing is presented as universal when it is actually one variant's rule. Where an official governing body exists, we cite it. Where it does not, we say so.</p>
+    </details>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is mahjong the same everywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Mahjong is a family of related games, not one game with regional accents. Japanese Riichi, Hong Kong Mahjong, and American Mah Jongg use different tiles, different winning conditions, and completely different scoring, and a hand that wins at one table can be worthless, or even illegal, at another. Treating \"mahjong\" as one game is the single most common source of confusion for new players."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do mahjong rules seem to contradict each other online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because most guides do not name which variant they are teaching. A page written for Hong Kong Mahjong and a page written for Riichi will give genuinely different, non-overlapping rules, but if neither names its variant, they read as contradictions instead of two correct answers to two different questions. The Archive names the variant in every single rule statement for exactly this reason."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there one correct way to score a mahjong hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not even within a single game. Mahjong is traditionally a game the table agrees on: house rules, local scoring quirks, and optional add-ons have always been part of it, even within one named variant. What this site provides is not the one true ruling, but the clearest baseline for each variant, sourced to a named authority where one exists, with any editorial ruling stated plainly as a ruling rather than passed off as universal fact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Chinese, Japanese, and American mahjong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Broadly: Chinese-family variants (Hong Kong, MCR, Taiwanese, Singaporean, Malaysian) tend to score by counting patterns in the completed hand, with faan or fan systems. Japanese Riichi and Sanma add a concealed-hand declaration system and a han and fu scoring structure. American Mah Jongg breaks from both, with no sequences and no free-form hands, just matching one of the patterns printed on that year's card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which mahjong variant should I learn first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depends on what you want. Hong Kong Mahjong is the most widely recognized starting point and the closest to what most people picture as mahjong. Malaysian is faster and simpler to pick up with a smaller tile set. Riichi has the steepest learning curve but the deepest strategy, and it is also the variant with the most platforms to actually play it online, which has made it the fastest-growing variant in the West in recent years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many tiles are in a mahjong set?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the variant. Riichi uses 136. Sanma uses 108. Hong Kong, MCR, and Taiwanese use 144. Singaporean uses 148. Malaysian uses 84. Vietnamese uses 160. American Mah Jongg uses 152. There is no universal number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are these the official rules?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every rule on this site traces to a named source: a tournament rulebook, a national federation's published rules, or an explicit editorial ruling where the sources are silent or conflicting. Where an official governing body exists, it is cited. Where it does not, that is stated plainly."
+      }
+    }
+  ]
+}
+</script>
+
+<footer>
+  <div class="ftop">
+    <div class="fmark">THE MAHJONG ARCHIVE</div>
+    <ul class="flinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fundamentals.html">Fundamentals</a></li>
+      <li><a href="book.html">Book</a></li>
+      <li><a href="tiles.html">Tiles</a></li>
+      <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+  <p>LEARN &#183; PLAY &#183; OWN THE TABLE</p>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){ mobileMenu.classList.toggle('open'); });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>

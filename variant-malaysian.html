@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TWBF6D3Q');</script>
+<!-- End Google Tag Manager -->
+
+<!--
+  ============================================================
+  THE MAHJONG ARCHIVE - VARIANT PAGE TEMPLATE (Academy style)
+  ============================================================
+  To create a new variant page from this file, change:
+    1. <title> text
+    2. The VARIANT THEME block in :root  (two hex values + nothing else)
+    3. .hero ghost kanji + kicker + h1 + sub + chips
+    4. The "on" class in the nav dropdown (marks the current variant)
+    5. Content inside each numbered section (structure stays identical)
+  Section order (fixed for all nine variants):
+    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
+    05 Setup - 06 The turn & the calls - 07 Scoring
+    08 Fan/yaku catalog - 09 The full game
+  Components available anywhere:
+    .snap (key/value grid) - .rail (numbered quick-start)
+    .rows/.r (definition rows) - .codebar (felt formula strip)
+    .note.red / .note.green (tinted callouts, no side stripes)
+    .cat/.y + .pill (catalog rows with value pills)
+  ============================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Play Malaysian Mahjong | The Mahjong Archive</title>
+<meta name="description" content="Learn Malaysian 3-Player Mahjong: fan scoring, the fei wild tile, and the winner-becomes-dealer rule that sets this variant apart from the rest.">
+<link rel="canonical" href="https://mahjongarchive.com/variant-malaysian.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Play Malaysian Mahjong | The Mahjong Archive">
+<meta property="og:description" content="Learn Malaysian 3-Player Mahjong: fan scoring, the fei wild tile, and the winner-becomes-dealer rule that sets this variant apart from the rest.">
+<meta property="og:url" content="https://mahjongarchive.com/variant-malaysian.html">
+<meta property="og:site_name" content="The Mahjong Archive">
+<meta property="og:image" content="https://mahjongarchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Play Malaysian Mahjong | The Mahjong Archive">
+<meta name="twitter:description" content="Learn Malaysian 3-Player Mahjong: fan scoring, the fei wild tile, and the winner-becomes-dealer rule that sets this variant apart from the rest.">
+<meta name="twitter:image" content="https://mahjongarchive.com/og-image.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --felt:#0c3b2e; --felt-deep:#082a21; --ivory:#efe7d4; --paper:#fcf9f1;
+    --ink:#1d1a15; --ink-soft:#5b554a; --cream:#f3ecdb; --cream-soft:#d8c79b; --cream-kicker:#cbb98a;
+    --hatsu:#1f7a4d; --pin:#1f5c8c; --gold:#bd8e2a; --chun:#c0341f;
+    --line:rgba(29,26,21,0.14); --line-strong:rgba(29,26,21,0.28);
+    /* ============ VARIANT THEME (change these two) ============ */
+    --vp:#1A4D8F;   /* primary: Malaysian blue  */
+    --va:#FFDD00;   /* accent:  Malaysian yellow */
+    /* ========================================================== */
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
+
+  /* ---- NAV (shared with site) ---- */
+  nav{ position:absolute; top:0; left:0; right:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:26px 46px; }
+  .wordmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--cream); letter-spacing:0.02em; }
+  .wordmark a{ color:var(--cream); text-decoration:none; }
+  .nav-links{ display:flex; gap:28px; list-style:none; align-items:center; }
+  .nav-links a{ color:var(--cream-kicker); text-decoration:none; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; }
+  .nav-cta{ background:var(--gold); color:var(--felt-deep) !important; padding:9px 18px; border-radius:3px;
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px !important; }
+  .nav-links li{ position:relative; }
+  .drop{ position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--paper);
+    border-radius:10px; padding:8px; min-width:220px; box-shadow:0 26px 44px -18px rgba(0,0,0,0.5);
+    opacity:0; visibility:hidden; transition:opacity 0.18s; z-index:40; }
+  .drop::before{ content:""; position:absolute; top:-10px; left:0; right:0; height:10px; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop{ opacity:1; visibility:visible; }
+  .drop a{ display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:6px; color:var(--ink);
+    font-family:"Bricolage Grotesque"; font-weight:600; font-size:12.5px; text-transform:none; letter-spacing:0.01em; }
+  .drop a:hover{ background:rgba(12,59,46,0.06); }
+  .drop a.on{ background:rgba(12,59,46,0.08); }
+  .drop .dk{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; width:18px; text-align:center; flex-shrink:0; }
+  .nav-toggle{ display:none; background:none; border:1px solid rgba(243,236,219,0.35); color:var(--cream);
+    font-size:17px; line-height:1; padding:7px 12px; border-radius:6px; cursor:pointer; }
+  .mobile-menu{ display:none; position:absolute; top:74px; left:14px; right:14px; z-index:60; background:var(--paper);
+    border-radius:12px; padding:12px; box-shadow:0 30px 54px -20px rgba(0,0,0,0.55); }
+  .mobile-menu.open{ display:block; }
+  .mm-group summary{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--ink);
+    cursor:pointer; padding:10px 8px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .mm-group summary::-webkit-details-marker{ display:none; }
+  .mm-group summary::after{ content:"\25BE"; color:var(--ink-soft); }
+  .mm-group[open] summary::after{ content:"\25B4"; }
+  .mm-list{ display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:2px 0 10px; }
+  .mm-list a{ display:flex; gap:9px; align-items:center; padding:9px 8px; border-radius:6px; text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:600; font-size:12px; }
+  .mm-list .dk{ font-weight:800; font-size:14px; width:16px; text-align:center; flex-shrink:0; }
+  .mm-link{ display:block; padding:12px 8px; border-top:1px solid rgba(29,26,21,0.1); text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; }
+  .mm-cta{ display:block; margin-top:10px; text-align:center; background:var(--gold); color:var(--felt-deep);
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.03em; padding:13px; border-radius:6px; text-decoration:none; }
+
+  /* ---- HERO ---- */
+  .hero{
+    position:relative; overflow:hidden; text-align:center; padding:150px 24px 84px;
+    background:
+      radial-gradient(ellipse 900px 520px at 50% 0%, color-mix(in srgb, var(--vp) 34%, transparent), transparent 62%),
+      radial-gradient(circle at 50% 70%, var(--felt) 0%, var(--felt-deep) 82%);
+  }
+  .hero .ghost{
+    position:absolute; top:-30px; right:-10px; font-family:"Bricolage Grotesque"; font-weight:800;
+    font-size:min(30vw,300px); color:rgba(243,236,219,0.06); line-height:1; pointer-events:none; user-select:none;
+  }
+  .hero .kicker{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:11.5px; letter-spacing:0.3em;
+    text-transform:uppercase; color:var(--cream-kicker); margin-bottom:18px; position:relative; }
+  .hero h1{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(38px,6.4vw,72px); color:var(--cream);
+    line-height:1; letter-spacing:-0.015em; position:relative; }
+  .hero .sub{ margin-top:14px; font-family:"Bricolage Grotesque"; font-weight:600; font-size:clamp(13px,1.8vw,17px);
+    color:var(--cream-soft); position:relative; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:28px; position:relative; }
+  .chip{ font-family:"Spline Sans Mono", monospace; font-size:11.5px; background:rgba(243,236,219,0.12);
+    color:var(--cream-soft); border-radius:100px; padding:7px 14px; }
+  .chip b{ color:var(--cream); font-weight:600; }
+
+  /* ---- SECTION BANDS ---- */
+  .band{ padding:74px 46px; }
+  .on-paper{ background:var(--paper); }
+  .on-ivory{ background:var(--ivory); }
+  .band-inner{ max-width:880px; margin:0 auto; }
+  .sect-kicker{ font-family:"Spline Sans Mono", monospace; font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--vp); margin-bottom:12px; }
+  .band h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; margin-bottom:22px; }
+  .band h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; margin:22px 0 10px;
+    padding-bottom:6px; border-bottom:2px solid var(--va); display:inline-block; }
+  .band p{ font-size:13.5px; line-height:1.65; color:var(--ink-soft); margin-bottom:12px; }
+  .band p b{ color:var(--ink); }
+
+  /* ---- SNAPSHOT ---- */
+  .snap{ display:grid; grid-template-columns:150px 1fr; border-top:1px solid var(--line-strong); }
+  .snap>div{ padding:11px 10px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.5; }
+  .snap>div:nth-child(odd){ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--vp); padding-top:13px; }
+
+  /* ---- PLAY NOW RAIL ---- */
+  .rail{ background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:22px 26px; }
+  .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
+    text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
+  .rail ol{ list-style:none; counter-reset:pn; }
+  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li b{ color:var(--ink); }
+  .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
+    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+
+  /* ---- DEFINITION ROWS ---- */
+  .rows{ border-top:1px solid var(--line-strong); }
+  .rows .r{ display:grid; grid-template-columns:178px 1fr; gap:12px; padding:10px 4px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rows .r b{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .rows .r span b{ font-family:"Inter"; font-weight:600; }
+
+  /* ---- CODEBAR ---- */
+  .codebar{ background:var(--felt); color:var(--cream-soft); font-family:"Spline Sans Mono", monospace;
+    font-size:11.5px; border-radius:8px; padding:11px 14px; text-align:center; margin:16px 0; }
+  .codebar b{ color:#fff; font-weight:600; }
+
+  /* ---- DIAGRAM (ported from chapter source) ---- */
+  .diagram{ background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0; text-align:center; }
+  .diagram svg{ max-width:100%; height:auto; }
+  .diagram .cap{ font-size:12px; color:var(--ink-soft); margin-top:10px; text-align:left; line-height:1.5; }
+  .diagram .cap b{ color:var(--ink); }
+
+  /* ---- TILE FACES (ported from chapter source) ---- */
+  .tile{ display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:30px; padding:0 5px; border-radius:5px;
+    background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
+    font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
+  .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
+  .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
+  .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
+  .tile.aka{ color:var(--chun); background:linear-gradient(#fff,#fbe4df); border-color:var(--chun); }
+  .tile.flw{ color:var(--gold); }
+  .tile.fly{ color:var(--pin); font-weight:800; }
+  .tile.side{ transform:rotate(-90deg); margin:0 7px; }
+  .tile.stacked{ flex-direction:column; gap:0; min-width:28px; height:36px; padding:3px 4px; }
+  .tile.stacked .rk{ font-family:"Spline Sans Mono",monospace; font-weight:700; font-size:13px; line-height:1; }
+  .tile.stacked .sym{ font-size:11px; line-height:1; margin-top:1px; display:flex; align-items:center; justify-content:center; height:12px; }
+  .tile.man.stacked .sym{ font-size:10px; }
+  .tile.bam.stacked .sym{ letter-spacing:-1.5px; }
+  .tile.bam.stacked .sym .bar{ display:block; width:3px; height:11px; background:var(--hatsu); border-radius:1.5px; }
+  .tile, .tile.cjk{ min-width:28px; height:36px; }
+  .tile.cjk{ display:inline-flex; align-items:center; justify-content:center; }
+  .suitrow{ display:flex; align-items:center; gap:14px; margin:8px 0; padding:8px 10px; background:var(--paper); border:1px solid var(--line); border-radius:10px; }
+  .suitlabel{ flex:none; width:104px; font-size:12px; line-height:1.3; color:var(--ink); }
+  .suitlabel b{ font-family:"Bricolage Grotesque"; font-size:13px; }
+  .suitlabel .cjk{ font-size:14px; }
+  .suitstrip{ display:flex; flex-wrap:wrap; gap:4px; }
+  .tilegrid{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .tcell{ background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 6px 6px; text-align:center; width:78px; }
+  .tcell .tile{ display:flex; margin:0 auto 4px; }
+  .tcell .lbl{ font-size:9.5px; color:var(--ink-soft); line-height:1.2; }
+  .suitblock{ display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+  @media (max-width:560px){ .suitrow{ flex-direction:column; align-items:flex-start; gap:6px; } .suitlabel{ width:auto; } }
+
+  /* ---- NOTES (tinted cards, no side stripes) ---- */
+  .note{ border-radius:8px; padding:12px 15px; font-size:12.5px; line-height:1.55; margin:12px 0; color:var(--ink-soft); }
+  .note.example{ background:rgba(0,0,0,0.03); border:1px solid var(--line); padding:16px 18px; }
+  .note.example .ex-label{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--vp); font-weight:700; display:block; margin-bottom:8px; }
+  .note.example .ex-hand{ font-family:"Spline Sans Mono", monospace; font-size:15px; letter-spacing:0.02em; color:var(--ink); line-height:1.9; }
+  .note.example .ex-hand .grp{ display:inline-block; padding:2px 7px; margin:2px 3px 2px 0; border-radius:5px; background:var(--paper, #fff); border:1px solid var(--line-strong); }
+  .note.example .ex-note{ margin-top:10px; font-size:12.5px; color:var(--ink-soft); font-family:"Inter",sans-serif; letter-spacing:0; }
+  .note b:first-child{ display:block; font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+  .note.red{ background:rgba(192,52,31,0.07); }
+  .note.red b:first-child{ color:var(--chun); }
+  .note.green{ background:rgba(31,122,77,0.08); }
+  .note.green b:first-child{ color:var(--hatsu); }
+
+  /* ---- CATALOG + PILLS ---- */
+  .legend{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-bottom:10px; letter-spacing:0.02em; }
+  .cat{ border-top:1px solid var(--line-strong); }
+  .cat .y{ display:grid; grid-template-columns:212px 1fr 52px; gap:10px; align-items:start; padding:9px 4px;
+    border-bottom:1px solid var(--line); font-size:12.5px; line-height:1.5; color:var(--ink-soft); }
+  .cat .y .nm{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .cat .y .nm .jp{ font-weight:600; color:var(--ink-soft); font-size:11px; margin-left:5px; }
+  .pill{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; letter-spacing:0.02em;
+    color:#fff; border-radius:6px; padding:5px 0; text-align:center; }
+  .pill.f1{ background:var(--hatsu); } .pill.f2{ background:var(--pin); } .pill.f3{ background:var(--gold); }
+  .pill.f4{ background:#7a4d1f; } .pill.f5{ background:var(--ink); } .pill.max{ background:var(--chun); }
+
+  .rule{ font-family:"Spline Sans Mono", monospace; font-size:10px; letter-spacing:0.05em; color:var(--gold); vertical-align:1px; }
+  .src{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-top:16px; line-height:1.6; }
+
+  /* ---- CROSSLINK + FOOTER ---- */
+  .crosslink{ background:var(--ivory); padding:56px 46px; text-align:center; border-top:1px solid var(--line); }
+  .crosslink p{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:17px; margin-bottom:12px; color:var(--ink); }
+  .crosslink a{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.03em;
+    text-transform:uppercase; color:var(--hatsu); text-decoration:none; margin:0 14px; }
+
+  .srcband{ background:var(--paper); padding:34px 46px; border-top:1px solid var(--line); text-align:center; }
+  .srcband p{ font-family:"Spline Sans Mono", monospace; font-size:12px; color:var(--ink-soft); letter-spacing:0.01em; max-width:640px; margin:0 auto; line-height:1.6; }
+
+  .fbband{ background:var(--felt); padding:52px 46px; }
+  .fbband .fb-inner{ max-width:520px; margin:0 auto; }
+  .fbband h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:20px; color:var(--cream); text-align:center; margin:0 0 6px; }
+  .fbband .fb-sub{ font-family:"Inter",sans-serif; font-size:13px; color:var(--cream-soft); text-align:center; margin:0 0 26px; opacity:0.85; }
+  .fbband label{ display:block; font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--cream-kicker); margin:16px 0 6px; }
+  .fbband input, .fbband textarea{ width:100%; box-sizing:border-box; padding:10px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.06); color:var(--cream); font-family:"Inter",sans-serif; font-size:14px; }
+  .fbband input:focus, .fbband textarea:focus{ outline:none; border-color:var(--cream-soft); }
+  .fbband input[readonly]{ opacity:0.65; }
+  .fbband textarea{ min-height:110px; resize:vertical; }
+  .fbband button{ margin-top:20px; width:100%; padding:12px; border-radius:6px; border:none; background:var(--hatsu); color:#fff; font-family:"Bricolage Grotesque"; font-weight:800; font-size:14px; letter-spacing:0.02em; cursor:pointer; }
+  .fbband button:hover{ opacity:0.92; }
+  .fbband .fb-hp{ position:absolute; left:-9999px; top:-9999px; }
+  footer{ background:var(--felt-deep); padding:34px 46px; }
+  .ftop{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-bottom:18px; margin-bottom:14px; border-bottom:1px solid rgba(243,236,219,0.12); }
+  .flinks{ display:flex; gap:22px; flex-wrap:wrap; list-style:none; }
+  .flinks a{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--cream-kicker); text-decoration:none; }
+  .flinks a:hover{ color:var(--cream); }
+  footer .fmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--cream); }
+  footer p{ font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--cream-kicker); letter-spacing:0.06em; }
+  /* ---- FAQ ---- */
+  .faq-band{ background:var(--paper); padding:100px 46px; }
+  .faq-head{ max-width:760px; margin:0 auto 40px; text-align:center; }
+  .faq-head h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; }
+  .faq-list{ max-width:820px; margin:0 auto; border-top:1px solid rgba(29,26,21,0.15); }
+  .faq-item{ border-bottom:1px solid rgba(29,26,21,0.15); }
+  .faq-item summary{ list-style:none; cursor:pointer; padding:22px 4px; display:flex; justify-content:space-between;
+    align-items:center; gap:16px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:15.5px; color:var(--ink); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"\002B"; font-size:22px; color:var(--ink-soft); flex-shrink:0; font-weight:400; }
+  .faq-item[open] summary::after{ content:"\2212"; }
+  .faq-item p{ padding:0 4px 22px; font-size:13.5px; line-height:1.7; color:var(--ink-soft); max-width:720px; }
+
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .band{ padding:56px 20px; }
+    .snap{ grid-template-columns:112px 1fr; }
+    .rows .r{ grid-template-columns:1fr; gap:3px; }
+    .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
+    .cat .y .nm{ grid-column:1; grid-row:1; }
+    .cat .y .ds{ grid-column:1; grid-row:2; }
+    .cat .y .pill{ grid-column:2; grid-row:1 / 3; align-self:center; min-width:40px; }
+    .hero{ padding:130px 18px 64px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mahjongarchive.com/#organization",
+      "name": "The Mahjong Archive",
+      "url": "https://mahjongarchive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mahjongarchive.com/og-image.png"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://mahjongarchive.com/variant-malaysian.html#article",
+      "headline": "How to Play Malaysian Mahjong",
+      "description": "Learn Malaysian 3-Player Mahjong: fan scoring, the fei wild tile, and the winner-becomes-dealer rule that sets this variant apart from the rest.",
+      "url": "https://mahjongarchive.com/variant-malaysian.html",
+      "mainEntityOfPage": "https://mahjongarchive.com/variant-malaysian.html",
+      "datePublished": "2026-07-15",
+      "dateModified": "2026-07-15",
+      "author": {
+        "@type": "Organization",
+        "name": "The Mahjong Archive Editorial Team"
+      },
+      "publisher": {
+        "@id": "https://mahjongarchive.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mahjongarchive.com/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Malaysian",
+          "item": "https://mahjongarchive.com/variant-malaysian.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWBF6D3Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<nav>
+  <div class="wordmark"><a href="index.html">THE MAHJONG ARCHIVE</a></div>
+  <ul class="nav-links">
+    <li class="has-drop">
+      <a href="index.html#variants">Variants &#9662;</a>
+      <div class="drop">
+        <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Japanese Riichi</a>
+        <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Japanese Sanma</a>
+        <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+        <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+        <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR / Official</a>
+        <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+        <a class="on" href="#"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+        <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+        <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+      </div>
+    </li>
+    <li><a href="fundamentals.html">Fundamentals</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="tiles.html">Tiles</a></li>
+    <li><a href="book.html" class="nav-cta">Preorder the Book</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <details class="mm-group" open>
+    <summary>Variants</summary>
+    <div class="mm-list">
+      <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Riichi</a>
+      <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Sanma</a>
+      <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+      <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+      <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR</a>
+      <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+      <a href="#"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+      <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+      <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+    </div>
+  </details>
+  <a class="mm-link" href="fundamentals.html">Fundamentals</a>
+  <a class="mm-link" href="book.html">Book</a>
+  <a class="mm-link" href="tiles.html">Tiles</a>
+  <a class="mm-cta" href="book.html">Preorder the Book</a>
+</div>
+
+<section class="hero">
+  <div class="ghost">马</div>
+  <div class="kicker">How to Setup and Play</div>
+  <h1>Malaysian Mahjong</h1>
+  <div class="sub">3-Player &#183; Dots-Only &#183; The Fei Wildcard &#183; 5&#8211;15 Minute Hands</div>
+  <div class="chips">
+    <span class="chip"><b>3</b> players</span>
+    <span class="chip"><b>84</b> tiles</span>
+    <span class="chip"><b>13</b>-tile hand</span>
+    <span class="chip">win gate: <b>5 fan</b></span>
+    <span class="chip">difficulty <b>1/5</b></span>
+  </div>
+</section>
+
+<!-- 01 SNAPSHOT -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">01 &#183; Snapshot</div>
+    <h2>The whole game at a glance</h2>
+    <div class="snap">
+      <div>Players</div><div>3 &#183; East / South / West &#183; no North seat</div>
+      <div>Tiles</div><div>84: 36 dots + 16 winds + 12 dragons + 4 fei (wild) + 16 flowers/animals/heads</div>
+      <div>Hand</div><div>13 tiles (dealer 14 before discarding) &#183; 4 sets + 1 pair</div>
+      <div>Win gate</div><div>At least 5 fan: hand fan + flower fan combined</div>
+      <div>Rounds</div><div>None fixed. Winner becomes next dealer; session ends by table agreement.</div>
+      <div>Scoring</div><div>Direct payout &#183; fan count &#183; 5-fan floor, 10-fan cap (爆番)</div>
+      <div>Signature</div><div>The fei (飛): a wild that completes almost any set, can be redeemed back, and four in hand is an instant win</div>
+    </div>
+    <p class="muted">Best for groups of exactly three, players who want fast hands (5&#8211;15 min) and like a wildcard mechanic over deep scoring math.</p>
+  </div>
+</section>
+
+<!-- 02 PLAY NOW -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">02 &#183; Play Now</div>
+    <h2>The 60-second on-ramp</h2>
+    <div class="rail">
+      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <ol>
+        <li>Three players: East, South, West. No North seat; every hand is treated as an East-round hand.</li>
+        <li>84 tiles: the dot suit 1&#8211;9, seven honours, four fei, and the flower/animal/head bonus group.</li>
+        <li>Each player builds a wall 14 stacks long, 2 high. Highest of two dice is first dealer (East).</li>
+        <li>Deal: dealer 14 tiles, South and West 13 each. Reveal bonus tiles and draw replacements first.</li>
+        <li>East &#8594; South &#8594; West: draw, then discard. Claim discards to chow (next player, dots only), pong, or kong; a fei can stand in for almost any tile.</li>
+        <li>Win with four sets + a pair and at least 5 fan. The winner deals the next hand.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TILES -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">03 &#183; Tiles</div>
+    <h2>What's on the table</h2>
+    <p>Malaysian inherits the standard three-suit base &#8211; then drops two-thirds of it. Only the dot suit survives; characters and bamboo never appear at this table.</p>
+    <div class="rows">
+      <div class="r"><b>Dots &#183; 36</b><span>1&#8211;9, four copies each. The only number suit on the table.</span></div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Dots</b><br><span class="cjk">筒</span> &#183; &#215;4 each</div>
+        <div class="suitstrip">
+          <span class="tile dot stacked"><span class="rk">1</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">2</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">4</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">6</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">7</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">8</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">9</span><span class="sym">&#9679;</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. Form triplets/kongs only, never sequences.</span></div>
+    </div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Chun &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Hatsu &#215;4</div></div>
+      <div class="tcell"><span class="tile wht">白</span><div class="lbl">Haku &#215;4</div></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Bonus &#183; 16</b><span>Four seasons, four flowers, four animals, four heads. Never join a set: set aside on draw, replaced immediately, scored separately at the end.</span></div>
+    </div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile flw cjk">春</span><div class="lbl">Spring</div></div>
+      <div class="tcell"><span class="tile flw cjk">夏</span><div class="lbl">Summer</div></div>
+      <div class="tcell"><span class="tile flw cjk">秋</span><div class="lbl">Autumn</div></div>
+      <div class="tcell"><span class="tile flw cjk">冬</span><div class="lbl">Winter</div></div>
+      <div class="tcell"><span class="tile flw cjk">梅</span><div class="lbl">Plum</div></div>
+      <div class="tcell"><span class="tile flw cjk">蘭</span><div class="lbl">Orchid</div></div>
+      <div class="tcell"><span class="tile flw cjk">竹</span><div class="lbl">Bamboo</div></div>
+      <div class="tcell"><span class="tile flw cjk">菊</span><div class="lbl">Chrysanth.</div></div>
+      <div class="tcell"><span class="tile flw cjk">貓</span><div class="lbl">Cat</div></div>
+      <div class="tcell"><span class="tile flw cjk">鼠</span><div class="lbl">Rat</div></div>
+      <div class="tcell"><span class="tile flw cjk">雞</span><div class="lbl">Rooster</div></div>
+      <div class="tcell"><span class="tile flw cjk">蟲</span><div class="lbl">Centipede</div></div>
+      <div class="tcell"><span class="tile" style="font-size:18px;">&#128100;</span><div class="lbl">Head &#215;4</div></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Fei (飛) &#183; 4</b><span>Malaysian's defining extra tile. Functions like a joker: a true wild that can stand in for almost any tile when completing a set, can later be swapped back for the real tile, and four fei in hand is its own instant-win condition. Full mechanics in Section 04.</span></div>
+    </div>
+    <div class="tilegrid" style="grid-template-columns:repeat(4,minmax(64px,1fr)); max-width:280px;">
+      <div class="tcell"><span class="tile cjk fly">飛</span><div class="lbl">fei &#215;4</div></div>
+    </div>
+    <div class="codebar">Total: <b>84 tiles</b> = 36 dots + 16 winds + 12 dragons + 4 fei + 16 bonus</div>
+  </div>
+</section>
+
+<!-- 04 BUILDING A HAND -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">04 &#183; Building a Hand</div>
+    <h2>Sets, the pair, and the fei</h2>
+    <div class="rows">
+      <div class="r"><b>Sequence (chow)</b><span>Three consecutive dots. Only the next player in turn may claim one; only from dots.</span></div>
+      <div class="r"><b>Triplet (pong)</b><span>Three identical tiles: dots, winds, or dragons. Any player may claim a discard for one.</span></div>
+      <div class="r"><b>Quad (kong)</b><span>Four identical tiles, concealed or exposed (a fourth added to an already-claimed pong).</span></div>
+      <div class="r"><b>Pair</b><span>Two identical tiles, the hand's fifth, non-set component.</span></div>
+      <div class="r"><b>Concealed vs. exposed</b><span>Built entirely from your own draws = concealed. Claiming from a discard makes that set exposed. Several maximum hands and the no-flower bonus require staying fully concealed.</span></div>
+    </div>
+    <h3>Fei as a wild</h3>
+    <div class="rows">
+      <div class="r"><b>Pong</b><span>One fei completes a pong. Two fei may pong a discard together. Three fei cannot pong: that counts toward the Four Flying win instead.</span></div>
+      <div class="r"><b>Chow</b><span>One fei may complete a chow claimed from a discard. Two fei claimed together count as a pong, not a chow, but two fei can form a concealed chow within your own hand.</span></div>
+      <div class="r"><b>Pair</b><span>Two fei may serve as the winning pair in an ordinary hand.</span></div>
+      <div class="r"><b>Kong</b><span>A fei may never be part of a kong.</span></div>
+      <div class="r"><b>As a flower</b><span>A fei may instead be declared a bonus tile for +1 fan, if the hand is short of the 5-fan minimum. Irreversible once declared.</span></div>
+      <div class="r"><b>Redeeming a fei</b><span>Exposed a fei to stand for a real tile, then drew that exact tile yourself: swap it in and take the fei back. Counts as a self-draw if you were already tenpai.</span></div>
+    </div>
+    <p style="margin-top:14px;"><b>Complete hand:</b> four sets + one pair (14 tiles with the winning tile). Chows from dots only; triplets and kongs from any tile, including honours.</p>
+    <div class="note example">
+      <span class="ex-label">Example &#183; a legal winning hand</span>
+      <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile cjk">東</span><span class="tile cjk">東</span><span class="tile cjk">東</span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile cjk red">中</span><span class="tile cjk red">中</span><span class="tile cjk red">中</span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile dot stacked"><span class="rk">7</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">7</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">7</span><span class="sym">&#9679;</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span>
+        </span>
+      </div>
+      <div class="ex-note">Four triplets and a pair &#8211; 14 tiles, no chows at all. This is <b>All triplets</b>, 3 fan, plus the East pung and the Red Dragon pung each add their own fan on top &#8211; well clear of the 5-fan floor.</div>
+    </div>
+    <div class="note red"><b>Win gate: at least 5 fan</b> Hand fan + flower fan combined. A structurally complete hand worth 3 or 4 fan is not yet a legal win.</div>
+    <div class="note gold"><b>Using a fei as a bonus tile</b> If your completed hand is short of the 5-fan minimum, you may declare one of your fei tiles as a bonus tile instead of a wild &#8211; it scores +1 fan like a flower, and you draw a replacement from the live wall. This action cannot be reversed: once declared, that fei is permanently a bonus tile for the rest of the hand and can never be reclaimed as a wild or swapped back.</div>
+  </div>
+</section>
+
+<!-- 05 SETUP -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">05 &#183; Setup</div>
+    <h2>Seats, wall, and the deal</h2>
+    <div class="rows">
+      <div class="r"><b>Seats</b><span>Roll two dice; highest is first dealer and sits East. The other two take South and West. Every hand is treated as the East round, so East is always dealer for that hand.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 360 340" width="360" height="340"><rect x="20" y="20" width="320" height="300" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/><path d="M 274.1 156.8 A 95 95 0 0 0 88.0 158.0" fill="none" stroke="#cbb98a" stroke-width="2" stroke-linecap="round" marker-end="url(#sa)"/><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs><rect x="140" y="145" width="80" height="50" rx="6" fill="rgba(243,236,219,0.08)" stroke="#cbb98a" stroke-width="1"/><text x="180" y="174" text-anchor="middle" fill="#cbb98a" font-size="10" letter-spacing="1">TABLE</text><rect x="272" y="118" width="58" height="104" rx="6" fill="none" stroke="#c0341f" stroke-width="2.5"/><text x="301" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#26481;</text><text x="301" y="180" text-anchor="middle" fill="#cbb98a" font-size="10">EAST</text><text x="301" y="195" text-anchor="middle" fill="#ffb4a3" font-size="9">DEALER</text><circle cx="275" cy="170" r="4.5" fill="#c0341f"/><rect x="128" y="34" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="64" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21335;</text><text x="180" y="80" text-anchor="middle" fill="#cbb98a" font-size="10">SOUTH</text><rect x="30" y="118" width="58" height="104" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="59" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#35199;</text><text x="59" y="178" text-anchor="middle" fill="#cbb98a" font-size="10">WEST</text><rect x="128" y="252" width="104" height="58" rx="6" fill="none" stroke="#54635b" stroke-width="1.2" stroke-dasharray="4 4"/><text x="180" y="278" text-anchor="middle" fill="#6f7d75" font-size="10">NORTH</text><text x="180" y="293" text-anchor="middle" fill="#6f7d75" font-size="8.5">(no seat &#183; 3 players)</text><g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle"><circle cx="318" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="318" y="134" fill="#0c3b2e">1</text><circle cx="220" cy="46" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="50" fill="#0c3b2e">2</text><circle cx="76" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="76" y="134" fill="#0c3b2e">3</text></g></svg>
+      <div class="cap"><b>Seating &amp; dice count, 3-player adaptation.</b> East's panel is outlined in red with the starting dot; the swept arrow runs counterclockwise, East &#8594; South &#8594; West, before returning to East. North is omitted entirely &#8211; there is no fourth wall on this table.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Wall</b><span>Each of the three players builds a wall 14 stacks &#215; 2 tiles (28 per side). The fourth, North side stays open.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 220" width="320" height="220">
+        <rect x="70" y="22" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="16" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">SOUTH &#8211; 14 stacks &#215;2 = 28</text>
+        <rect x="32" y="50" width="18" height="120" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="14" y="110" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(-90 14 110)">WEST &#8211; 14 stacks &#215;2 = 28</text>
+        <rect x="270" y="50" width="18" height="120" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="306" y="110" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(90 306 110)">EAST &#8211; 14 stacks &#215;2 = 28</text>
+        <line x1="70" y1="182" x2="250" y2="182" stroke="#cbbf9f" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="160" y="198" text-anchor="middle" font-size="9" fill="#9b9486" font-family="sans-serif">open &#8211; no North wall</text>
+        <rect x="70" y="50" width="180" height="130" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
+        <text x="160" y="114" text-anchor="middle" font-size="10" fill="#9b9486" font-family="sans-serif">open-sided &#183; 84 tiles</text>
+      </svg>
+      <div class="cap"><b>Wall build, 3-player adaptation.</b> Top-down view of three wall sections forming an open-sided square. No tile art needed; North's side stays empty.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Break</b><span>Dealer rolls two dice and counts seats to pick whose wall breaks. That player rolls again; the sum counts stacks from that wall's right end to mark the break.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 220" width="320" height="220">
+        <rect x="60" y="20" width="200" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">SOUTH</text>
+        <rect x="30" y="60" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="10" y="130" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(-90 10 130)">WEST</text>
+        <rect x="270" y="60" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#c0341f" stroke-width="2"/>
+        <text x="310" y="130" text-anchor="middle" font-size="10" fill="#c0341f" font-family="sans-serif" transform="rotate(90 310 130)">EAST</text>
+        <rect x="60" y="60" width="200" height="140" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
+        <circle cx="281" cy="120" r="5" fill="#c0341f"/>
+        <text x="281" y="105" text-anchor="middle" font-size="9" fill="#c0341f" font-family="sans-serif">BREAK</text>
+        <path d="M 281 130 L 281 160" stroke="#c0341f" stroke-width="1.5" marker-end="url(#arrow2)"/>
+        <defs><marker id="arrow2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#c0341f"/></marker></defs>
+      </svg>
+      <div class="cap"><b>Break point, 3-player adaptation.</b> Same three-wall square as above, with East's own wall highlighted and a single break-point marker, plus an arrow showing the direction tiles are drawn away from the break.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Deal</b><span>From the break, tiles leave right to left in stacks of 4: East, South, West, repeating for three full passes (12 tiles each).</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 530 150" width="530" height="150">
+        <text x="265" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">read right &#8594; left (chronological order tiles leave the wall)</text>
+        <g font-family="sans-serif" font-size="9" fill="#1d1a15">
+          <!--
+            Each seat's "stack of 4" drawn as a 2x2 block of small tile-cells.
+            Reading right -> left: E, S, W, E, S, W, E, S, W (nine stacks = three full E-S-W passes = 12 tiles/player)
+            Block width 50, 9 blocks, rightmost block starts at x=482 going down to x=26
+          -->
+          <!-- Block 1 (rightmost): E -->
+          <g>
+            <rect x="482" y="35" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="493" y="50" text-anchor="middle">E</text>
+            <rect x="506" y="35" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="517" y="50" text-anchor="middle">E</text>
+            <rect x="482" y="59" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="493" y="74" text-anchor="middle">E</text>
+            <rect x="506" y="59" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="517" y="74" text-anchor="middle">E</text>
+          </g>
+          <!-- Block 2: S -->
+          <g>
+            <rect x="428" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="439" y="50" text-anchor="middle">S</text>
+            <rect x="452" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="463" y="50" text-anchor="middle">S</text>
+            <rect x="428" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="439" y="74" text-anchor="middle">S</text>
+            <rect x="452" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="463" y="74" text-anchor="middle">S</text>
+          </g>
+          <!-- Block 3: W -->
+          <g>
+            <rect x="374" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="385" y="50" text-anchor="middle">W</text>
+            <rect x="398" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="409" y="50" text-anchor="middle">W</text>
+            <rect x="374" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="385" y="74" text-anchor="middle">W</text>
+            <rect x="398" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="409" y="74" text-anchor="middle">W</text>
+          </g>
+          <!-- Block 4: E -->
+          <g>
+            <rect x="320" y="35" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="331" y="50" text-anchor="middle">E</text>
+            <rect x="344" y="35" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="355" y="50" text-anchor="middle">E</text>
+            <rect x="320" y="59" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="331" y="74" text-anchor="middle">E</text>
+            <rect x="344" y="59" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="355" y="74" text-anchor="middle">E</text>
+          </g>
+          <!-- Block 5: S -->
+          <g>
+            <rect x="266" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="277" y="50" text-anchor="middle">S</text>
+            <rect x="290" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="301" y="50" text-anchor="middle">S</text>
+            <rect x="266" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="277" y="74" text-anchor="middle">S</text>
+            <rect x="290" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="301" y="74" text-anchor="middle">S</text>
+          </g>
+          <!-- Block 6: W -->
+          <g>
+            <rect x="212" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="223" y="50" text-anchor="middle">W</text>
+            <rect x="236" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="247" y="50" text-anchor="middle">W</text>
+            <rect x="212" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="223" y="74" text-anchor="middle">W</text>
+            <rect x="236" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="247" y="74" text-anchor="middle">W</text>
+          </g>
+          <!-- Block 7: E -->
+          <g>
+            <rect x="158" y="35" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="169" y="50" text-anchor="middle">E</text>
+            <rect x="182" y="35" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="193" y="50" text-anchor="middle">E</text>
+            <rect x="158" y="59" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="169" y="74" text-anchor="middle">E</text>
+            <rect x="182" y="59" width="22" height="22" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="193" y="74" text-anchor="middle">E</text>
+          </g>
+          <!-- Block 8: S -->
+          <g>
+            <rect x="104" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="115" y="50" text-anchor="middle">S</text>
+            <rect x="128" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="139" y="50" text-anchor="middle">S</text>
+            <rect x="104" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="115" y="74" text-anchor="middle">S</text>
+            <rect x="128" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="139" y="74" text-anchor="middle">S</text>
+          </g>
+          <!-- Block 9: W -->
+          <g>
+            <rect x="50" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="61" y="50" text-anchor="middle">W</text>
+            <rect x="74" y="35" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="85" y="50" text-anchor="middle">W</text>
+            <rect x="50" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="61" y="74" text-anchor="middle">W</text>
+            <rect x="74" y="59" width="22" height="22" fill="#fcf9f1" stroke="#cbbf9f"/><text x="85" y="74" text-anchor="middle">W</text>
+          </g>
+        </g>
+        <path d="M 528 105 L 48 105" stroke="#9b9486" stroke-width="1.2" marker-end="url(#arrowleft)"/>
+        <defs><marker id="arrowleft" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#9b9486"/></marker></defs>
+        <text x="265" y="122" text-anchor="middle" font-size="9" fill="#9b9486">direction of dealing: right to left, one 4-tile stack at a time, E &#8594; S &#8594; W &#8594; E… (3 full passes = 12 tiles/player)</text>
+      </svg>
+      <div class="cap"><b>Dealing, right-to-left stack pattern.</b> Starting at the rightmost stack closest to the break, East takes a full stack of 4, then South, then West, then back to East &#8211; three full passes until everyone has 12 tiles. East's stacks are outlined in red to show the repeating E-S-W rhythm.</div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 220 140" width="220" height="140">
+        <text x="110" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">jump-draw finale &#8211; 3 columns × 2 rows</text>
+        <!-- top row: E, W, E -->
+        <rect x="20" y="35" width="50" height="34" fill="#0c3b2e" stroke="#093024"/><text x="45" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">E</text>
+        <rect x="85" y="35" width="50" height="34" fill="#0c3b2e" stroke="#093024"/><text x="110" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">W</text>
+        <rect x="150" y="35" width="50" height="34" fill="#0c3b2e" stroke="#093024"/><text x="175" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">E</text>
+        <!-- bottom row: S, blank, blank -->
+        <rect x="20" y="73" width="50" height="34" fill="#0c3b2e" stroke="#093024"/><text x="45" y="95" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">S</text>
+        <rect x="85" y="73" width="50" height="34" fill="none" stroke="#cbbf9f" stroke-dasharray="3 3"/>
+        <rect x="150" y="73" width="50" height="34" fill="none" stroke="#cbbf9f" stroke-dasharray="3 3"/>
+        <text x="110" y="122" text-anchor="middle" font-size="9" fill="#9b9486" font-family="sans-serif">dashed cells = blank, not drawn</text>
+      </svg>
+      <div class="cap"><b>Malaysian's jump-draw finale.</b> Top row reads E, W, E; bottom row reads S, blank, blank. East and South take their first stack together (column 1 top + bottom). East then jumps over column 2 to take the top tile of column 3, while West takes the top of column 2 &#8211; giving East 14 tiles total (12 + 1 + 1), and South/West 13 each (12 + 1). The two bottom-row cells in columns 2&#8211;3 are genuinely blank, not colored tiles.</div>
+    </div>
+    <div class="codebar">Dealer = 14 tiles &#183; South &amp; West = 13 tiles each</div>
+    <div class="rows">
+      <div class="r"><b>Exchange</b><span>East draws first, then South, then West: reveal bonus tiles, draw replacements from the tail of the live wall in that order. If a player draws another bonus tile as their replacement, it is set aside rather than immediately re-replaced &#8211; that player waits for West to finish their first replacement pass. Only once West's first pass is complete does East begin a second round of replacement, followed by South, then West again if needed. This continues, alternating full passes, until no one is holding an unreplaced bonus tile.</span></div>
+    </div>
+    <div class="note gold"><b>Clean hand (邋遢 / 門清)</b> A player who never draws or holds any bonus tile across the entire hand qualifies for a maximum-scoring "clean" win.</div>
+    <div class="note green"><b>Trap</b> Turn order runs East &#8594; South &#8594; West, but tiles are drawn moving away from the break point in the wall. The two directions are not the same.</div>
+  </div>
+</section>
+
+<!-- 06 TURN & CALLS -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <h2>Draw, act, discard, react</h2>
+    <h3 style="margin-top:0;">Your turn</h3>
+    <div class="rows">
+      <div class="r"><b>1 &#183; Draw</b><span>One tile from the live wall.</span></div>
+      <div class="r"><b>Mandatory</b><span>If the tile is a bonus tile, set it aside face-up and draw a replacement immediately. Keep drawing replacements until you hold a regular tile.</span></div>
+      <div class="r"><b>2 &#183; Act (optional)</b><span>Declare a kong (draw a replacement) &#183; reclaim an exposed fei by swapping in the real tile (a self-draw if already tenpai) &#183; declare a fei as a bonus tile, irreversible &#183; declare a win by self-draw.</span></div>
+      <div class="r"><b>3 &#183; Discard</b><span>One tile face-up into your own pool.</span></div>
+    </div>
+    <h3>Reactions to a discard</h3>
+    <div class="rows">
+      <div class="r"><b>Pong</b><span>Any player, matching pair &#8594; triplet. A fei may stand in; two fei may pong together, three may not.</span></div>
+      <div class="r"><b>Kong</b><span>Claim a discard to complete a kong from an exposed pong. Draw a replacement.</span></div>
+      <div class="r"><b>Chow</b><span>Next player only, dots only. One fei may complete it. Honours never form sequences.</span></div>
+      <div class="r"><b>Win</b><span>Structurally complete and clears the 5-fan gate.</span></div>
+    </div>
+    <div class="codebar">Priority: <b>WIN</b> &gt; <b>PONG / KONG</b> &gt; <b>CHOW</b> &nbsp;&#183;&nbsp; tied wins: nearer in turn order after the discarder &nbsp;&#183;&nbsp; pong/kong always beats a competing chow</div>
+    <p>After any claim, the claimed tile joins the exposed group, the claimer discards, and play resumes from the claimer. The skipped player loses their turn that round.</p>
+    <h3>Declaring a win: the checks</h3>
+    <div class="rows">
+      <div class="r"><b>&#9312; Shape</b><span>Four sets + one pair.</span></div>
+      <div class="r"><b>&#9313; Gate</b><span>Hand fan + flower fan reach at least 5. If not, you cannot call mahjong yet.</span></div>
+      <div class="r"><b>&#9314; Blocked?</b><span>No. Malaysian has no furiten rule, no missed-win restriction, and no dead-hand rule.</span></div>
+      <div class="r"><b>&#9315; Declare</b><span>Self-draw: announce, reveal, keep the winning tile visibly separate. Discard win: announce, reveal, leave the winning tile in the discarder's pool.</span></div>
+      <div class="r"><b>&#9316; False win (詐胡)</b><span>Declaring with fewer than 5 fan: the false-declaring player pays both opponents the maximum (爆) amount.</span></div>
+    </div>
+    <div class="note gold"><b>First-game sidebar</b> Skip this penalty for your first game. Just play, and fix mistakes as they come.</div>
+  </div>
+</section>
+
+<!-- 07 SCORING -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">07 &#183; Scoring</div>
+    <h2>Fan in, payments out</h2>
+    <p>Direct payout: no starting point pool, no running bank. Each hand settles immediately as a direct payment between players. A minimum of 5 fan to win at all; a maximum of 10 fan, beyond which any hand scores as a doubled maximum (爆番) regardless of true count.</p>
+    <div class="codebar">base = <b>fan &#215; 100</b> &nbsp;&#183;&nbsp; floor 5 fan (500) &nbsp;&#183;&nbsp; cap 10+ fan &#8594; doubled max (2,000)</div>
+    <h3>Settlement</h3>
+    <div class="rows">
+      <div class="r"><b>Self-draw</b><span>Both opponents settle the same: 2&#215; base each.</span></div>
+      <div class="r"><b>Discard win</b><span>Discarder settles 2&#215; base. The other opponent settles 1&#215; base.</span></div>
+      <div class="r"><b>Fei add-on</b><span>Every fei the winner holds adds +200 to each settlement listed above.</span></div>
+      <div class="r"><b>Liability (pao)</b><span>A single discard that feeds a maximum hand makes the discarder liable for both shares: their own discard-win share is doubled again to cover both. Fei add-on applies once, on top. The other opponent settles nothing.</span></div>
+    </div>
+    <div class="codebar">6 fan, self-draw: base 600 &#183; each opponent settles <b>1,200</b> &#183; winner receives <b>2,400</b></div>
+    <div class="codebar">7 fan, discard win: base 700 &#183; discarder settles <b>1,400</b>, other opponent settles <b>700</b> &#183; winner receives <b>2,100</b></div>
+    <div class="codebar">5 fan, self-draw, 3 fei: base 500 + fei add-on 600 &#183; each opponent settles (1,000+600) = <b>1,600</b> &#183; winner receives <b>3,200</b></div>
+    <div class="codebar">Maximum hand, discard win, 2 fei: base 2,000 + fei add-on 400 &#183; discarder settles (4,000+400) = <b>4,400</b>, other settles (2,000+400) = <b>2,400</b> &#183; winner receives <b>6,800</b></div>
+    <div class="codebar">Same hand, pao applies: discarder's already-doubled share (4,000) doubles again to <b>8,000</b>, plus the 400 fei add-on once &#183; other opponent settles <b>0</b> &#183; winner receives <b>8,400</b></div>
+    <h3>Kong bonus settlements</h3>
+    <p>Every kong triggers an instant bonus settlement, separate from the hand's main settlement:</p>
+    <div class="rows">
+      <div class="r"><b>Concealed kong</b><span>All four tiles drawn and held. Each of the other two players settles 1,000 to the declarer (2,000 total).</span></div>
+      <div class="r"><b>Called kong</b><span>Fourth tile claimed from a discard. Only the discarder settles 1,000 to the caller.</span></div>
+      <div class="r"><b>Melded kong</b><span>Self-drawn fourth tile added to an exposed pong. Each of the other two players settles 500 to the declarer (1,000 total).</span></div>
+      <div class="r"><b>Timing</b><span>Settle instantly on declaration, or hold and settle together at session end. Agree before play starts.</span></div>
+    </div>
+    <h3>Loser-vs-loser settlement &#183; optional</h3>
+    <p>After the winner is settled, the two losers may compare hands and settle the difference between themselves, never involving the winner:</p>
+    <div class="rows">
+      <div class="r"><b>Fan difference</b><span>&#215; 100 per fan, lower to higher. A loser below the 5-fan floor counts as 0 fan for this comparison only.</span></div>
+      <div class="r"><b>Fei difference</b><span>&#215; 200 per fei, fewer to more.</span></div>
+      <div class="r"><b>Net</b><span>The two comparisons combine into one net transfer.</span></div>
+    </div>
+    <div class="codebar">B has 7 fan, C has 2 fan (1 fei): fan diff 700 (C&#8594;B) &#183; fei diff 200 (B&#8594;C) &#183; net: C settles B <b>500</b></div>
+    <div class="codebar">B has 7 fan (1 fei), C has 5 fan (2 fei): fan diff 200 (C&#8594;B) &#183; fei diff 200 (B&#8594;C) &#183; net: <b>0</b>, the two differences cancel out</div>
+  </div>
+</section>
+
+<!-- 08 FAN CATALOG -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">08 &#183; The Fan Catalog</div>
+    <h2>Every scoring pattern, complete</h2>
+    <div class="legend">Fan stacks: a hand scores every pattern it satisfies, plus bonus-tile fan.</div>
+    <h3 style="margin-top:0;">Honor Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">East pong</span><span class="ds">2 fan for East (seat + prevailing); 1 fan for South or West.</span><span class="pill f2">2 / 1</span></div>
+      <div class="y"><span class="nm">South pong</span><span class="ds">South seat only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">West pong</span><span class="ds">West seat only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">North pong</span><span class="ds">Anyone: the seatless wind.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Dragon pong<span class="jp">中發白</span></span><span class="ds">Any dragon pong, any player.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Little Three Dragons<span class="jp">小三元</span></span><span class="ds">Two dragon pongs plus a pair of the third.</span><span class="pill f3">3</span></div>
+      <div class="y"><span class="nm">Big Three Dragons<span class="jp">大三元</span></span><span class="ds">Pongs of all three dragons.</span><span class="pill max">MAX</span></div>
+      <div class="y"><span class="nm">Little Four Winds<span class="jp">小四喜</span></span><span class="ds">Three wind pongs plus a pair of the fourth.</span><span class="pill max">MAX</span></div>
+      <div class="y"><span class="nm">Big Four Winds<span class="jp">大四喜</span></span><span class="ds">Pongs of all four winds.</span><span class="pill max">MAX</span></div>
+      <div class="y"><span class="nm">All Honours<span class="jp">全大炮</span></span><span class="ds">Hand made entirely of wind/dragon pongs plus an honour pair.</span><span class="pill max">MAX</span></div>
+    </div>
+    <h3>Sequence Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">All sequences<span class="jp">平糊</span></span><span class="ds">Four chows plus a pair.</span><span class="pill f4">4</span></div>
+    </div>
+    <h3>Triplet Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">All triplets<span class="jp">對對糊</span></span><span class="ds">Four pongs/kongs plus a pair; dots and honours may mix.</span><span class="pill f3">3</span></div>
+      <div class="y"><span class="nm">Four Concealed Triplets<span class="jp">坎坎胡</span></span><span class="ds">Four triplets plus a pair, all concealed and self-drawn.</span><span class="pill max">MAX</span></div>
+      <div class="y"><span class="nm">Four Kongs<span class="jp">四杠</span></span><span class="ds">Any four kongs, concealed or exposed.</span><span class="pill max">MAX</span></div>
+    </div>
+    <h3>Suit Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Mixed one-suit</span><span class="ds">Dots plus honours only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">All dots<span class="jp">全筒子</span></span><span class="ds">Pure dot flush, no honours.</span><span class="pill f3">3</span></div>
+      <div class="y"><span class="nm">All-dots all-triplets<span class="jp">全筒子對對糊</span></span><span class="ds">Pure dot pong hand, no honours.</span><span class="pill f5">5</span></div>
+      <div class="y"><span class="nm">Nine Gates<span class="jp">九蓮</span></span><span class="ds">Dots 1112345678999, must be self-drawn.</span><span class="pill max">MAX</span></div>
+    </div>
+    <h3>Win Manner &amp; Timing</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Robbing the kong<span class="jp">搶杠胡</span></span><span class="ds">Win the tile someone adds to an exposed kong.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Win on kong replacement<span class="jp">杠上胡</span></span><span class="ds">Win on the tile drawn after a kong.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Win on flower replacement<span class="jp">花上胡</span></span><span class="ds">Win on the tile drawn while replacing a bonus tile.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Last tile<span class="jp">海底撈</span></span><span class="ds">Win on the wall's last drawn tile.</span><span class="pill max">MAX</span></div>
+      <div class="y"><span class="nm">Heavenly Hand<span class="jp">天胡</span></span><span class="ds">Dealer wins on the dealt hand.</span><span class="pill max">MAX</span></div>
+      <div class="y"><span class="nm">Earthly Hand<span class="jp">地胡</span></span><span class="ds">A non-dealer wins on the dealer's first discard.</span><span class="pill max">MAX</span></div>
+    </div>
+    <h3>Bonus Tiles</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">No.1 flower/season<span class="jp">春 / 梅</span></span><span class="ds">East only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">No.2 flower/season<span class="jp">夏 / 蘭</span></span><span class="ds">South only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">No.3 flower/season<span class="jp">秋 / 竹</span></span><span class="ds">West only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">No.4 flower/season<span class="jp">冬 / 菊</span></span><span class="ds">Anyone.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Animal &amp; head tile, each</span><span class="ds">Anyone.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Complete bonus group<span class="jp">花杠</span></span><span class="ds">Per complete group of four.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Sixteen bonus tiles<span class="jp">十六花</span></span><span class="ds">Hold the complete flower/season/animal/head set.</span><span class="pill max">MAX</span></div>
+      <div class="y"><span class="nm">No-flower hand<span class="jp">邋遢 / 門清</span></span><span class="ds">Never drew or held any bonus tile, the whole hand.</span><span class="pill max">MAX</span></div>
+    </div>
+    <h3>Fei-Specific <span style="font-family:'Spline Sans Mono',monospace; font-size:10.5px; color:var(--ink-soft); text-transform:none; letter-spacing:0;">the Malaysian wildcard, no equivalent elsewhere</span></h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Four fei on the deal<span class="jp">起手四飛</span></span><span class="ds">Hold four fei in your starting hand: instant win.</span><span class="pill max">MAX</span></div>
+      <div class="y"><span class="nm">Win holding four fei<span class="jp">四個飛吃胡</span></span><span class="ds">Go out with four fei in hand.</span><span class="pill max">MAX</span></div>
+    </div>
+    <h3>Scoring Ceiling</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Ten fan or more</span><span class="ds">Any hand reaching the 10-fan ceiling.</span><span class="pill max">MAX</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 THE FULL GAME -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">09 &#183; The Full Game</div>
+    <h2>Sessions, rounds, and endings</h2>
+    <div class="note gold"><b>Not Riichi-style renchan</b> Malaysian's dealer rule is a genuine outlier among the variants in this book. It is not "East repeats on a win, otherwise rotates" &#8211; it is "whoever wins becomes the next East," regardless of which seat they were just sitting in. Think of it closer to a winner-stays-on mechanic than a fixed rotation.</div>
+    <div class="rows">
+      <div class="r"><b>Dealer rule</b><span>Whoever wins any hand &#8211; dealer or not &#8211; becomes the dealer for the next hand. On a drawn hand the dealer simply stays in their seat, rather than the seat rotating or passing to whoever drew the final tile.</span></div>
+      <div class="r"><b>Round structure</b><span>None fixed. No East/South round, and no source states how many hands make "a complete game." This is treated as genuinely open &#8211; most likely a table-agreed stopping point rather than a fixed standard.</span></div>
+      <div class="r"><b>Session end</b><span>Ends whenever the table agrees to stop: an agreed number of hands, a time limit, or by consensus. Hands run 5&#8211;15 minutes, so this is rarely a long wait.</span></div>
+      <div class="r"><b>Winner</b><span>Most points at session end. Because Malaysian has no formal round count, there is no built-in tiebreaker beyond table agreement &#8211; settle ties however the group prefers before starting, if it matters to them.</span></div>
+      <div class="r"><b>Aborts</b><span>None. No nine-terminals, four-winds, or equivalent abortive draw. A hand only ends without a winner when the wall is exhausted.</span></div>
+      <div class="r"><b>Exhaustive draw</b><span>Wall runs out with no winner: the hand ends in a draw. The dealer remains the same person for the next hand &#8211; a drawn game does not rotate the seat. No tenpai/noten reveal or payment.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq-band" id="faq">
+  <div class="faq-head">
+    <div class="band-kicker" style="color:var(--pin);">Frequently Asked</div>
+    <h2>Questions players actually ask</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Can my pair be an honor tile in an All Sequences (平糊) hand?</summary>
+      <p>No &#8211; the pair must not be an honor tile. All Sequences requires four chows plus an ordinary (non-honor) pair. It can be won off a discard; there's no self-draw requirement.</p>
+    </details>
+    <details class="faq-item">
+      <summary>If two players can both win on the same discard, do they both win?</summary>
+      <p>No &#8211; only one. The player nearer in turn order after the discarder takes it. There's only ever one winner per hand.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I rob a concealed kong the way I can rob an exposed one?</summary>
+      <p>No &#8211; Robbing the Kong is defined as winning the tile someone adds to an exposed kong, meaning an already-exposed pung being promoted. A concealed kong is placed all at once from your own hand, so there's no equivalent moment to rob.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does the dealer keep their seat after winning, or does it always rotate?</summary>
+      <p>Neither, exactly &#8211; Malaysian is a genuine outlier here, and worth knowing if you've played anything else in this book first. It isn't &#8220;East repeats on a win, otherwise rotates,&#8221; the way almost every other variant works. Instead, <i>whoever wins becomes the next East</i>, regardless of which seat they were sitting in. Think winner-stays-on, not a fixed rotation.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens if the hand ends in a draw?</summary>
+      <p>The dealer simply stays in their seat for the next hand &#8211; a drawn game doesn't rotate the seat, and it doesn't pass to whoever happened to draw the final tile either. There's no tenpai/noten reveal-and-payment step.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does Malaysian have a matched-pair bonus for animal tiles, like Singaporean's Bite?</summary>
+      <p>No. Malaysian has the same four animal tiles (Cat, Rat, Rooster, Centipede), but each just scores 1 fan on its own, individually &#8211; there's no bonus for holding two specific matching animals together the way Singaporean rewards Rooster+Centipede or Cat+Mouse. Malaysian does have its own quartet bonus, though: completing all four tiles in any one bonus sub-group (all four flowers, all four seasons, and so on) adds 1 extra fan, and holding the complete set of all sixteen bonus tiles is one of the maximum-cap hands.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does holding zero bonus tiles all hand actually score big in Malaysian?</summary>
+      <p>Yes &#8211; genuinely surprising if you're coming from Hong Kong, where the same &#8220;no flowers&#8221; achievement is worth a modest 1 faan. In Malaysian, a no-flower hand (邋遢/門清 &#8211; never drawing or holding a single bonus tile all hand) is one of the maximum-cap hands, same tier as Big Three Dragons or Nine Gates.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can fei be used to complete a kong?</summary>
+      <p>No, never &#8211; this is a flat rule with no exception. Fei can stand in for pongs, chows, or your pair, but a kong can't include one.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can three fei pong a discard together?</summary>
+      <p>No, and this one's counterintuitive since two fei <i>can</i> pong together. Three fei specifically cannot combine to claim a pong &#8211; that exact combination only counts toward the Four Flying win condition instead.</p>
+    </details>
+    <details class="faq-item">
+      <summary>If I claim two fei together on a discard, is that a chow or a pong?</summary>
+      <p>A pong &#8211; even though a single fei can complete a chow claimed from a discard, two fei claimed together are read as a pong instead. The one exception: two fei can still form a concealed chow if you build it entirely within your own hand rather than claiming it.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can fei serve as my winning pair?</summary>
+      <p>Yes &#8211; two fei can stand in as the pair in an ordinary four-sets-plus-pair hand.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can a fei be scored as a bonus tile instead of a wild?</summary>
+      <p>Yes, as a fallback &#8211; if your hand is just short of the 5-fan minimum, a fei may instead be counted as a flower, worth +1 fan, to help you clear the gate.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens if I redeem a fei while I'm already tenpai?</summary>
+      <p>If you'd exposed a fei standing in for a real tile, and you then draw that real tile yourself, you can swap it into your hand and take the fei back. If you're already tenpai when that swap-in draw happens, it counts as a self-draw.</p>
+    </details>
+    <details class="faq-item">
+      <summary>If two players both want to pong the same discard using different fei combinations, who gets priority?</summary>
+      <p>Real tiles beat fei, and fewer fei beats more fei. The order runs: a win always comes first if anyone can claim one; then pong with the two original real tiles; then pong with one real tile and one fei; then pong with two fei. So on a discarded East, a player pong-ing with two real East tiles outranks a player who'd need a fei to complete theirs, even if the second player would technically also complete a valid pong.</p>
+    </details>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can my pair be an honor tile in an All Sequences (平糊) hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - the pair must not be an honor tile. All Sequences requires four chows plus an ordinary (non-honor) pair. It can be won off a discard; there's no self-draw requirement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If two players can both win on the same discard, do they both win?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - only one. The player nearer in turn order after the discarder takes it. There's only ever one winner per hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rob a concealed kong the way I can rob an exposed one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - Robbing the Kong is defined as winning the tile someone adds to an exposed kong, meaning an already-exposed pung being promoted. A concealed kong is placed all at once from your own hand, so there's no equivalent moment to rob."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the dealer keep their seat after winning, or does it always rotate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neither, exactly - Malaysian is a genuine outlier here, and worth knowing if you've played anything else in this book first. It isn't \"East repeats on a win, otherwise rotates,\" the way almost every other variant works. Instead, whoever wins becomes the next East, regardless of which seat they were sitting in. Think winner-stays-on, not a fixed rotation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the hand ends in a draw?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The dealer simply stays in their seat for the next hand - a drawn game doesn't rotate the seat, and it doesn't pass to whoever happened to draw the final tile either. There's no tenpai/noten reveal-and-payment step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Malaysian have a matched-pair bonus for animal tiles, like Singaporean's Bite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Malaysian has the same four animal tiles (Cat, Rat, Rooster, Centipede), but each just scores 1 fan on its own, individually - there's no bonus for holding two specific matching animals together the way Singaporean rewards Rooster+Centipede or Cat+Mouse. Malaysian does have its own quartet bonus, though: completing all four tiles in any one bonus sub-group (all four flowers, all four seasons, and so on) adds 1 extra fan, and holding the complete set of all sixteen bonus tiles is one of the maximum-cap hands."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does holding zero bonus tiles all hand actually score big in Malaysian?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes - genuinely surprising if you're coming from Hong Kong, where the same \"no flowers\" achievement is worth a modest 1 faan. In Malaysian, a no-flower hand (邋遢/門清 - never drawing or holding a single bonus tile all hand) is one of the maximum-cap hands, same tier as Big Three Dragons or Nine Gates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can fei be used to complete a kong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, never - this is a flat rule with no exception. Fei can stand in for pongs, chows, or your pair, but a kong can't include one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can three fei pong a discard together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, and this one's counterintuitive since two fei can pong together. Three fei specifically cannot combine to claim a pong - that exact combination only counts toward the Four Flying win condition instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If I claim two fei together on a discard, is that a chow or a pong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A pong - even though a single fei can complete a chow claimed from a discard, two fei claimed together are read as a pong instead. The one exception: two fei can still form a concealed chow if you build it entirely within your own hand rather than claiming it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can fei serve as my winning pair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes - two fei can stand in as the pair in an ordinary four-sets-plus-pair hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a fei be scored as a bonus tile instead of a wild?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as a fallback - if your hand is just short of the 5-fan minimum, a fei may instead be counted as a flower, worth +1 fan, to help you clear the gate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I redeem a fei while I'm already tenpai?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you'd exposed a fei standing in for a real tile, and you then draw that real tile yourself, you can swap it into your hand and take the fei back. If you're already tenpai when that swap-in draw happens, it counts as a self-draw."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If two players both want to pong the same discard using different fei combinations, who gets priority?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Real tiles beat fei, and fewer fei beats more fei. The order runs: a win always comes first if anyone can claim one; then pong with the two original real tiles; then pong with one real tile and one fei; then pong with two fei. So on a discarded East, a player pong-ing with two real East tiles outranks a player who'd need a fei to complete theirs, even if the second player would technically also complete a valid pong."
+      }
+    }
+  ]
+}
+</script>
+
+<section class="srcband">
+  <p>This is the full chapter version, built from <i>How_to_setup_Malaysian_3P_Mahjong.pdf</i>, with rulings on unresourced points made by Edward, the author.</p>
+</section>
+
+<section class="fbband">
+  <div class="fb-inner">
+    <h3>Spot something off?</h3>
+    <p class="fb-sub">Played it differently at your table, or think there's a more common way to run a rule? Let us know &#8211; genuinely appreciated, and repeated feedback can shape a revision.</p>
+    <form name="feedback-malaysian-full" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="feedback-malaysian-full" />
+      <p class="fb-hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <label for="fb-name-malaysian-full">Name</label>
+      <input id="fb-name-malaysian-full" type="text" name="name" placeholder="Your name" required />
+      <label for="fb-variant-malaysian-full">Variant</label>
+      <input id="fb-variant-malaysian-full" type="text" name="variant" value="Malaysian (full chapter)" readonly />
+      <label for="fb-comments-malaysian-full">Your feedback</label>
+      <textarea id="fb-comments-malaysian-full" name="comments" placeholder="What did we get wrong, or what would you play differently?" required></textarea>
+      <button type="submit">Send feedback</button>
+    </form>
+  </div>
+</section>
+
+<section class="crosslink">
+  <p>Eight more traditions are waiting.</p>
+  <a href="index.html#variants">Explore the Variants</a>
+  <a href="book.html">Preorder the Book</a>
+</section>
+
+<footer>
+  <div class="ftop">
+    <div class="fmark">THE MAHJONG ARCHIVE</div>
+    <ul class="flinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fundamentals.html">Fundamentals</a></li>
+      <li><a href="book.html">Book</a></li>
+      <li><a href="tiles.html">Tiles</a></li>
+      <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+  <p>MALAYSIAN &#183; FULL CHAPTER</p>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){ mobileMenu.classList.toggle('open'); });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>

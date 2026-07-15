@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TWBF6D3Q');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Archive Set: Universal Mahjong Tiles | Mahjong Archive</title>
+<meta name="description" content="One tile set built to play all nine variants and more, with a consistent design system for every regional ruleset.">
+<link rel="canonical" href="https://mahjongarchive.com/tiles.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Archive Set: Universal Mahjong Tiles | Mahjong Archive">
+<meta property="og:description" content="One tile set built to play all nine variants and more, with a consistent design system for every regional ruleset.">
+<meta property="og:url" content="https://mahjongarchive.com/tiles.html">
+<meta property="og:site_name" content="The Mahjong Archive">
+<meta property="og:image" content="https://mahjongarchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Archive Set: Universal Mahjong Tiles | Mahjong Archive">
+<meta name="twitter:description" content="One tile set built to play all nine variants and more, with a consistent design system for every regional ruleset.">
+<meta name="twitter:image" content="https://mahjongarchive.com/og-image.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --felt:#0c3b2e; --felt-deep:#082a21; --ivory:#efe7d4; --paper:#fcf9f1;
+    --ink:#1d1a15; --ink-soft:#5b554a; --cream:#f3ecdb; --cream-soft:#d8c79b; --cream-kicker:#cbb98a;
+    --hatsu:#1f7a4d; --pin:#1f5c8c; --gold:#bd8e2a; --chun:#c0341f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
+
+  /* ---- NAV (shared) ---- */
+  nav{ position:absolute; top:0; left:0; right:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:26px 46px; }
+  .wordmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--cream); letter-spacing:0.02em; }
+  .wordmark a{ color:var(--cream); text-decoration:none; }
+  .nav-links{ display:flex; gap:28px; list-style:none; align-items:center; }
+  .nav-links a{ color:var(--cream-kicker); text-decoration:none; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; }
+  .nav-cta{ background:var(--gold); color:var(--felt-deep) !important; padding:9px 18px; border-radius:3px;
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px !important; }
+  .nav-links li{ position:relative; }
+  .drop{ position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--paper);
+    border-radius:10px; padding:8px; min-width:220px; box-shadow:0 26px 44px -18px rgba(0,0,0,0.5);
+    opacity:0; visibility:hidden; transition:opacity 0.18s; z-index:40; }
+  .drop::before{ content:""; position:absolute; top:-10px; left:0; right:0; height:10px; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop{ opacity:1; visibility:visible; }
+  .drop a{ display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:6px; color:var(--ink);
+    font-family:"Bricolage Grotesque"; font-weight:600; font-size:12.5px; text-transform:none; letter-spacing:0.01em; }
+  .drop a:hover{ background:rgba(12,59,46,0.06); }
+  .drop .dk{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; width:18px; text-align:center; flex-shrink:0; }
+  .nav-toggle{ display:none; background:none; border:1px solid rgba(243,236,219,0.35); color:var(--cream);
+    font-size:17px; line-height:1; padding:7px 12px; border-radius:6px; cursor:pointer; }
+  .mobile-menu{ display:none; position:absolute; top:74px; left:14px; right:14px; z-index:60; background:var(--paper);
+    border-radius:12px; padding:12px; box-shadow:0 30px 54px -20px rgba(0,0,0,0.55); }
+  .mobile-menu.open{ display:block; }
+  .mm-group summary{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--ink);
+    cursor:pointer; padding:10px 8px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .mm-group summary::-webkit-details-marker{ display:none; }
+  .mm-group summary::after{ content:"\25BE"; color:var(--ink-soft); }
+  .mm-group[open] summary::after{ content:"\25B4"; }
+  .mm-list{ display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:2px 0 10px; }
+  .mm-list a{ display:flex; gap:9px; align-items:center; padding:9px 8px; border-radius:6px; text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:600; font-size:12px; }
+  .mm-list .dk{ font-weight:800; font-size:14px; width:16px; text-align:center; flex-shrink:0; }
+  .mm-link{ display:block; padding:12px 8px; border-top:1px solid rgba(29,26,21,0.1); text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; }
+  .mm-cta{ display:block; margin-top:10px; text-align:center; background:var(--gold); color:var(--felt-deep);
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.03em; padding:13px; border-radius:6px; text-decoration:none; }
+
+  /* ---- HERO ---- */
+  .hero{
+    min-height:92vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:130px 24px 90px;
+    background:
+      radial-gradient(ellipse 900px 560px at 50% 15%, rgba(31,122,77,0.35), transparent 62%),
+      radial-gradient(circle at 50% 60%, var(--felt) 0%, var(--felt-deep) 80%);
+  }
+  .hero .kicker{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:11.5px; letter-spacing:0.3em;
+    text-transform:uppercase; color:var(--cream-kicker); margin-bottom:20px; }
+  .hero .edition{ font-family:"Spline Sans Mono", monospace; font-size:11px; letter-spacing:0.22em;
+    text-transform:uppercase; color:var(--gold); margin-top:14px; }
+  .hero h1{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(36px,6.4vw,70px); color:var(--cream);
+    line-height:1.02; max-width:860px; letter-spacing:-0.015em; }
+  .hero p.tag2{ margin-top:18px; font-family:"Bricolage Grotesque"; font-weight:600; font-size:clamp(15px,2vw,19px); color:var(--gold); }
+  .hero p.sub{ margin-top:14px; font-size:14.5px; line-height:1.65; color:var(--cream-soft); max-width:560px; }
+  .hero-ctas{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; justify-content:center; }
+  .btn{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; letter-spacing:0.03em;
+    text-transform:uppercase; padding:15px 28px; border-radius:4px; text-decoration:none; display:inline-block; }
+  .btn-fill{ background:var(--gold); color:var(--felt-deep); }
+  .btn-ghost{ border:1px solid rgba(243,236,219,0.32); color:var(--cream); }
+  .hero-note{ margin-top:22px; font-family:"Spline Sans Mono", monospace; font-size:10px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--cream-kicker); }
+
+  /* ---- BANDS ---- */
+  .band{ padding:96px 46px; }
+  .band-inner{ max-width:760px; margin:0 auto; }
+  .band-wide{ max-width:1000px; margin:0 auto; }
+  .band-kicker{ font-family:"Spline Sans Mono", monospace; font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--pin); margin-bottom:14px; }
+  .band h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(25px,3.2vw,37px);
+    letter-spacing:-0.01em; line-height:1.12; margin-bottom:20px; }
+  .band p{ font-size:14.5px; line-height:1.7; color:var(--ink-soft); margin-bottom:16px; }
+  .on-ivory{ background:var(--ivory); }
+  .on-paper{ background:var(--paper); }
+
+  /* ---- SPECIMEN ---- */
+  .spec-row{ display:flex; gap:16px; flex-wrap:wrap; margin-top:38px; }
+  .spec{ display:flex; flex-direction:column; align-items:center; gap:9px; }
+  .spec-tile{ width:82px; height:106px; background:var(--paper); border:2px solid var(--ink); border-bottom-width:7px;
+    border-radius:9px; display:flex; align-items:center; justify-content:center; font-family:"Bricolage Grotesque";
+    font-weight:800; font-size:34px; box-shadow:0 16px 26px -16px rgba(29,26,21,0.35); transition:transform 0.22s; }
+  .spec:hover .spec-tile{ transform:translateY(-7px); }
+  .spec-name{ font-family:"Spline Sans Mono", monospace; font-size:9px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); }
+  .mono-strip{ margin-top:38px; padding:16px 0; border-top:1px solid rgba(29,26,21,0.15); border-bottom:1px solid rgba(29,26,21,0.15);
+    font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--ink-soft); display:flex; gap:12px 26px; flex-wrap:wrap; }
+
+  /* ---- CONFIG TABLE ---- */
+  .cfg-head{ display:flex; justify-content:space-between; align-items:baseline; margin:36px 0 16px;
+    padding-bottom:12px; border-bottom:2px solid var(--ink); }
+  .cfg-head h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:18px; }
+  .cfg-head span{ font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--ink-soft); letter-spacing:0.06em; }
+  .cfg-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.cfg{ width:100%; border-collapse:collapse; min-width:520px; }
+  table.cfg thead td{ background:rgba(12,59,46,0.07); font-family:"Spline Sans Mono", monospace; font-size:10px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); padding:10px 12px;
+    border-bottom:1px solid rgba(29,26,21,0.13); }
+  table.cfg tbody td{ padding:12px; font-size:12.5px; border-bottom:1px solid rgba(29,26,21,0.13); vertical-align:middle; }
+  table.cfg tbody tr:nth-child(even){ background:rgba(12,59,46,0.03); }
+  .c-variant{ display:flex; align-items:center; gap:9px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; white-space:nowrap; }
+  .c-native{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:17px; }
+  .c-mono{ font-family:"Spline Sans Mono", monospace; color:var(--ink-soft); font-size:11.5px; white-space:nowrap; }
+  td.c-go{ text-align:center; }
+  td.c-go a{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:17px; text-decoration:none;
+    display:inline-block; transition:transform 0.15s; }
+  td.c-go a:hover{ transform:translateX(3px); }
+  .cfg-note{ margin-top:14px; font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--ink-soft); letter-spacing:0.04em; }
+
+  /* ---- WAITLIST ---- */
+  /* ---- FAQ ---- */
+  .faq-band{ background:var(--paper); padding:90px 46px; }
+  .faq-head{ max-width:700px; margin:0 auto 36px; }
+  .faq-head .band-kicker{ color:var(--pin); }
+  .faq-list{ max-width:760px; margin:0 auto; border-top:1px solid rgba(29,26,21,0.15); }
+  .faq-item{ border-bottom:1px solid rgba(29,26,21,0.15); }
+  .faq-item summary{ list-style:none; cursor:pointer; padding:20px 4px; display:flex; justify-content:space-between;
+    align-items:center; gap:16px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; color:var(--ink); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"\002B"; font-size:20px; color:var(--ink-soft); flex-shrink:0; font-weight:400; }
+  .faq-item[open] summary::after{ content:"\2212"; }
+  .faq-item p{ padding:0 4px 20px; font-size:13.5px; line-height:1.7; color:var(--ink-soft); max-width:680px; }
+  .faq-item .fnote{ padding:0 4px 20px; margin-top:-12px; font-family:"Spline Sans Mono", monospace; font-size:10px;
+    letter-spacing:0.04em; color:var(--ink-soft); }
+
+  .waitlist{ background:var(--felt-deep); padding:110px 46px; text-align:center; }
+  .waitlist-inner{ max-width:620px; margin:0 auto; }
+  .waitlist h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(26px,3.4vw,38px); color:var(--cream); margin-bottom:18px; }
+  .waitlist p{ font-size:14.5px; line-height:1.7; color:var(--cream-soft); margin-bottom:28px; }
+  .waitlist .fine{ margin-top:20px; font-family:"Spline Sans Mono", monospace; font-size:10px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--cream-kicker); }
+
+  /* ---- CROSSLINK ---- */
+  .crosslink{ background:var(--paper); padding:56px 46px; text-align:center; border-top:1px solid rgba(29,26,21,0.12); }
+  .crosslink p{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:17px; margin-bottom:12px; }
+  .crosslink a{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.03em;
+    text-transform:uppercase; color:var(--hatsu); text-decoration:none; }
+
+  footer{ background:var(--felt-deep); padding:34px 46px; }
+  .ftop{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-bottom:18px; margin-bottom:14px; border-bottom:1px solid rgba(243,236,219,0.12); }
+  .flinks{ display:flex; gap:22px; flex-wrap:wrap; list-style:none; }
+  .flinks a{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--cream-kicker); text-decoration:none; }
+  .flinks a:hover{ color:var(--cream); }
+  footer .fmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--cream); }
+  footer p{ font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--cream-kicker); letter-spacing:0.06em; }
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .band, .waitlist{ padding-left:22px; padding-right:22px; }
+    .spec-tile{ width:64px; height:84px; font-size:26px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mahjongarchive.com/#organization",
+      "name": "The Mahjong Archive",
+      "url": "https://mahjongarchive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mahjongarchive.com/og-image.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mahjongarchive.com/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tiles",
+          "item": "https://mahjongarchive.com/tiles.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWBF6D3Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<nav>
+  <div class="wordmark"><a href="index.html">THE MAHJONG ARCHIVE</a></div>
+  <ul class="nav-links">
+    <li class="has-drop">
+      <a href="index.html#variants">Variants &#9662;</a>
+      <div class="drop">
+        <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Japanese Riichi</a>
+        <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Japanese Sanma</a>
+        <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+        <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+        <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR / Official</a>
+        <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+        <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+        <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+        <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+      </div>
+    </li>
+    <li><a href="fundamentals.html">Fundamentals</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="tiles.html">Tiles</a></li>
+    <li><a href="#waitlist" class="nav-cta">Join the Waitlist</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <details class="mm-group" open>
+    <summary>Variants</summary>
+    <div class="mm-list">
+      <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Riichi</a>
+      <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Sanma</a>
+      <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+      <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+      <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR</a>
+      <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+      <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+      <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+      <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+    </div>
+  </details>
+  <a class="mm-link" href="fundamentals.html">Fundamentals</a>
+  <a class="mm-link" href="book.html">Book</a>
+  <a class="mm-link" href="tiles.html">Tiles</a>
+  <a class="mm-cta" href="#waitlist">Join the Waitlist</a>
+</div>
+
+<section class="hero">
+  <h1>The Archive Set</h1>
+  <div class="edition">Universal Edition</div>
+  <p class="tag2">One Set to Play them All.</p>
+  <p class="sub">Riichi needs red fives. Singapore needs animals. Vietnam needs emperors, empresses, and jokers. Malaysia needs the fei. This box carries every tile the nine traditions on this site need, and more besides.</p>
+  <div class="hero-ctas">
+    <a href="#waitlist" class="btn btn-fill">Join the Waitlist</a>
+    <a href="#box" class="btn btn-ghost">What's in the Box</a>
+  </div>
+  <div class="hero-note">Register Interest &#183; No Payment &#183; Founding Supporter Pricing At Launch</div>
+</section>
+
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="band-kicker">The Problem</div>
+    <h2>Your set decides which mahjong you're allowed to play.</h2>
+    <p>Buy a Japanese set and Singapore night is off the table &#8211; no animals, no seasons that pay. A Chinese set carries no jokers for Vietnamese or American play. Almost nobody's box includes the fei. Your first set quietly decides which mahjong you are allowed to learn.</p>
+    <p>Playing the whole family today means owning three or four regional sets &#8211; so most players never try the other games. That is the lockout. It is a packaging problem, not a mahjong problem, and it is fixable in one box.</p>
+  </div>
+</section>
+
+<section class="band on-paper" id="box">
+  <div class="band-wide">
+    <div class="band-kicker">What's in the Box</div>
+    <h2>67 unique designs, 175 tiles. Every variant covered, and then some.</h2>
+    <p>One design system across the entire superset, from the core suits and honors to animal tiles and specialty jokers. Colors follow tradition where tradition scores: the All Green tiles of Riichi stay green edge to edge, so the hands that depend on color read at a glance.</p>
+    <div class="spec-row">
+      <div class="spec"><div class="spec-tile" style="color:#c0341f;">中</div><div class="spec-name">Red Dragon</div></div>
+      <div class="spec"><div class="spec-tile" style="color:#1f7a4d;">發</div><div class="spec-name">Green Dragon</div></div>
+      <div class="spec"><div class="spec-tile" style="color:#1f5c8c;">白</div><div class="spec-name">White Dragon</div></div>
+      <div class="spec"><div class="spec-tile" style="color:#c0341f;">五</div><div class="spec-name">Red Five</div></div>
+      <div class="spec"><div class="spec-tile" style="color:#c0341f;">飛</div><div class="spec-name">Fei</div></div>
+      <div class="spec"><div class="spec-tile" style="color:#1f5c8c;">皇</div><div class="spec-name">Emperor</div></div>
+      <div class="spec"><div class="spec-tile" style="color:#1f7a4d;">后</div><div class="spec-name">Empress</div></div>
+      <div class="spec"><div class="spec-tile" style="color:#c0341f;">J</div><div class="spec-name">Joker</div></div>
+    </div>
+    <div class="mono-strip">
+      <span>67 Designs</span><span>175 Tiles</span><span>Not Limited to Nine</span><span>Color Is Rule, Not Decoration</span>
+    </div>
+  </div>
+</section>
+
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="band-kicker">In Every Box</div>
+    <h2>A cheat sheet for every tradition, curated by the Archive.</h2>
+    <p>Every set ships with one quick-reference sheet per tradition, curated by the author of the Archive's book. Setup, win requirement, and scoring at a glance: pull the tiles, pull the sheet, play.</p>
+  </div>
+</section>
+
+<section class="band on-paper">
+  <div class="band-wide">
+    <div class="band-kicker">The Proof</div>
+    <h2>Set any table from one box.</h2>
+    <p>Every tradition pulls its own selection from the superset. The counts below come straight from the Archive's variant chapters.</p>
+    <div class="cfg-scroll">
+      <table class="cfg">
+        <thead><tr><td>Variant</td><td>Tiles Used</td><td>Learn</td></tr></thead>
+        <tbody>
+          <tr><td class="c-variant"><span class="c-native" style="color:#1E110D;">立</span>Japanese Riichi</td><td class="c-mono">136</td><td class="c-go"><a href="variant-riichi.html" style="color:#1E110D;">&#8594;</a></td></tr>
+          <tr><td class="c-variant"><span class="c-native" style="color:#004EEF;">三</span>Japanese Sanma</td><td class="c-mono">108</td><td class="c-go"><a href="variant-sanma.html" style="color:#004EEF;">&#8594;</a></td></tr>
+          <tr><td class="c-variant"><span class="c-native" style="color:#E02B20;">港</span>Hong Kong</td><td class="c-mono">144</td><td class="c-go"><a href="variant-hongkong.html" style="color:#E02B20;">&#8594;</a></td></tr>
+          <tr><td class="c-variant"><span class="c-native" style="color:#00008F;">台</span>Taiwanese</td><td class="c-mono">144</td><td class="c-go"><a href="variant-taiwanese.html" style="color:#00008F;">&#8594;</a></td></tr>
+          <tr><td class="c-variant"><span class="c-native" style="color:#680002;">标</span>MCR / Official</td><td class="c-mono">144</td><td class="c-go"><a href="variant-mcr.html" style="color:#680002;">&#8594;</a></td></tr>
+          <tr><td class="c-variant"><span class="c-native" style="color:#C41E3A;">新</span>Singaporean</td><td class="c-mono">148</td><td class="c-go"><a href="variant-singaporean.html" style="color:#C41E3A;">&#8594;</a></td></tr>
+          <tr><td class="c-variant"><span class="c-native" style="color:#1A4D8F;">马</span>Malaysian</td><td class="c-mono">84</td><td class="c-go"><a href="variant-malaysian.html" style="color:#1A4D8F;">&#8594;</a></td></tr>
+          <tr><td class="c-variant"><span class="c-native" style="color:#F7A101;">越</span>Vietnamese</td><td class="c-mono">160</td><td class="c-go"><a href="variant-vietnamese.html" style="color:#F7A101;">&#8594;</a></td></tr>
+          <tr><td class="c-variant"><span class="c-native" style="color:#0A2F5E;">美</span>American</td><td class="c-mono">152</td><td class="c-go"><a href="variant-american.html" style="color:#0A2F5E;">&#8594;</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cfg-note">TILE COUNTS FROM THE ARCHIVE'S VARIANT CHAPTERS &#183; EVERY SELECTION PULLS FROM THE SAME 67-DESIGN, 175-TILE SUPERSET</div>
+  </div>
+</section>
+
+<section class="faq-band">
+  <div class="faq-head">
+    <div class="band-kicker">Before You Sign Up</div>
+    <h2>A few questions worth answering here</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Can one set really play all nine variants, and more?</summary>
+      <p>Yes, and more than that. The set is not limited to the nine traditions taught on this site: it can also play Zung Jung, Sichuan Bloody Mahjong, and many other regional variants not covered here. The one thing it cannot do yet is Vietnamese Modern Rules, which uses a larger joker family than this edition includes. That may become a future edition or a separate add-on later.</p>
+      <div class="fnote">ZUNG JUNG AND SICHUAN BLOODY MAHJONG ARE NOT TAUGHT ON THIS SITE &#8211; THE TILE SET SUPPORTS THEM, THE ARCHIVE'S CHAPTERS DO NOT YET COVER THEM</div>
+    </details>
+    <details class="faq-item">
+      <summary>What's actually in the box?</summary>
+      <p>67 unique tile designs, 175 physical tiles in total, covering every suit, honor, and regional bonus tile the traditions on this site use between them, plus one curated cheat sheet per variant covering setup, win requirements, and scoring at a glance.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do I need the book to use the tiles, or vice versa?</summary>
+      <p>No, they are built to stand alone. The cheat sheets in the tile set cover enough to start playing on their own. The book goes deeper into strategy, scoring edge cases, and full worked examples, and its diagrams are designed to match this exact tile set, so the two pair naturally if you have both.</p>
+    </details>
+  </div>
+</section>
+
+<section class="waitlist" id="waitlist">
+  <div class="waitlist-inner">
+    <h2>Register your interest.</h2>
+    <p>The Archive Set is still in design. Register your interest and you will be first to know when it is ready, with founding supporter pricing held for everyone on this list.</p>
+    <a href="#" class="btn btn-fill">Join the Waitlist</a>
+    <div class="fine">No Payment Now &#183; Founding Supporter Pricing For The List</div>
+  </div>
+</section>
+
+<section class="crosslink">
+  <p>The tiles set the table. The book teaches the games.</p>
+  <a href="book.html">About the Book &#8594;</a>
+</section>
+
+<footer>
+  <div class="ftop">
+    <div class="fmark">THE MAHJONG ARCHIVE</div>
+    <ul class="flinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fundamentals.html">Fundamentals</a></li>
+      <li><a href="book.html">Book</a></li>
+      <li><a href="tiles.html">Tiles</a></li>
+      <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+  <p>LEARN &#183; PLAY &#183; OWN THE TABLE</p>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){ mobileMenu.classList.toggle('open'); });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>

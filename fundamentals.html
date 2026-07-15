@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TWBF6D3Q');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahjong Fundamentals: Shared Rules Explained | The Mahjong Archive</title>
+<meta name="description" content="The vocabulary and mechanics every mahjong variant shares: tiles, melds, turns, and scoring basics, before you pick a specific ruleset.">
+<link rel="canonical" href="https://mahjongarchive.com/fundamentals.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mahjong Fundamentals: Shared Rules Explained | The Mahjong Archive">
+<meta property="og:description" content="The vocabulary and mechanics every mahjong variant shares: tiles, melds, turns, and scoring basics, before you pick a specific ruleset.">
+<meta property="og:url" content="https://mahjongarchive.com/fundamentals.html">
+<meta property="og:site_name" content="The Mahjong Archive">
+<meta property="og:image" content="https://mahjongarchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mahjong Fundamentals: Shared Rules Explained | The Mahjong Archive">
+<meta name="twitter:description" content="The vocabulary and mechanics every mahjong variant shares: tiles, melds, turns, and scoring basics, before you pick a specific ruleset.">
+<meta name="twitter:image" content="https://mahjongarchive.com/og-image.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --felt:#0c3b2e; --felt-deep:#082a21; --ivory:#efe7d4; --paper:#fcf9f1;
+    --ink:#1d1a15; --ink-soft:#5b554a; --cream:#f3ecdb; --cream-soft:#d8c79b; --cream-kicker:#cbb98a;
+    --hatsu:#1f7a4d; --pin:#1f5c8c; --gold:#bd8e2a; --chun:#c0341f;
+    --line:rgba(29,26,21,0.14); --line-strong:rgba(29,26,21,0.28);
+    --vp:#bd8e2a; --va:#bd8e2a; /* Fundamentals accents: honor gold */
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
+
+  /* ---- NAV (shared with site) ---- */
+  nav{ position:absolute; top:0; left:0; right:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:26px 46px; }
+  .wordmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--cream); letter-spacing:0.02em; }
+  .wordmark a{ color:var(--cream); text-decoration:none; }
+  .nav-links{ display:flex; gap:28px; list-style:none; align-items:center; }
+  .nav-links a{ color:var(--cream-kicker); text-decoration:none; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; }
+  .nav-cta{ background:var(--gold); color:var(--felt-deep) !important; padding:9px 18px; border-radius:3px;
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px !important; }
+  .nav-links li{ position:relative; }
+  .drop{ position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--paper);
+    border-radius:10px; padding:8px; min-width:220px; box-shadow:0 26px 44px -18px rgba(0,0,0,0.5);
+    opacity:0; visibility:hidden; transition:opacity 0.18s; z-index:40; }
+  .drop::before{ content:""; position:absolute; top:-10px; left:0; right:0; height:10px; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop{ opacity:1; visibility:visible; }
+  .drop a{ display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:6px; color:var(--ink);
+    font-family:"Bricolage Grotesque"; font-weight:600; font-size:12.5px; text-transform:none; letter-spacing:0.01em; }
+  .drop a:hover{ background:rgba(12,59,46,0.06); }
+  .drop .dk{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; width:18px; text-align:center; flex-shrink:0; }
+  .nav-toggle{ display:none; background:none; border:1px solid rgba(243,236,219,0.35); color:var(--cream);
+    font-size:17px; line-height:1; padding:7px 12px; border-radius:6px; cursor:pointer; }
+  .mobile-menu{ display:none; position:absolute; top:74px; left:14px; right:14px; z-index:60; background:var(--paper);
+    border-radius:12px; padding:12px; box-shadow:0 30px 54px -20px rgba(0,0,0,0.55); }
+  .mobile-menu.open{ display:block; }
+  .mm-group summary{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--ink);
+    cursor:pointer; padding:10px 8px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .mm-group summary::-webkit-details-marker{ display:none; }
+  .mm-group summary::after{ content:"\25BE"; color:var(--ink-soft); }
+  .mm-group[open] summary::after{ content:"\25B4"; }
+  .mm-list{ display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:2px 0 10px; }
+  .mm-list a{ display:flex; gap:9px; align-items:center; padding:9px 8px; border-radius:6px; text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:600; font-size:12px; }
+  .mm-list .dk{ font-weight:800; font-size:14px; width:16px; text-align:center; flex-shrink:0; }
+  .mm-link{ display:block; padding:12px 8px; border-top:1px solid rgba(29,26,21,0.1); text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; }
+  .mm-cta{ display:block; margin-top:10px; text-align:center; background:var(--gold); color:var(--felt-deep);
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.03em; padding:13px; border-radius:6px; text-decoration:none; }
+
+  /* ---- HERO ---- */
+  .hero{
+    position:relative; overflow:hidden; text-align:center; padding:150px 24px 84px;
+    background:
+      radial-gradient(ellipse 900px 520px at 50% 0%, rgba(189,142,42,0.22), transparent 62%),
+      radial-gradient(circle at 50% 70%, var(--felt) 0%, var(--felt-deep) 82%);
+  }
+  .hero .ghost{
+    position:absolute; top:-30px; right:-10px; font-family:"Bricolage Grotesque"; font-weight:800;
+    font-size:min(26vw,260px); color:rgba(243,236,219,0.06); line-height:1; pointer-events:none; user-select:none;
+  }
+  .hero .kicker{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:11.5px; letter-spacing:0.3em;
+    text-transform:uppercase; color:var(--cream-kicker); margin-bottom:18px; position:relative; }
+  .hero h1{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(38px,6.4vw,72px); color:var(--cream);
+    line-height:1; letter-spacing:-0.015em; position:relative; }
+  .hero .sub{ margin-top:14px; font-family:"Bricolage Grotesque"; font-weight:600; font-size:clamp(13px,1.8vw,17px);
+    color:var(--cream-soft); position:relative; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:28px; position:relative; }
+  .chip{ font-family:"Spline Sans Mono", monospace; font-size:11.5px; background:rgba(243,236,219,0.12);
+    color:var(--cream-soft); border-radius:100px; padding:7px 14px; }
+  .chip b{ color:var(--cream); font-weight:600; }
+
+  /* ---- SECTION BANDS ---- */
+  .band{ padding:74px 46px; }
+  .on-paper{ background:var(--paper); }
+  .on-ivory{ background:var(--ivory); }
+  .band-inner{ max-width:880px; margin:0 auto; }
+  .sect-kicker{ font-family:"Spline Sans Mono", monospace; font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--vp); margin-bottom:12px; }
+  .band h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; margin-bottom:22px; }
+  .band h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; margin:24px 0 12px;
+    padding-bottom:6px; border-bottom:2px solid var(--va); display:inline-block; }
+  .band p{ font-size:13.5px; line-height:1.65; color:var(--ink-soft); margin-bottom:12px; }
+  .band p b{ color:var(--ink); }
+
+  /* ---- ROWS / CODEBAR / NOTES / RAIL (shared components) ---- */
+  .rows{ border-top:1px solid var(--line-strong); }
+  .rows .r{ display:grid; grid-template-columns:178px 1fr; gap:12px; padding:10px 4px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rows .r b{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .codebar{ background:var(--felt); color:var(--cream-soft); font-family:"Spline Sans Mono", monospace;
+    font-size:11.5px; border-radius:8px; padding:11px 14px; text-align:center; margin:16px 0; }
+  .codebar b{ color:#fff; font-weight:600; }
+  .note{ border-radius:8px; padding:12px 15px; font-size:12.5px; line-height:1.55; margin:14px 0; color:var(--ink-soft); }
+  .note b:first-child{ display:block; font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+  .note.red{ background:rgba(192,52,31,0.07); }
+  .note.red b:first-child{ color:var(--chun); }
+  .note.green{ background:rgba(31,122,77,0.08); }
+  .note.green b:first-child{ color:var(--hatsu); }
+  .rail{ background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:22px 26px; }
+  .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
+    text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
+  .rail ol{ list-style:none; counter-reset:pn; }
+  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li b{ color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:800; }
+  .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
+    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+  .legend{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-top:12px; letter-spacing:0.02em; }
+
+  /* ---- RENDERED TILES ---- */
+  .trow{ display:flex; gap:9px; flex-wrap:wrap; margin:14px 0 6px; }
+  .tgroup{ display:flex; flex-direction:column; align-items:center; gap:7px; }
+  .tlab{ font-family:"Spline Sans Mono", monospace; font-size:9px; letter-spacing:0.05em;
+    text-transform:uppercase; color:var(--ink-soft); text-align:center; }
+  .tl{
+    width:50px; height:66px; background:var(--paper); border:1.6px solid var(--ink); border-bottom-width:5px;
+    border-radius:7px; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 18px -12px rgba(29,26,21,0.4); position:relative; flex-shrink:0;
+  }
+  .on-paper .tl{ background:#fff; }
+  .tl.term{ box-shadow:0 0 0 2.5px var(--gold), 0 10px 18px -12px rgba(29,26,21,0.4); }
+  /* new SVG-based tile wrapper (Dots, Bamboo, Honors) */
+  .tl2{ display:inline-flex; border-radius:7px; box-shadow:0 10px 16px -10px rgba(29,26,21,0.4); flex-shrink:0; }
+  .tl2 svg{ display:block; }
+  .tl2.term{ box-shadow:0 0 0 2.5px var(--gold), 0 10px 16px -10px rgba(29,26,21,0.4); border-radius:7px; overflow:hidden; }
+  /* variant name badges */
+  .vtags{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 4px; }
+  .vtag{ font-family:"Spline Sans Mono", monospace; font-size:9.5px; font-weight:600; letter-spacing:0.05em;
+    border-radius:100px; padding:4px 10px; background:rgba(12,59,46,0.07); color:var(--felt);
+    border:1px solid var(--line-strong); white-space:nowrap; }
+  .vtag.dim{ opacity:0.55; }
+  /* characters */
+  .tl.ch{ flex-direction:column; gap:0; }
+  .tl.ch .n{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:17px; line-height:1.1; color:#1f5c8c; }
+  .tl.ch .w{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:19px; line-height:1.1; color:var(--chun); }
+  /* honors + bonus */
+  .tl.hn{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:24px; }
+  .tl.blank::after{ content:""; position:absolute; inset:8px; border:2px solid var(--pin); border-radius:4px; }
+  .tl.bn{ flex-direction:column; gap:2px; }
+  .tl.bn .num{ position:absolute; top:4px; left:6px; font-family:"Spline Sans Mono", monospace; font-size:9px; color:var(--ink-soft); }
+  .tl.bn .bc{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:20px; }
+  /* building-block examples: one row per shape, top to bottom */
+  .blocklist{ margin-top:20px; border-top:1px solid var(--line-strong); }
+  .blockrow{ display:grid; grid-template-columns:190px 1fr; gap:20px; align-items:center;
+    padding:18px 4px; border-bottom:1px solid var(--line-strong); }
+  .blockrow .grp{ display:flex; gap:6px; flex-wrap:wrap; }
+  .blockrow .btext b{ display:block; font-family:"Bricolage Grotesque"; font-weight:800; font-size:14.5px; margin-bottom:4px; color:var(--ink); }
+  .blockrow .btext span{ font-size:12.5px; line-height:1.55; color:var(--ink-soft); }
+
+  /* ---- CROSSLINK + FOOTER ---- */
+  .crosslink{ background:var(--ivory); padding:56px 46px; text-align:center; border-top:1px solid var(--line); }
+  .crosslink p{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:17px; margin-bottom:12px; color:var(--ink); }
+  .crosslink a{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.03em;
+    text-transform:uppercase; color:var(--hatsu); text-decoration:none; margin:0 14px; }
+  footer{ background:var(--felt-deep); padding:34px 46px; }
+  .ftop{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-bottom:18px; margin-bottom:14px; border-bottom:1px solid rgba(243,236,219,0.12); }
+  .flinks{ display:flex; gap:22px; flex-wrap:wrap; list-style:none; }
+  .flinks a{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--cream-kicker); text-decoration:none; }
+  .flinks a:hover{ color:var(--cream); }
+  footer .fmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--cream); }
+  footer p{ font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--cream-kicker); letter-spacing:0.06em; }
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .band{ padding:56px 20px; }
+    .rows .r{ grid-template-columns:1fr; gap:3px; }
+    .hero{ padding:130px 18px 64px; }
+    .tl{ width:42px; height:56px; }
+    .tl.hn{ font-size:20px; } .tl.ch .n{ font-size:14px; } .tl.ch .w{ font-size:16px; }
+    .blockrow{ grid-template-columns:1fr; gap:12px; text-align:left; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mahjongarchive.com/#organization",
+      "name": "The Mahjong Archive",
+      "url": "https://mahjongarchive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mahjongarchive.com/og-image.png"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://mahjongarchive.com/fundamentals.html#article",
+      "headline": "Mahjong Fundamentals: Shared Rules Explained",
+      "description": "The vocabulary and mechanics every mahjong variant shares: tiles, melds, turns, and scoring basics, before you pick a specific ruleset.",
+      "url": "https://mahjongarchive.com/fundamentals.html",
+      "mainEntityOfPage": "https://mahjongarchive.com/fundamentals.html",
+      "datePublished": "2026-07-15",
+      "dateModified": "2026-07-15",
+      "author": {
+        "@type": "Organization",
+        "name": "The Mahjong Archive Editorial Team"
+      },
+      "publisher": {
+        "@id": "https://mahjongarchive.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mahjongarchive.com/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fundamentals",
+          "item": "https://mahjongarchive.com/fundamentals.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWBF6D3Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<nav>
+  <div class="wordmark"><a href="index.html">THE MAHJONG ARCHIVE</a></div>
+  <ul class="nav-links">
+    <li class="has-drop">
+      <a href="index.html#variants">Variants &#9662;</a>
+      <div class="drop">
+        <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Japanese Riichi</a>
+        <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Japanese Sanma</a>
+        <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+        <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+        <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR / Official</a>
+        <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+        <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+        <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+        <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+      </div>
+    </li>
+    <li><a href="fundamentals.html" style="color:var(--cream);">Fundamentals</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="tiles.html">Tiles</a></li>
+    <li><a href="book.html" class="nav-cta">Preorder the Book</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <details class="mm-group" open>
+    <summary>Variants</summary>
+    <div class="mm-list">
+      <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Riichi</a>
+      <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Sanma</a>
+      <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+      <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+      <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR</a>
+      <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+      <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+      <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+      <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+    </div>
+  </details>
+  <a class="mm-link" href="fundamentals.html">Fundamentals</a>
+  <a class="mm-link" href="book.html">Book</a>
+  <a class="mm-link" href="tiles.html">Tiles</a>
+  <a class="mm-cta" href="book.html">Preorder the Book</a>
+</div>
+
+<section class="hero">
+  <div class="ghost">筒索萬</div>
+  <div class="kicker">Front Matter &#183; Shared Vocabulary</div>
+  <h1>Fundamentals</h1>
+  <div class="sub">Tiles, Terms, and the Flow of Play Behind Every Variant</div>
+  <div class="chips">
+    <span class="chip"><b>108</b> suit tiles</span>
+    <span class="chip"><b>28</b> honour tiles</span>
+    <span class="chip">standard hand: <b>4 sets + 1 pair</b></span>
+    <span class="chip">play runs <b>counter-clockwise</b></span>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <p style="font-size:15px;">Every variant is built from the same pieces and the same handful of moves. This page covers that common ground once. Read it before any variant page.</p>
+    <p style="font-size:15px;"><b>We always name the variant.</b> Nothing here says "mahjong does X" without saying which mahjong, since the answer genuinely changes table to table. Where the variants part ways, this page says so &#8211; and each variant's own chapter takes over from there.</p>
+  </div>
+</section>
+
+<!-- 01 THE THREE SUITS -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">01 &#183; The Three Suits</div>
+    <h2>Three number suits, 108 tiles</h2>
+    <p>Each suit runs 1&#8211;9 with four copies of every tile: 36 tiles per suit, 108 in total. They descend from old Chinese money.</p>
+
+    <h3 style="margin-top:14px;">Dots / Circles 筒 &#183; from copper coins</h3>
+    <div class="trow">
+      <div class="tgroup"><div class="tl2 term"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="22" cy="28" r="14" fill="none" stroke="#1f5c8c" stroke-width="3"/><circle cx="22" cy="28" r="9" fill="none" stroke="#1f7a4d" stroke-width="3"/><circle cx="22" cy="28" r="4" fill="#c0341f"/></svg></div><div class="tlab">1</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="22" cy="17" r="6.5" fill="#1f7a4d"/><circle cx="22" cy="39" r="6.5" fill="#1f5c8c"/></svg></div><div class="tlab">2</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="12" cy="14" r="6" fill="#1f7a4d"/><circle cx="22" cy="28" r="6" fill="#c0341f"/><circle cx="32" cy="42" r="6" fill="#1f5c8c"/></svg></div><div class="tlab">3</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="14" cy="18" r="6" fill="#1f5c8c"/><circle cx="30" cy="18" r="6" fill="#1f7a4d"/><circle cx="14" cy="38" r="6" fill="#1f7a4d"/><circle cx="30" cy="38" r="6" fill="#1f5c8c"/></svg></div><div class="tlab">4</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="14" cy="18" r="6" fill="#1f5c8c"/><circle cx="30" cy="18" r="6" fill="#1f7a4d"/><circle cx="14" cy="38" r="6" fill="#1f7a4d"/><circle cx="30" cy="38" r="6" fill="#1f5c8c"/><circle cx="22" cy="28" r="6" fill="#c0341f"/></svg></div><div class="tlab">5</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="15" cy="13" r="5.5" fill="#1f7a4d"/><circle cx="29" cy="13" r="5.5" fill="#1f7a4d"/><circle cx="14" cy="34" r="5.5" fill="#c0341f"/><circle cx="30" cy="34" r="5.5" fill="#c0341f"/><circle cx="14" cy="47" r="5.5" fill="#c0341f"/><circle cx="30" cy="47" r="5.5" fill="#c0341f"/></svg></div><div class="tlab">6</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="11" cy="11" r="5" fill="#1f7a4d"/><circle cx="20" cy="18" r="5" fill="#1f7a4d"/><circle cx="29" cy="25" r="5" fill="#1f7a4d"/><circle cx="14" cy="38" r="5" fill="#c0341f"/><circle cx="30" cy="38" r="5" fill="#c0341f"/><circle cx="14" cy="49" r="5" fill="#c0341f"/><circle cx="30" cy="49" r="5" fill="#c0341f"/></svg></div><div class="tlab">7</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="15" cy="12" r="5" fill="#1f5c8c"/><circle cx="29" cy="12" r="5" fill="#1f5c8c"/><circle cx="15" cy="23" r="5" fill="#1f5c8c"/><circle cx="29" cy="23" r="5" fill="#1f5c8c"/><circle cx="15" cy="34" r="5" fill="#1f5c8c"/><circle cx="29" cy="34" r="5" fill="#1f5c8c"/><circle cx="15" cy="45" r="5" fill="#1f5c8c"/><circle cx="29" cy="45" r="5" fill="#1f5c8c"/></svg></div><div class="tlab">8</div></div>
+      <div class="tgroup"><div class="tl2 term"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="12" cy="14" r="5" fill="#1f7a4d"/><circle cx="22" cy="14" r="5" fill="#1f7a4d"/><circle cx="32" cy="14" r="5" fill="#1f7a4d"/><circle cx="12" cy="28" r="5" fill="#c0341f"/><circle cx="22" cy="28" r="5" fill="#c0341f"/><circle cx="32" cy="28" r="5" fill="#c0341f"/><circle cx="12" cy="42" r="5" fill="#1f5c8c"/><circle cx="22" cy="42" r="5" fill="#1f5c8c"/><circle cx="32" cy="42" r="5" fill="#1f5c8c"/></svg></div><div class="tlab">9</div></div>
+    </div>
+
+    <h3>Bamboo / Sticks 索 &#183; from strings of coins</h3>
+    <p style="margin-top:2px; font-size:12.5px;">Drawn as stylized rope-strings of coins, not plant stalks &#8211; a translation slip that stuck. Green throughout, with red worked into exactly three tiles, always the same spot on a faithful set.</p>
+    <div class="trow">
+      <div class="tgroup"><div class="tl2 term"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><path d="M22 9 C27 9 30 13 29 18 C33 19 36 22 37 26 C33 25 30 25 28 26 C29 31 28 36 25 40 C26 43 26 46 24 48 C23 45 22 43 20 42 C18 45 16 47 13 47 C15 44 16 41 16 38 C13 39 10 38 8 35 C11 35 13 33 14 30 C11 28 10 25 11 21 C14 23 17 24 19 22 C17 18 18 13 22 9 Z" fill="#1f7a4d"/><circle cx="24" cy="15" r="1.4" fill="#fcf9f1"/><path d="M28 13 L33 11 L29 16 Z" fill="#1f7a4d"/></svg></div><div class="tlab">1 &#183; bird</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><rect x="18" y="9" width="8" height="16" rx="3" fill="#1f7a4d"/><rect x="18" y="31" width="8" height="16" rx="3" fill="#1f7a4d"/></svg></div><div class="tlab">2</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><rect x="18.7" y="7" width="6.5" height="16" rx="3" fill="#1f7a4d"/><rect x="9" y="30" width="6.5" height="16" rx="3" fill="#1f7a4d"/><rect x="28.5" y="30" width="6.5" height="16" rx="3" fill="#1f7a4d"/></svg></div><div class="tlab">3</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><rect x="10" y="8" width="7" height="17" rx="3" fill="#1f7a4d"/><rect x="27" y="8" width="7" height="17" rx="3" fill="#1f7a4d"/><rect x="10" y="31" width="7" height="17" rx="3" fill="#1f7a4d"/><rect x="27" y="31" width="7" height="17" rx="3" fill="#1f7a4d"/></svg></div><div class="tlab">4</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><rect x="9" y="6" width="6.5" height="15" rx="3" fill="#1f7a4d"/><rect x="28.5" y="6" width="6.5" height="15" rx="3" fill="#1f7a4d"/><rect x="18.7" y="20.5" width="6.5" height="15" rx="3" fill="#c0341f"/><rect x="9" y="35" width="6.5" height="15" rx="3" fill="#1f7a4d"/><rect x="28.5" y="35" width="6.5" height="15" rx="3" fill="#1f7a4d"/></svg></div><div class="tlab">5</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><rect x="7" y="13" width="6" height="14" rx="3" fill="#1f7a4d"/><rect x="19" y="13" width="6" height="14" rx="3" fill="#1f7a4d"/><rect x="31" y="13" width="6" height="14" rx="3" fill="#1f7a4d"/><rect x="7" y="30" width="6" height="14" rx="3" fill="#1f7a4d"/><rect x="19" y="30" width="6" height="14" rx="3" fill="#1f7a4d"/><rect x="31" y="30" width="6" height="14" rx="3" fill="#1f7a4d"/></svg></div><div class="tlab">6</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><rect x="19" y="6" width="6" height="11" rx="3" fill="#c0341f"/><rect x="7" y="20" width="6" height="11" rx="3" fill="#1f7a4d"/><rect x="19" y="20" width="6" height="11" rx="3" fill="#1f7a4d"/><rect x="31" y="20" width="6" height="11" rx="3" fill="#1f7a4d"/><rect x="7" y="34" width="6" height="11" rx="3" fill="#1f7a4d"/><rect x="19" y="34" width="6" height="11" rx="3" fill="#1f7a4d"/><rect x="31" y="34" width="6" height="11" rx="3" fill="#1f7a4d"/></svg></div><div class="tlab">7</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><g fill="#1f7a4d"><rect x="6.50" y="6.50" width="5.0" height="20" rx="2.5"/><rect x="6.50" y="29.50" width="5.0" height="20" rx="2.5"/><rect x="32.50" y="6.50" width="5.0" height="20" rx="2.5"/><rect x="32.50" y="29.50" width="5.0" height="20" rx="2.5"/><rect x="-2.5" y="-4.66" width="5.0" height="9.32" rx="2.5" transform="translate(16.80,17.90) rotate(-54.61)"/><rect x="-2.5" y="-4.66" width="5.0" height="9.32" rx="2.5" transform="translate(27.20,17.90) rotate(54.61)"/><rect x="-2.5" y="-5.89" width="5.0" height="11.78" rx="2.5" transform="translate(16.80,34.10) rotate(40.18)"/><rect x="-2.5" y="-5.89" width="5.0" height="11.78" rx="2.5" transform="translate(27.20,34.10) rotate(-40.18)"/></g></svg></div><div class="tlab">8</div></div>
+      <div class="tgroup"><div class="tl2 term"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><rect x="9" y="6" width="5.5" height="14" rx="2.5" fill="#1f7a4d"/><rect x="30" y="6" width="5.5" height="14" rx="2.5" fill="#1f7a4d"/><rect x="9" y="21" width="5.5" height="14" rx="2.5" fill="#1f7a4d"/><rect x="30" y="21" width="5.5" height="14" rx="2.5" fill="#1f7a4d"/><rect x="9" y="36" width="5.5" height="14" rx="2.5" fill="#1f7a4d"/><rect x="30" y="36" width="5.5" height="14" rx="2.5" fill="#1f7a4d"/><rect x="19.3" y="6" width="5.5" height="14" rx="2.5" fill="#c0341f"/><rect x="19.3" y="21" width="5.5" height="14" rx="2.5" fill="#c0341f"/><rect x="19.3" y="36" width="5.5" height="14" rx="2.5" fill="#c0341f"/></svg></div><div class="tlab">9</div></div>
+    </div>
+    <p class="legend" style="margin-top:2px;">Pattern to remember: red only ever appears on the 5, 7, and 9 &#8211; middle stick, top stick, center column. Every other Bamboo tile is solid green.</p>
+
+    <h3>Characters / Myriads 萬 &#183; from myriads of 10,000</h3>
+    <div class="trow">
+      <div class="tgroup"><div class="tl ch term"><span class="n">一</span><span class="w">萬</span></div><div class="tlab">1</div></div>
+      <div class="tgroup"><div class="tl ch"><span class="n">二</span><span class="w">萬</span></div><div class="tlab">2</div></div>
+      <div class="tgroup"><div class="tl ch"><span class="n">三</span><span class="w">萬</span></div><div class="tlab">3</div></div>
+      <div class="tgroup"><div class="tl ch"><span class="n">四</span><span class="w">萬</span></div><div class="tlab">4</div></div>
+      <div class="tgroup"><div class="tl ch"><span class="n">五</span><span class="w">萬</span></div><div class="tlab">5</div></div>
+      <div class="tgroup"><div class="tl ch"><span class="n">六</span><span class="w">萬</span></div><div class="tlab">6</div></div>
+      <div class="tgroup"><div class="tl ch"><span class="n">七</span><span class="w">萬</span></div><div class="tlab">7</div></div>
+      <div class="tgroup"><div class="tl ch"><span class="n">八</span><span class="w">萬</span></div><div class="tlab">8</div></div>
+      <div class="tgroup"><div class="tl ch term"><span class="n">九</span><span class="w">萬</span></div><div class="tlab">9</div></div>
+    </div>
+
+    <p style="margin-top:16px;"><b>Simples &amp; terminals.</b> Within each suit, the 1s and 9s are <b>terminals</b> (幺九), the edges of the run &#8211; ringed in gold above. The 2 through 8 are <b>simples</b> (中張牌), the middle of the run. Many scoring conditions require a hand built entirely from one or the other.</p>
+    <div class="note green"><b>Not every variant deals all three</b> Some tables strip a suit down or remove one entirely. Each variant's own Tiles section states exactly what comes out of the box.</div>
+  </div>
+</section>
+
+<!-- 02 THE HONOR TILES -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">02 &#183; The Honor Tiles</div>
+    <h2>Four winds, three dragons, 28 tiles</h2>
+    <p>Honour tiles have no rank and no suit: they cannot form sequences, only triplets and pairs. Seven kinds, four copies each. Every variant uses the full set.</p>
+    <p>Characters are written in <span style="color:#1f5c8c; font-weight:600;">blue</span> on Chinese and Southeast Asian sets, and in black on Japanese sets. The green dragon is always green on every standard set &#8211; a "red" green dragon sometimes listed for Japanese sets is an error.</p>
+    <div class="trow">
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="26" fill="#1f5c8c" font-weight="700">東</text></svg></div><div class="tlab">East</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="26" fill="#1f5c8c" font-weight="700">南</text></svg></div><div class="tlab">South</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="26" fill="#1f5c8c" font-weight="700">西</text></svg></div><div class="tlab">West</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="26" fill="#1f5c8c" font-weight="700">北</text></svg></div><div class="tlab">North</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="26" fill="#c0341f" font-weight="700">中</text></svg></div><div class="tlab">Red Dragon</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="26" fill="#1f7a4d" font-weight="700">發</text></svg></div><div class="tlab">Green Dragon</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><rect x="9" y="13" width="26" height="30" rx="2" fill="#fcf9f1" stroke="#1f5c8c" stroke-width="2"/></svg></div><div class="tlab">White Dragon</div></div>
+    </div>
+    <div class="rows" style="margin-top:18px;">
+      <div class="r"><b>東 East</b><span>Seat 1, dealer.</span></div>
+      <div class="r"><b>南 South</b><span>Seat 2.</span></div>
+      <div class="r"><b>西 West</b><span>Seat 3.</span></div>
+      <div class="r"><b>北 North</b><span>Seat 4. Absent as a seat in 3-player variants; the tile still exists in the wall.</span></div>
+      <div class="r"><b>中 Red Dragon</b><span>"Center."</span></div>
+      <div class="r"><b>發 Green Dragon</b><span>"Strike it rich."</span></div>
+      <div class="r"><b>白 White Dragon</b><span>A white rectangle on a white tile in most Chinese and Southeast Asian sets; some Japanese sets go fully blank.</span></div>
+    </div>
+    <p style="margin-top:14px;">Your seat wind and the table's prevailing wind score bonuses in most variants; each chapter covers how.</p>
+  </div>
+</section>
+
+<!-- 03 BONUS & SPECIAL TILES -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">03 &#183; Bonus &amp; Special Tiles</div>
+    <h2>Set aside, replaced, scored separately</h2>
+    <p>Beyond the 136 core tiles, most variants add bonus tiles: set aside when drawn, replaced from the wall, scored separately. They never form part of the four-sets-and-a-pair structure.</p>
+
+    <h3 style="margin-top:14px;">Flowers 花 &#183; seat-matched 1&#8211;4</h3>
+    <div class="trow">
+      <div class="tgroup"><div class="tl bn"><span class="num">1</span><span class="bc" style="color:var(--chun);">梅</span></div><div class="tlab">Plum &#183; East</div></div>
+      <div class="tgroup"><div class="tl bn"><span class="num">2</span><span class="bc" style="color:var(--chun);">蘭</span></div><div class="tlab">Orchid &#183; South</div></div>
+      <div class="tgroup"><div class="tl bn"><span class="num">3</span><span class="bc" style="color:var(--chun);">菊</span></div><div class="tlab">Mum &#183; West</div></div>
+      <div class="tgroup"><div class="tl bn"><span class="num">4</span><span class="bc" style="color:var(--chun);">竹</span></div><div class="tlab">Bamboo &#183; North</div></div>
+    </div>
+    <h3>Seasons 季 &#183; seat-matched 1&#8211;4</h3>
+    <div class="trow">
+      <div class="tgroup"><div class="tl bn"><span class="num">1</span><span class="bc" style="color:var(--hatsu);">春</span></div><div class="tlab">Spring &#183; East</div></div>
+      <div class="tgroup"><div class="tl bn"><span class="num">2</span><span class="bc" style="color:var(--hatsu);">夏</span></div><div class="tlab">Summer &#183; South</div></div>
+      <div class="tgroup"><div class="tl bn"><span class="num">3</span><span class="bc" style="color:var(--hatsu);">秋</span></div><div class="tlab">Autumn &#183; West</div></div>
+      <div class="tgroup"><div class="tl bn"><span class="num">4</span><span class="bc" style="color:var(--hatsu);">冬</span></div><div class="tlab">Winter &#183; North</div></div>
+    </div>
+    <div class="rows" style="margin-top:18px;">
+      <div class="r"><b>Flowers &amp; Seasons</b><span>Two numbered quartets, each seat-matched: 1 = East through 4 = North. Together, the eight bonus tiles found in most Chinese-family sets. A larger bonus if the number matches your seat.</span></div>
+    </div>
+
+    <h3>Animal tiles 動物</h3>
+    <p>Four unnumbered creature tiles &#8211; Cat, Rat, Rooster, Centipede. How they score depends entirely on the variant, so each is named below.</p>
+    <div class="vtags"><span class="vtag">SG</span><span class="vtag">MY</span><span class="vtag dim">not standard elsewhere</span></div>
+    <div class="trow">
+      <div class="tgroup"><div class="tl bn"><span class="bc" style="color:var(--ink); font-size:17px;">貓</span></div><div class="tlab">Cat</div></div>
+      <div class="tgroup"><div class="tl bn"><span class="bc" style="color:var(--ink); font-size:15px;">老鼠</span></div><div class="tlab">Rat</div></div>
+      <div class="tgroup"><div class="tl bn"><span class="bc" style="color:var(--ink); font-size:15px;">公雞</span></div><div class="tlab">Rooster</div></div>
+      <div class="tgroup"><div class="tl bn"><span class="bc" style="color:var(--ink); font-size:15px;">蜈蚣</span></div><div class="tlab">Centipede</div></div>
+    </div>
+    <div class="rows" style="margin-top:14px;">
+      <div class="r"><b>SG &#183; the "Bite"</b><span>Cat pairs with Rat, and Rooster pairs with Centipede &#8211; completing either pair triggers an instant bonus settlement the moment both are exposed.</span></div>
+      <div class="r"><b>MY &#183; flat bonus</b><span>The same four tiles score as individual flat bonuses. No pairing mechanic.</span></div>
+    </div>
+
+    <h3>Variant-specific extras</h3>
+    <p>Beyond the shared core, a few variants add tiles entirely their own. Each is named plainly below &#8211; the owning chapter is the full reference.</p>
+
+    <h4 style="font-family:'Bricolage Grotesque'; font-weight:800; font-size:13.5px; margin:18px 0 8px;">Malaysian &#183; the Face and the Fei</h4>
+    <div class="vtags"><span class="vtag">MY</span></div>
+    <div class="trow">
+      <div class="tgroup"><div class="tl bn"><span class="bc" style="color:var(--ink); font-size:14px;">人頭</span></div><div class="tlab">Face / Clown</div></div>
+      <div class="tgroup"><div class="tl bn"><span class="bc" style="color:var(--gold); font-size:22px;">飛</span></div><div class="tlab">Fei &#183; fēi</div></div>
+    </div>
+    <div class="rows" style="margin-top:14px;">
+      <div class="r"><b>Face / Clown</b><span>A set of identical face tiles. Bonus tile only &#8211; scores on its own, not a wildcard. American Mah Jongg uses this same face/snowman artwork for its joker &#8211; same design, a different role, since it substitutes for any tile there.</span></div>
+      <div class="r"><b>Fei 飛</b><span>The Malaysian set's all-purpose wildcard. Stands in for almost any tile, with limits the Malaysian chapter spells out in full.</span></div>
+    </div>
+
+    <h4 style="font-family:'Bricolage Grotesque'; font-weight:800; font-size:13.5px; margin:18px 0 8px;">Vietnamese &#183; Emperors, Empresses, and the joker family</h4>
+    <div class="vtags"><span class="vtag">VN</span></div>
+    <p style="font-size:12.5px;">Vietnamese mahjong keeps an "inner flower" wildcard system that vanished from the rest of the family &#8211; the largest special-tile roster of any variant here.</p>
+    <div class="trow">
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="24" fill="#1f5c8c" font-weight="700">皇</text></svg></div><div class="tlab">Emperor</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="24" fill="#1f7a4d" font-weight="700">后</text></svg></div><div class="tlab">Empress</div></div>
+    </div>
+    <p style="margin-top:14px; font-size:12.5px;">Eight jokers split cleanly by color &#8211; the first four blue (suit-family jokers), the last four red (honor and bonus jokers):</p>
+    <div class="trow">
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="24" fill="#1f5c8c" font-weight="700">縂</text></svg></div><div class="tlab">Anything</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="24" fill="#1f5c8c" font-weight="700">筒</text></svg></div><div class="tlab">Dot</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="24" fill="#1f5c8c" font-weight="700">索</text></svg></div><div class="tlab">Bamboo</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="24" fill="#1f5c8c" font-weight="700">萬</text></svg></div><div class="tlab">Character</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="24" fill="#c0341f" font-weight="700">花</text></svg></div><div class="tlab">Flower</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="24" fill="#c0341f" font-weight="700">喜</text></svg></div><div class="tlab">Wind</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="24" fill="#c0341f" font-weight="700">元</text></svg></div><div class="tlab">Dragon</div></div>
+      <div class="tgroup"><div class="tl2"><svg width="52" height="66" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><text x="22" y="38" text-anchor="middle" font-family="serif" font-size="24" fill="#c0341f" font-weight="700">合</text></svg></div><div class="tlab">Number</div></div>
+    </div>
+    <div class="rows" style="margin-top:14px;">
+      <div class="r"><b>Emperor 皇 &#183; Empress 后</b><span>A matched pair of honor-style tiles, each with its own scoring role in the Vietnamese chapter.</span></div>
+      <div class="r"><b>Anything 縂</b><span>The broadest wildcard: stands in for any suit or honor tile.</span></div>
+      <div class="r"><b>Dot 筒 &#183; Bamboo 索 &#183; Character 萬</b><span>Each stands in only for its own named suit.</span></div>
+      <div class="r"><b>Flower 花</b><span>Never substitutes &#8211; a bonus tile only, worth more than an ordinary flower.</span></div>
+      <div class="r"><b>Wind 喜 &#183; Dragon 元</b><span>Stand in for any tile of that honor family.</span></div>
+      <div class="r"><b>Number 合</b><span>Stands in for any tile in a numbered suit.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 THE BUILDING BLOCKS -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">04 &#183; The Building Blocks</div>
+    <h2>Four shapes make every hand</h2>
+    <p>Almost every winning hand is four sets plus one pair; a small number of variants stretch or replace this shape, and say so in their own chapters. A set is one of three shapes, plus the pair.</p>
+    <div class="blocklist">
+      <div class="blockrow">
+        <div class="grp"><div class="tl ch"><span class="n">五</span><span class="w">萬</span></div><div class="tl ch"><span class="n">五</span><span class="w">萬</span></div></div>
+        <div class="btext"><b>Pair</b><span>Two identical tiles. The hand's "eyes."</span></div>
+      </div>
+      <div class="blockrow">
+        <div class="grp">
+          <div class="tl2"><svg width="44" height="56" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="22" cy="17" r="6.5" fill="#1f7a4d"/><circle cx="22" cy="39" r="6.5" fill="#1f5c8c"/></svg></div>
+          <div class="tl2"><svg width="44" height="56" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="12" cy="14" r="6" fill="#1f7a4d"/><circle cx="22" cy="28" r="6" fill="#c0341f"/><circle cx="32" cy="42" r="6" fill="#1f5c8c"/></svg></div>
+          <div class="tl2"><svg width="44" height="56" viewBox="0 0 44 56"><rect x="1.5" y="1.5" width="41" height="53" rx="6" fill="#fcf9f1" stroke="#1d1a15" stroke-width="1.5"/><circle cx="14" cy="18" r="6" fill="#1f5c8c"/><circle cx="30" cy="18" r="6" fill="#1f7a4d"/><circle cx="14" cy="38" r="6" fill="#1f7a4d"/><circle cx="30" cy="38" r="6" fill="#1f5c8c"/></svg></div>
+        </div>
+        <div class="btext"><b>Sequence (Chow)</b><span>Three consecutive tiles, same suit &#8211; Dots 2&#8211;3&#8211;4 shown here. Honours never run.</span></div>
+      </div>
+      <div class="blockrow">
+        <div class="grp"><div class="tl hn" style="color:#1f7a4d;">發</div><div class="tl hn" style="color:#1f7a4d;">發</div><div class="tl hn" style="color:#1f7a4d;">發</div></div>
+        <div class="btext"><b>Triplet (Pong)</b><span>Three identical tiles. Any suit or honour.</span></div>
+      </div>
+      <div class="blockrow">
+        <div class="grp"><div class="tl hn" style="color:#1f5c8c;">北</div><div class="tl hn" style="color:#1f5c8c;">北</div><div class="tl hn" style="color:#1f5c8c;">北</div><div class="tl hn" style="color:#1f5c8c;">北</div></div>
+        <div class="btext"><b>Quad (Kong)</b><span>Four identical tiles. Scores like a triplet; draws a replacement tile.</span></div>
+      </div>
+    </div>
+    <div class="note red"><b>The chow isn't universal</b> Some variants restrict who may claim one, limit it to certain tiles, or forbid calling it entirely. Each chapter's own claim rules are the authority for its table.</div>
+    <p><b>Concealed vs. exposed.</b> A set built entirely from your own draws is concealed; a set completed by claiming a discard is exposed. The distinction drives scoring in many variants: several high-value hands require staying fully concealed.</p>
+  </div>
+</section>
+
+<!-- 05 THE FLOW OF PLAY -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">05 &#183; The Flow of Play</div>
+    <h2>One loop behind every table</h2>
+    <p>Strip away the scoring and every variant runs the same loop. Play moves counter-clockwise. On your turn you draw one tile and discard one. Between turns, others may interrupt to claim your discard. The cycle ends when someone completes a hand.</p>
+    <div class="rail" style="margin-top:16px;">
+      <div class="label">&#9654; The turn loop</div>
+      <ol>
+        <li><b>Deal:</b> the tiles are walled, dice set the break, and each player draws a starting hand &#8211; 13 tiles in most variants.</li>
+        <li><b>Draw:</b> take one tile from the live wall. A bonus tile is set aside; draw again.</li>
+        <li><b>Discard:</b> throw one tile face-up. It becomes claimable for an instant.</li>
+        <li><b>Call (optional):</b> any eligible player may claim the discard to complete a set, or to win.</li>
+        <li><b>Win:</b> complete the hand on a self-draw or a claimed discard, declare it, and score. If the wall runs out first, the hand is a draw.</li>
+      </ol>
+    </div>
+    <div class="codebar">Priority on a discard: <b>WIN</b> &gt; <b>PONG / KONG</b> &gt; <b>CHOW</b></div>
+    <div class="rows">
+      <div class="r"><b>Win by self-draw</b><span>Self-draw (自摸 / tsumo)</span></div>
+      <div class="r"><b>Win off a discard</b><span>Win on discard (和 / ron)</span></div>
+      <div class="r"><b>One tile from winning</b><span>Ready (聽 / tenpai)</span></div>
+    </div>
+    <p style="margin-top:14px;">Names for these moments shift from table to table; each variant's chapter uses its own terms and defines them on arrival.</p>
+  </div>
+</section>
+
+<section class="crosslink">
+  <p>You know the pieces. Now pick your table.</p>
+  <a href="index.html#variants">Explore the Variants</a>
+  <a href="book.html">Preorder the Book</a>
+</section>
+
+<footer>
+  <div class="ftop">
+    <div class="fmark">THE MAHJONG ARCHIVE</div>
+    <ul class="flinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fundamentals.html">Fundamentals</a></li>
+      <li><a href="book.html">Book</a></li>
+      <li><a href="tiles.html">Tiles</a></li>
+      <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+  <p>FUNDAMENTALS &#183; THE SHARED GROUND OF EVERY VARIANT</p>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){ mobileMenu.classList.toggle('open'); });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TWBF6D3Q');</script>
+<!-- End Google Tag Manager -->
+
+<!--
+  ============================================================
+  THE MAHJONG ARCHIVE - VARIANT PAGE TEMPLATE (Academy style)
+  ============================================================
+  To create a new variant page from this file, change:
+    1. <title> text
+    2. The VARIANT THEME block in :root  (two hex values + nothing else)
+    3. .hero ghost kanji + kicker + h1 + sub + chips
+    4. The "on" class in the nav dropdown (marks the current variant)
+    5. Content inside each numbered section (structure stays identical)
+  Section order (fixed for all nine variants):
+    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
+    05 Setup - 06 The turn & the calls - 07 Scoring
+    08 Fan/yaku catalog - 09 The full game
+  Components available anywhere:
+    .snap (key/value grid) - .rail (numbered quick-start)
+    .rows/.r (definition rows) - .codebar (felt formula strip)
+    .note.red / .note.green (tinted callouts, no side stripes)
+    .cat/.y + .pill (catalog rows with value pills)
+  ============================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Play Riichi Mahjong | The Mahjong Archive</title>
+<meta name="description" content="Learn Japanese Riichi Mahjong: full rules, han and fu scoring, yaku catalog, and setup, sourced from the World Riichi Championship 2025 ruleset.">
+<link rel="canonical" href="https://mahjongarchive.com/variant-riichi.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Play Riichi Mahjong | The Mahjong Archive">
+<meta property="og:description" content="Learn Japanese Riichi Mahjong: full rules, han and fu scoring, yaku catalog, and setup, sourced from the World Riichi Championship 2025 ruleset.">
+<meta property="og:url" content="https://mahjongarchive.com/variant-riichi.html">
+<meta property="og:site_name" content="The Mahjong Archive">
+<meta property="og:image" content="https://mahjongarchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Play Riichi Mahjong | The Mahjong Archive">
+<meta name="twitter:description" content="Learn Japanese Riichi Mahjong: full rules, han and fu scoring, yaku catalog, and setup, sourced from the World Riichi Championship 2025 ruleset.">
+<meta name="twitter:image" content="https://mahjongarchive.com/og-image.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --felt:#0c3b2e; --felt-deep:#082a21; --ivory:#efe7d4; --paper:#fcf9f1;
+    --ink:#1d1a15; --ink-soft:#5b554a; --cream:#f3ecdb; --cream-soft:#d8c79b; --cream-kicker:#cbb98a;
+    --hatsu:#1f7a4d; --pin:#1f5c8c; --gold:#bd8e2a; --chun:#c0341f;
+    --line:rgba(29,26,21,0.14); --line-strong:rgba(29,26,21,0.28);
+    /* ============ VARIANT THEME (change these two) ============ */
+    --vp:#1E110D;   /* primary: Riichi near-black */
+    --va:#D80006;   /* accent:  Riichi red */
+    /* ========================================================== */
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
+
+  /* ---- NAV (shared with site) ---- */
+  nav{ position:absolute; top:0; left:0; right:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:26px 46px; }
+  .wordmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--cream); letter-spacing:0.02em; }
+  .wordmark a{ color:var(--cream); text-decoration:none; }
+  .nav-links{ display:flex; gap:28px; list-style:none; align-items:center; }
+  .nav-links a{ color:var(--cream-kicker); text-decoration:none; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; }
+  .nav-cta{ background:var(--gold); color:var(--felt-deep) !important; padding:9px 18px; border-radius:3px;
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px !important; }
+  .nav-links li{ position:relative; }
+  .drop{ position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--paper);
+    border-radius:10px; padding:8px; min-width:220px; box-shadow:0 26px 44px -18px rgba(0,0,0,0.5);
+    opacity:0; visibility:hidden; transition:opacity 0.18s; z-index:40; }
+  .drop::before{ content:""; position:absolute; top:-10px; left:0; right:0; height:10px; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop{ opacity:1; visibility:visible; }
+  .drop a{ display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:6px; color:var(--ink);
+    font-family:"Bricolage Grotesque"; font-weight:600; font-size:12.5px; text-transform:none; letter-spacing:0.01em; }
+  .drop a:hover{ background:rgba(12,59,46,0.06); }
+  .drop a.on{ background:rgba(12,59,46,0.08); }
+  .drop .dk{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; width:18px; text-align:center; flex-shrink:0; }
+  .nav-toggle{ display:none; background:none; border:1px solid rgba(243,236,219,0.35); color:var(--cream);
+    font-size:17px; line-height:1; padding:7px 12px; border-radius:6px; cursor:pointer; }
+  .mobile-menu{ display:none; position:absolute; top:74px; left:14px; right:14px; z-index:60; background:var(--paper);
+    border-radius:12px; padding:12px; box-shadow:0 30px 54px -20px rgba(0,0,0,0.55); }
+  .mobile-menu.open{ display:block; }
+  .mm-group summary{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--ink);
+    cursor:pointer; padding:10px 8px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .mm-group summary::-webkit-details-marker{ display:none; }
+  .mm-group summary::after{ content:"\25BE"; color:var(--ink-soft); }
+  .mm-group[open] summary::after{ content:"\25B4"; }
+  .mm-list{ display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:2px 0 10px; }
+  .mm-list a{ display:flex; gap:9px; align-items:center; padding:9px 8px; border-radius:6px; text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:600; font-size:12px; }
+  .mm-list .dk{ font-weight:800; font-size:14px; width:16px; text-align:center; flex-shrink:0; }
+  .mm-link{ display:block; padding:12px 8px; border-top:1px solid rgba(29,26,21,0.1); text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; }
+  .mm-cta{ display:block; margin-top:10px; text-align:center; background:var(--gold); color:var(--felt-deep);
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.03em; padding:13px; border-radius:6px; text-decoration:none; }
+
+  /* ---- HERO ---- */
+  .hero{
+    position:relative; overflow:hidden; text-align:center; padding:150px 24px 84px;
+    background:
+      radial-gradient(ellipse 900px 520px at 50% 0%, color-mix(in srgb, var(--vp) 34%, transparent), transparent 62%),
+      radial-gradient(circle at 50% 70%, var(--felt) 0%, var(--felt-deep) 82%);
+  }
+  .hero .ghost{
+    position:absolute; top:-30px; right:-10px; font-family:"Bricolage Grotesque"; font-weight:800;
+    font-size:min(30vw,300px); color:rgba(243,236,219,0.06); line-height:1; pointer-events:none; user-select:none;
+  }
+  .hero .kicker{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:11.5px; letter-spacing:0.3em;
+    text-transform:uppercase; color:var(--cream-kicker); margin-bottom:18px; position:relative; }
+  .hero h1{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(38px,6.4vw,72px); color:var(--cream);
+    line-height:1; letter-spacing:-0.015em; position:relative; }
+  .hero .sub{ margin-top:14px; font-family:"Bricolage Grotesque"; font-weight:600; font-size:clamp(13px,1.8vw,17px);
+    color:var(--cream-soft); position:relative; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:28px; position:relative; }
+  .chip{ font-family:"Spline Sans Mono", monospace; font-size:11.5px; background:rgba(243,236,219,0.12);
+    color:var(--cream-soft); border-radius:100px; padding:7px 14px; }
+  .chip b{ color:var(--cream); font-weight:600; }
+
+  /* ---- SECTION BANDS ---- */
+  .band{ padding:74px 46px; }
+  .on-paper{ background:var(--paper); }
+  .on-ivory{ background:var(--ivory); }
+  .band-inner{ max-width:880px; margin:0 auto; }
+  .sect-kicker{ font-family:"Spline Sans Mono", monospace; font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--vp); margin-bottom:12px; }
+  .band h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; margin-bottom:22px; }
+  .band h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; margin:22px 0 10px;
+    padding-bottom:6px; border-bottom:2px solid var(--va); display:inline-block; }
+  .band p{ font-size:13.5px; line-height:1.65; color:var(--ink-soft); margin-bottom:12px; }
+  .band p b{ color:var(--ink); }
+
+  /* ---- SNAPSHOT ---- */
+  .snap{ display:grid; grid-template-columns:150px 1fr; border-top:1px solid var(--line-strong); }
+  .snap>div{ padding:11px 10px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.5; }
+  .snap>div:nth-child(odd){ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--vp); padding-top:13px; }
+
+  /* ---- PLAY NOW RAIL ---- */
+  .rail{ background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:22px 26px; }
+  .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
+    text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
+  .rail ol{ list-style:none; counter-reset:pn; }
+  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li b{ color:var(--ink); }
+  .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
+    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+
+  /* ---- DEFINITION ROWS ---- */
+  .rows{ border-top:1px solid var(--line-strong); }
+  .rows .r{ display:grid; grid-template-columns:178px 1fr; gap:12px; padding:10px 4px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rows .r b{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .rows .r span b{ font-family:"Inter"; font-weight:600; }
+
+  /* ---- CODEBAR ---- */
+  .codebar{ background:var(--felt); color:var(--cream-soft); font-family:"Spline Sans Mono", monospace;
+    font-size:11.5px; border-radius:8px; padding:11px 14px; text-align:center; margin:16px 0; }
+  .codebar b{ color:#fff; font-weight:600; }
+
+  /* ---- DIAGRAM (ported from chapter source) ---- */
+  .diagram{ background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0; text-align:center; }
+  .diagram svg{ max-width:100%; height:auto; }
+  .diagram .cap{ font-size:12px; color:var(--ink-soft); margin-top:10px; text-align:left; line-height:1.5; }
+  .diagram .cap b{ color:var(--ink); }
+
+  /* ---- TILE FACES (ported from chapter source) ---- */
+  .tile{ display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:30px; padding:0 5px; border-radius:5px;
+    background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
+    font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
+  .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
+  .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
+  .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
+  .tile.aka{ color:var(--chun); background:linear-gradient(#fff,#fbe4df); border-color:var(--chun); }
+  .tile.side{ transform:rotate(-90deg); margin:0 7px; }
+  .tile.stacked{ flex-direction:column; gap:0; min-width:28px; height:36px; padding:3px 4px; }
+  .tile.stacked .rk{ font-family:"Spline Sans Mono",monospace; font-weight:700; font-size:13px; line-height:1; }
+  .tile.stacked .sym{ font-size:11px; line-height:1; margin-top:1px; display:flex; align-items:center; justify-content:center; height:12px; }
+  .tile.man.stacked .sym{ font-size:10px; }
+  .tile.bam.stacked .sym{ letter-spacing:-1.5px; }
+  .tile.bam.stacked .sym .bar{ display:block; width:3px; height:11px; background:var(--hatsu); border-radius:1.5px; }
+  .tile, .tile.cjk{ min-width:28px; height:36px; }
+  .tile.cjk{ display:inline-flex; align-items:center; justify-content:center; }
+  .suitrow{ display:flex; align-items:center; gap:14px; margin:8px 0; padding:8px 10px; background:var(--paper); border:1px solid var(--line); border-radius:10px; }
+  .suitlabel{ flex:none; width:104px; font-size:12px; line-height:1.3; color:var(--ink); }
+  .suitlabel b{ font-family:"Bricolage Grotesque"; font-size:13px; }
+  .suitlabel .cjk{ font-size:14px; }
+  .suitstrip{ display:flex; flex-wrap:wrap; gap:4px; }
+  .tilegrid{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .tcell{ background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 6px 6px; text-align:center; width:78px; }
+  .tcell .tile{ display:flex; margin:0 auto 4px; }
+  .tcell .lbl{ font-size:9.5px; color:var(--ink-soft); line-height:1.2; }
+  .suitblock{ display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+  @media (max-width:560px){ .suitrow{ flex-direction:column; align-items:flex-start; gap:6px; } .suitlabel{ width:auto; } }
+
+  /* ---- NOTES (tinted cards, no side stripes) ---- */
+  .note{ border-radius:8px; padding:12px 15px; font-size:12.5px; line-height:1.55; margin:12px 0; color:var(--ink-soft); }
+  .note.example{ background:rgba(0,0,0,0.03); border:1px solid var(--line); padding:16px 18px; }
+  .note.example .ex-label{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--vp); font-weight:700; display:block; margin-bottom:8px; }
+  .note.example .ex-hand{ font-family:"Spline Sans Mono", monospace; font-size:15px; letter-spacing:0.02em; color:var(--ink); line-height:1.9; }
+  .note.example .ex-hand .grp{ display:inline-block; padding:2px 7px; margin:2px 3px 2px 0; border-radius:5px; background:var(--paper, #fff); border:1px solid var(--line-strong); }
+  .note.example .ex-note{ margin-top:10px; font-size:12.5px; color:var(--ink-soft); font-family:"Inter",sans-serif; letter-spacing:0; }
+  .note b:first-child{ display:block; font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+  .note.red{ background:rgba(192,52,31,0.07); }
+  .note.red b:first-child{ color:var(--chun); }
+  .note.green{ background:rgba(31,122,77,0.08); }
+  .note.green b:first-child{ color:var(--hatsu); }
+
+  /* ---- CATALOG + PILLS ---- */
+  .legend{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-bottom:10px; letter-spacing:0.02em; }
+  .cat{ border-top:1px solid var(--line-strong); }
+  .cat .y{ display:grid; grid-template-columns:212px 1fr 52px; gap:10px; align-items:start; padding:9px 4px;
+    border-bottom:1px solid var(--line); font-size:12.5px; line-height:1.5; color:var(--ink-soft); }
+  .cat .y .nm{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .cat .y .nm .jp{ font-weight:600; color:var(--ink-soft); font-size:11px; margin-left:5px; }
+  .pill{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; letter-spacing:0.02em;
+    color:#fff; border-radius:6px; padding:5px 0; text-align:center; }
+  .pill.f1{ background:var(--hatsu); } .pill.f2{ background:var(--pin); } .pill.f3{ background:var(--gold); }
+  .pill.f4{ background:#7a4d1f; } .pill.f5{ background:var(--ink); } .pill.f6{ background:#3d2a52; } .pill.max{ background:var(--chun); }
+
+  .rule{ font-family:"Spline Sans Mono", monospace; font-size:10px; letter-spacing:0.05em; color:var(--gold); vertical-align:1px; }
+  .src{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-top:16px; line-height:1.6; }
+
+  /* ---- CROSSLINK + FOOTER ---- */
+  .crosslink{ background:var(--ivory); padding:56px 46px; text-align:center; border-top:1px solid var(--line); }
+  .crosslink p{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:17px; margin-bottom:12px; color:var(--ink); }
+  .crosslink a{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.03em;
+    text-transform:uppercase; color:var(--hatsu); text-decoration:none; margin:0 14px; }
+
+  .srcband{ background:var(--paper); padding:34px 46px; border-top:1px solid var(--line); text-align:center; }
+  .srcband p{ font-family:"Spline Sans Mono", monospace; font-size:12px; color:var(--ink-soft); letter-spacing:0.01em; max-width:640px; margin:0 auto; line-height:1.6; }
+
+  .fbband{ background:var(--felt); padding:52px 46px; }
+  .fbband .fb-inner{ max-width:520px; margin:0 auto; }
+  .fbband h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:20px; color:var(--cream); text-align:center; margin:0 0 6px; }
+  .fbband .fb-sub{ font-family:"Inter",sans-serif; font-size:13px; color:var(--cream-soft); text-align:center; margin:0 0 26px; opacity:0.85; }
+  .fbband label{ display:block; font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--cream-kicker); margin:16px 0 6px; }
+  .fbband input, .fbband textarea{ width:100%; box-sizing:border-box; padding:10px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.06); color:var(--cream); font-family:"Inter",sans-serif; font-size:14px; }
+  .fbband input:focus, .fbband textarea:focus{ outline:none; border-color:var(--cream-soft); }
+  .fbband input[readonly]{ opacity:0.65; }
+  .fbband textarea{ min-height:110px; resize:vertical; }
+  .fbband button{ margin-top:20px; width:100%; padding:12px; border-radius:6px; border:none; background:var(--hatsu); color:#fff; font-family:"Bricolage Grotesque"; font-weight:800; font-size:14px; letter-spacing:0.02em; cursor:pointer; }
+  .fbband button:hover{ opacity:0.92; }
+  .fbband .fb-hp{ position:absolute; left:-9999px; top:-9999px; }
+  footer{ background:var(--felt-deep); padding:34px 46px; }
+  .ftop{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-bottom:18px; margin-bottom:14px; border-bottom:1px solid rgba(243,236,219,0.12); }
+  .flinks{ display:flex; gap:22px; flex-wrap:wrap; list-style:none; }
+  .flinks a{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--cream-kicker); text-decoration:none; }
+  .flinks a:hover{ color:var(--cream); }
+  footer .fmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--cream); }
+  footer p{ font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--cream-kicker); letter-spacing:0.06em; }
+  /* ---- FAQ ---- */
+  .faq-band{ background:var(--paper); padding:100px 46px; }
+  .faq-head{ max-width:760px; margin:0 auto 40px; text-align:center; }
+  .faq-head h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; }
+  .faq-list{ max-width:820px; margin:0 auto; border-top:1px solid rgba(29,26,21,0.15); }
+  .faq-item{ border-bottom:1px solid rgba(29,26,21,0.15); }
+  .faq-item summary{ list-style:none; cursor:pointer; padding:22px 4px; display:flex; justify-content:space-between;
+    align-items:center; gap:16px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:15.5px; color:var(--ink); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"\002B"; font-size:22px; color:var(--ink-soft); flex-shrink:0; font-weight:400; }
+  .faq-item[open] summary::after{ content:"\2212"; }
+  .faq-item p{ padding:0 4px 22px; font-size:13.5px; line-height:1.7; color:var(--ink-soft); max-width:720px; }
+
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .band{ padding:56px 20px; }
+    .snap{ grid-template-columns:112px 1fr; }
+    .rows .r{ grid-template-columns:1fr; gap:3px; }
+    .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
+    .cat .y .nm{ grid-column:1; grid-row:1; }
+    .cat .y .ds{ grid-column:1; grid-row:2; }
+    .cat .y .pill{ grid-column:2; grid-row:1 / 3; align-self:center; min-width:40px; }
+    .hero{ padding:130px 18px 64px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mahjongarchive.com/#organization",
+      "name": "The Mahjong Archive",
+      "url": "https://mahjongarchive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mahjongarchive.com/og-image.png"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://mahjongarchive.com/variant-riichi.html#article",
+      "headline": "How to Play Riichi Mahjong",
+      "description": "Learn Japanese Riichi Mahjong: full rules, han and fu scoring, yaku catalog, and setup, sourced from the World Riichi Championship 2025 ruleset.",
+      "url": "https://mahjongarchive.com/variant-riichi.html",
+      "mainEntityOfPage": "https://mahjongarchive.com/variant-riichi.html",
+      "datePublished": "2026-07-15",
+      "dateModified": "2026-07-15",
+      "author": {
+        "@type": "Organization",
+        "name": "The Mahjong Archive Editorial Team"
+      },
+      "publisher": {
+        "@id": "https://mahjongarchive.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mahjongarchive.com/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Japanese Riichi",
+          "item": "https://mahjongarchive.com/variant-riichi.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWBF6D3Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<nav>
+  <div class="wordmark"><a href="index.html">THE MAHJONG ARCHIVE</a></div>
+  <ul class="nav-links">
+    <li class="has-drop">
+      <a href="index.html#variants">Variants &#9662;</a>
+      <div class="drop">
+        <a class="on" href="#"><span class="dk" style="color:#1E110D;">立</span>Japanese Riichi</a>
+        <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Japanese Sanma</a>
+        <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+        <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+        <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR / Official</a>
+        <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+        <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+        <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+        <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+      </div>
+    </li>
+    <li><a href="fundamentals.html">Fundamentals</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="tiles.html">Tiles</a></li>
+    <li><a href="book.html" class="nav-cta">Preorder the Book</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <details class="mm-group" open>
+    <summary>Variants</summary>
+    <div class="mm-list">
+      <a class="on" href="#"><span class="dk" style="color:#1E110D;">立</span>Riichi</a>
+      <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Sanma</a>
+      <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+      <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+      <a href="variant-mcr.html"><span class="dk" style="color:#680002;">标</span>MCR</a>
+      <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+      <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+      <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+      <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+    </div>
+  </details>
+  <a class="mm-link" href="fundamentals.html">Fundamentals</a>
+  <a class="mm-link" href="book.html">Book</a>
+  <a class="mm-link" href="tiles.html">Tiles</a>
+  <a class="mm-cta" href="book.html">Preorder the Book</a>
+</div>
+
+<section class="hero">
+  <div class="ghost">立</div>
+  <div class="kicker">How to Setup and Play</div>
+  <h1>Japanese Riichi</h1>
+  <div class="sub">4-Player &#183; Riichi Declarations &amp; Red Fives &#183; The Competitive Standard</div>
+  <div class="chips">
+    <span class="chip"><b>4</b> players</span>
+    <span class="chip"><b>136</b> tiles</span>
+    <span class="chip"><b>13</b>-tile hand</span>
+    <span class="chip">win gate: <b>1 yaku</b></span>
+    <span class="chip">difficulty <b>4/5</b></span>
+  </div>
+</section>
+
+<!-- 01 SNAPSHOT -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">01 &#183; Snapshot</div>
+    <h2>The whole game at a glance</h2>
+    <div class="snap">
+      <div>Players</div><div>4 &#183; East / South / West / North &#183; play runs counterclockwise</div>
+      <div>Tiles</div><div>136: 108 suit tiles + 16 winds + 12 dragons. No flowers, seasons, or bonus tiles.</div>
+      <div>Hand</div><div>13 tiles (dealer 14 before discarding) &#183; 4 sets + 1 pair</div>
+      <div>Win gate</div><div>At least 1 yaku. Dora alone never counts, no matter how many you hold.</div>
+      <div>Rounds</div><div>East round + South round = one hanchan (8+ hands, more with repeats)</div>
+      <div>Scoring</div><div>Running bank &#183; han &#215; fu &#183; 30,000-point start</div>
+      <div>Signature</div><div>Riichi (立直): bet 1,000 on a closed, ready hand, lock it in, and unlock ippatsu and ura-dora</div>
+    </div>
+    <p class="muted">Best for players who want depth and a defensive game &#8211; reading discards, betting on riichi, and building toward a deep yaku catalogue. This is the most-played ruleset in tournaments worldwide.</p>
+  </div>
+</section>
+
+<!-- 02 PLAY NOW -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">02 &#183; Play Now</div>
+    <h2>The 60-second on-ramp</h2>
+    <div class="rail">
+      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <ol>
+        <li>Four players: East, South, West, North. Draw lots for seats; East deals and goes first.</li>
+        <li>136 tiles: three suits 1&#8211;9, four winds, three dragons. Set aside any flowers. Keep the red fives in if you want the common +1-han bonus; WRC leaves them out.</li>
+        <li>Build a wall 17 stacks long, 2 high per side. East rolls two dice to find the break.</li>
+        <li>Deal: dealer 14 tiles, everyone else 13. Flip one dora indicator on the dead wall.</li>
+        <li>East &#8594; South &#8594; West &#8594; North: draw one, discard one. Claim discards to pon, kan, or chii (next player only).</li>
+        <li>Win with four sets + a pair and at least one yaku. Closed and ready: declare riichi for 1,000.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TILES -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">03 &#183; Tiles</div>
+    <h2>What's on the table</h2>
+    <div class="rows">
+      <div class="r"><b>Suits &#183; 108</b><span>Characters (manzu 萬), circles (pinzu 筒), bamboo (souzu 索). 1&#8211;9, four copies each. A character tile pairs its number with 萬; a circle tile shows that many dots; a bamboo tile shows that many sticks &#8211; except the 1 of bamboo, which commonly shows a bird instead of a single stick.</span></div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Characters</b><br><span class="cjk">萬</span> &#183; manzu</div>
+        <div class="suitstrip">
+          <span class="tile man stacked"><span class="rk">1</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">2</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">3</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">4</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">5</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">6</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">7</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">8</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">9</span><span class="cjk sym">萬</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Circles</b><br><span class="cjk">筒</span> &#183; pinzu</div>
+        <div class="suitstrip">
+          <span class="tile dot stacked"><span class="rk">1</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">2</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">4</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">6</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">7</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">8</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">9</span><span class="sym">&#9679;</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Bamboo</b><br><span class="cjk">索</span> &#183; souzu</div>
+        <div class="suitstrip">
+          <span class="tile bam stacked"><span class="rk">1</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">2</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">3</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">4</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">5</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">6</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">7</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">8</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">9</span><span class="sym"><span class="bar"></span></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. A triplet of dragons, your seat wind, or the round wind is a value honour (yakuhai): a yaku in its own right, and the cheapest path to clearing the one-yaku gate &#8211; which is why honours drive so much of Riichi strategy.</span></div>
+    </div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red Dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green Dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile wht">白</span><div class="lbl">White Dragon &#215;4</div></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Red fives &#183; 3</b><span>One red 5 per suit, physically distinct from the ordinary black 5s. Off under strict WRC play, but common at casual and online tables (Tenhou, Mahjong Soul). If your group plays with them, just swap one normal 5 in each suit for its red copy &#8211; nothing else in this chapter changes. Full scoring in Section 07.</span></div>
+    </div>
+    <div class="suitrow" style="border-color:rgba(192,52,31,0.32); background:var(--chun-bg, rgba(192,52,31,0.06));">
+      <div class="suitlabel"><b>Red fives</b><br><span class="cjk">赤ドラ</span> &#183; aka dora</div>
+      <div class="suitstrip" style="align-items:center;">
+        <span class="tile man stacked aka"><span class="rk">5</span><span class="cjk sym">萬</span></span>
+        <span class="tile dot stacked aka"><span class="rk">5</span><span class="sym">&#9679;</span></span>
+        <span class="tile bam stacked aka"><span class="rk">5</span><span class="sym"><span class="bar"></span></span></span>
+      </div>
+    </div>
+    <div class="codebar">Total: <b>136 tiles</b> = 108 suits + 16 winds + 12 dragons</div>
+  </div>
+</section>
+
+<!-- 04 BUILDING A HAND -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">04 &#183; Building a Hand</div>
+    <h2>Sequences, triplets, and quads</h2>
+    <div class="rows">
+      <div class="r"><b>Sequence (chii)</b><span>Three consecutive tiles, one suit. Never wraps; no honours. Claimable only by the next player in turn.</span></div>
+      <div class="r"><b>Triplet (pon)</b><span>Three identical tiles. Any player may claim a discard for one.</span></div>
+      <div class="r"><b>Quad (kan)</b><span>Four identical tiles, concealed or melded. Each kan draws a dead-wall replacement and flips a new kan-dora. At most four kans per hand.</span></div>
+      <div class="r"><b>Pair</b><span>The single "eye": two identical tiles. Claimable from a discard only as the winning tile.</span></div>
+      <div class="r"><b>Closed vs. open</b><span>No melded groups = closed (a concealed kan still counts). Required by riichi, pinfu, and other CLOSED-only yaku.</span></div>
+    </div>
+    <p style="margin-top:14px;"><b>Complete hand:</b> four sets + one pair (14 tiles with the winning tile), any mix of sequences, triplets, and quads. Two special shapes bypass this structure entirely: Seven Pairs and Thirteen Orphans.</p>
+    <div class="note example">
+      <span class="ex-label">Example &#183; a legal winning hand</span>
+      <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile dot stacked"><span class="rk">2</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">4</span><span class="sym">&#9679;</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile bam stacked"><span class="rk">4</span><span class="sym"><span class="bar"></span></span></span><span class="tile bam stacked"><span class="rk">5</span><span class="sym"><span class="bar"></span></span></span><span class="tile bam stacked"><span class="rk">6</span><span class="sym"><span class="bar"></span></span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile man stacked"><span class="rk">6</span><span class="cjk sym">&#33836;</span></span><span class="tile man stacked"><span class="rk">7</span><span class="cjk sym">&#33836;</span></span><span class="tile man stacked"><span class="rk">8</span><span class="cjk sym">&#33836;</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile man stacked"><span class="rk">7</span><span class="cjk sym">&#33836;</span></span><span class="tile man stacked"><span class="rk">7</span><span class="cjk sym">&#33836;</span></span>
+        </span>
+      </div>
+      <div class="ex-note">Three sequences (2&#8211;3&#8211;4 pin, 4&#8211;5&#8211;6 sou, 6&#8211;7&#8211;8 man), one triplet (3&#8211;3&#8211;3 pin), one pair (7&#8211;7 man) &#8211; 14 tiles, all 2&#8211;8. This is <b>All Simples (tanyao)</b>, 1 han, and it's enough on its own to clear the win gate below.</div>
+    </div>
+    <div class="note red"><b>Win gate: at least one yaku</b> A structurally complete hand with no yaku cannot be declared as a win. You can be one tile from a full four-sets-and-a-pair and still be unable to declare, because the shape carries no named pattern. Easiest early yaku to reach: riichi, all simples, or a value-honour triplet.</div>
+  </div>
+</section>
+
+<!-- 05 SETUP -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">05 &#183; Setup</div>
+    <h2>Seats, wall, and the deal</h2>
+    <div class="rows">
+      <div class="r"><b>Seats</b><span>Players draw lots for their seat winds. Whoever draws East takes the East seat and is the first dealer; the others take South, West, North. Seating and play both run counterclockwise: South sits to East's right, West across from East, North to East's left. Each player's seat wind is reassigned every hand as the deal rotates.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 360 340" width="360" height="340"><rect x="20" y="20" width="320" height="300" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/><path d="M 274.1 156.8 A 95 95 0 0 0 85.0 170.0 A 95 95 0 0 0 155.4 261.8" fill="none" stroke="#cbb98a" stroke-width="2" stroke-linecap="round" marker-end="url(#sa)"/><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs><rect x="140" y="145" width="80" height="50" rx="6" fill="rgba(243,236,219,0.08)" stroke="#cbb98a" stroke-width="1"/><text x="180" y="174" text-anchor="middle" fill="#cbb98a" font-size="10" letter-spacing="1">TABLE</text><rect x="272" y="118" width="58" height="104" rx="6" fill="none" stroke="#c0341f" stroke-width="2.5"/><text x="301" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#26481;</text><text x="301" y="180" text-anchor="middle" fill="#cbb98a" font-size="10">EAST</text><text x="301" y="195" text-anchor="middle" fill="#ffb4a3" font-size="9">DEALER</text><circle cx="275" cy="170" r="4.5" fill="#c0341f"/><rect x="128" y="34" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="64" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21335;</text><text x="180" y="80" text-anchor="middle" fill="#cbb98a" font-size="10">SOUTH</text><rect x="30" y="118" width="58" height="104" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="59" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#35199;</text><text x="59" y="178" text-anchor="middle" fill="#cbb98a" font-size="10">WEST</text><rect x="128" y="252" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="282" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21271;</text><text x="180" y="298" text-anchor="middle" fill="#cbb98a" font-size="10">NORTH</text><g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle"><circle cx="318" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="318" y="134" fill="#0c3b2e">1</text><circle cx="220" cy="46" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="50" fill="#0c3b2e">2</text><circle cx="76" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="76" y="134" fill="#0c3b2e">3</text><circle cx="220" cy="264" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="268" fill="#0c3b2e">4</text></g></svg>
+      <div class="cap"><b>Seating &amp; turn direction.</b> East's panel is outlined in red with the starting dot. The swept arrows run counterclockwise, East &#8594; South &#8594; West &#8594; North, before returning to East.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Wall</b><span>All 136 tiles are shuffled face down. Each player builds a wall section 17 stacks long, 2 tiles high &#8211; 34 tiles per side. The four sections are pushed together into a closed square.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 240" width="320" height="240">
+        <rect x="70" y="22" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="16" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">SOUTH &#8211; 17 stacks &#215;2 = 34</text>
+        <rect x="70" y="200" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="232" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">NORTH &#8211; 17 stacks &#215;2 = 34</text>
+        <rect x="32" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="14" y="120" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(-90 14 120)">WEST &#8211; 17 stacks &#215;2 = 34</text>
+        <rect x="270" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="306" y="120" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(90 306 120)">EAST &#8211; 17 stacks &#215;2 = 34</text>
+        <rect x="70" y="50" width="180" height="140" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
+        <text x="160" y="124" text-anchor="middle" font-size="10" fill="#9b9486" font-family="sans-serif">closed square &#183; 136 tiles</text>
+      </svg>
+      <div class="cap"><b>Wall build.</b> Top-down view of the four 34-tile wall sections forming a closed square. Each bar is one player's wall, two tiles high.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Break</b><span>Riichi uses one dice throw to find the break. East rolls two dice and sums them. That single number does two jobs: it counts seats counterclockwise from East (East's own wall is 1) to pick which wall breaks, then counts the same number of stacks from that wall's right-hand end to mark where. East takes the first four tiles, then dealing runs leftward from the break.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 240" width="320" height="240">
+        <rect x="70" y="24" width="180" height="16" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="18" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">SOUTH</text>
+        <rect x="36" y="64" width="16" height="120" rx="3" fill="#fcf9f1" stroke="#c0341f" stroke-width="2"/>
+        <text x="14" y="124" text-anchor="middle" font-size="10" fill="#9a2a18" font-family="sans-serif" transform="rotate(-90 14 124)">WEST</text>
+        <rect x="268" y="64" width="16" height="120" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="306" y="124" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(90 306 124)">EAST</text>
+        <rect x="70" y="208" width="180" height="16" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="234" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">NORTH</text>
+        <rect x="70" y="56" width="180" height="128" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
+        <circle cx="44" cy="150" r="5" fill="#c0341f"/>
+        <text x="44" y="172" text-anchor="middle" font-size="9" fill="#9a2a18" font-family="sans-serif">BREAK</text>
+        <path d="M 44 144 L 44 110" stroke="#c0341f" stroke-width="1.5" marker-end="url(#arrB)"/>
+        <defs><marker id="arrB" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#c0341f"/></marker></defs>
+      </svg>
+      <div class="cap"><b>Break point (example).</b> A single throw of the dice has selected West's wall and the stack on it. The marker shows where the wall opens; the arrow shows the direction tiles are drawn into the live wall.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Dead wall</b><span>Counting back from the break, the last 14 tiles of the wall form the dead wall (seven stacks); everything else is the live wall. It holds the dora indicators and supplies replacement tiles for kans, and always stays 14 tiles &#8211; each time a kan pulls a replacement from the break-side end, the last live tile slides onto the far end to top it back up.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 560 210" width="560" height="210">
+        <!-- top labels -->
+        <text x="80" y="18" text-anchor="middle" font-size="11" fill="#5b554a" font-family="sans-serif" font-weight="bold">LIVE WALL</text>
+        <text x="80" y="31" text-anchor="middle" font-size="9" fill="#5b554a" font-family="sans-serif">drawn from here</text>
+        <text x="350" y="18" text-anchor="middle" font-size="11" fill="#9a2a18" font-family="sans-serif" font-weight="bold">DEAD WALL &#8211; 7 stacks (14 tiles)</text>
+
+        <!-- live wall: representative stacks, two tiles high -->
+        <g>
+          <rect x="14" y="44" width="24" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><rect x="14" y="64" width="24" height="20" fill="#fcf9f1" stroke="#cbbf9f"/>
+          <rect x="40" y="44" width="24" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><rect x="40" y="64" width="24" height="20" fill="#fcf9f1" stroke="#cbbf9f"/>
+          <rect x="66" y="44" width="24" height="20" fill="#fcf9f1" stroke="#cbbf9f"/><rect x="66" y="64" width="24" height="20" fill="#fcf9f1" stroke="#cbbf9f"/>
+          <text x="112" y="62" text-anchor="middle" font-size="14" fill="#9b9486" font-family="sans-serif">&#8230;</text>
+        </g>
+
+        <!-- break gap -->
+        <line x1="138" y1="40" x2="138" y2="88" stroke="#c0341f" stroke-width="2" stroke-dasharray="3 3"/>
+        <text x="138" y="100" text-anchor="middle" font-size="9" fill="#9a2a18" font-family="sans-serif">break</text>
+
+        <!-- dead wall: 7 stacks, two tiles high. Break/replacement end on the LEFT. -->
+        <!-- stack 1 = R1 (top) / R2 (bottom) -->
+        <rect x="150" y="44" width="38" height="20" fill="#f3ecdb" stroke="#cbb98a"/><text x="169" y="58" text-anchor="middle" font-size="9.5" fill="#cbb98a" font-family="sans-serif" font-weight="bold">R1</text>
+        <rect x="150" y="64" width="38" height="20" fill="#f3ecdb" stroke="#cbb98a"/><text x="169" y="78" text-anchor="middle" font-size="9.5" fill="#cbb98a" font-family="sans-serif" font-weight="bold">R2</text>
+        <!-- stack 2 = R3 (top) / R4 (bottom) -->
+        <rect x="190" y="44" width="38" height="20" fill="#f3ecdb" stroke="#cbb98a"/><text x="209" y="58" text-anchor="middle" font-size="9.5" fill="#cbb98a" font-family="sans-serif" font-weight="bold">R3</text>
+        <rect x="190" y="64" width="38" height="20" fill="#f3ecdb" stroke="#cbb98a"/><text x="209" y="78" text-anchor="middle" font-size="9.5" fill="#cbb98a" font-family="sans-serif" font-weight="bold">R4</text>
+        <!-- stack 3 = D (top, dora indicator) / U (bottom, ura) -->
+        <rect x="230" y="44" width="38" height="20" fill="#bd8e2a" stroke="#7a5a12" stroke-width="1.6"/><text x="249" y="58" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif" font-weight="bold">D</text>
+        <rect x="230" y="64" width="38" height="20" fill="#e9ddc4" stroke="#7a5a12" stroke-dasharray="2 2"/><text x="249" y="78" text-anchor="middle" font-size="9" fill="#7a5a12" font-family="sans-serif">ura</text>
+        <!-- stack 4 = K1 (top) / U (bottom) -->
+        <rect x="270" y="44" width="38" height="20" fill="#efd9a4" stroke="#b89a5e"/><text x="289" y="58" text-anchor="middle" font-size="9.5" fill="#8a6510" font-family="sans-serif" font-weight="bold">K1</text>
+        <rect x="270" y="64" width="38" height="20" fill="#e9ddc4" stroke="#b89a5e" stroke-dasharray="2 2"/><text x="289" y="78" text-anchor="middle" font-size="9" fill="#b89a5e" font-family="sans-serif">ura</text>
+        <!-- stack 5 = K2 -->
+        <rect x="310" y="44" width="38" height="20" fill="#efd9a4" stroke="#b89a5e"/><text x="329" y="58" text-anchor="middle" font-size="9.5" fill="#8a6510" font-family="sans-serif" font-weight="bold">K2</text>
+        <rect x="310" y="64" width="38" height="20" fill="#e9ddc4" stroke="#b89a5e" stroke-dasharray="2 2"/><text x="329" y="78" text-anchor="middle" font-size="9" fill="#b89a5e" font-family="sans-serif">ura</text>
+        <!-- stack 6 = K3 -->
+        <rect x="350" y="44" width="38" height="20" fill="#efd9a4" stroke="#b89a5e"/><text x="369" y="58" text-anchor="middle" font-size="9.5" fill="#8a6510" font-family="sans-serif" font-weight="bold">K3</text>
+        <rect x="350" y="64" width="38" height="20" fill="#e9ddc4" stroke="#b89a5e" stroke-dasharray="2 2"/><text x="369" y="78" text-anchor="middle" font-size="9" fill="#b89a5e" font-family="sans-serif">ura</text>
+        <!-- stack 7 = K4 (top) / L replenish (bottom) -->
+        <rect x="390" y="44" width="38" height="20" fill="#efd9a4" stroke="#b89a5e"/><text x="409" y="58" text-anchor="middle" font-size="9.5" fill="#8a6510" font-family="sans-serif" font-weight="bold">K4</text>
+        <rect x="390" y="64" width="38" height="20" fill="#e9ddc4" stroke="#b89a5e" stroke-dasharray="2 2"/><text x="409" y="78" text-anchor="middle" font-size="9" fill="#b89a5e" font-family="sans-serif">ura</text>
+
+        <!-- stack numbers below, counted from the break end -->
+        <text x="169" y="100" text-anchor="middle" font-size="10.5" fill="#7a5a12" font-family="monospace" font-weight="bold">1</text>
+        <text x="209" y="100" text-anchor="middle" font-size="10.5" fill="#5b554a" font-family="monospace">2</text>
+        <text x="249" y="100" text-anchor="middle" font-size="10.5" fill="#7a5a12" font-family="monospace" font-weight="bold">3</text>
+        <text x="289" y="100" text-anchor="middle" font-size="10.5" fill="#5b554a" font-family="monospace">4</text>
+        <text x="329" y="100" text-anchor="middle" font-size="10.5" fill="#5b554a" font-family="monospace">5</text>
+        <text x="369" y="100" text-anchor="middle" font-size="10.5" fill="#5b554a" font-family="monospace">6</text>
+        <text x="409" y="100" text-anchor="middle" font-size="10.5" fill="#5b554a" font-family="monospace">7</text>
+        <text x="289" y="114" text-anchor="middle" font-size="9" fill="#5b554a" font-family="sans-serif">stacks counted from the break end &#8594;</text>
+
+        <!-- replacement-draw callout: break-side end -->
+        <path d="M 150 84 L 150 132 L 196 132" fill="none" stroke="#cbb98a" stroke-width="1.4" marker-end="url(#arrK2)"/>
+        <text x="150" y="150" text-anchor="middle" font-size="9" fill="#cbb98a" font-family="sans-serif" font-weight="bold">kan replacements</text>
+        <text x="150" y="162" text-anchor="middle" font-size="9" fill="#cbb98a" font-family="sans-serif">R1 &#8594; R2 &#8594; R3 &#8594; R4</text>
+        <text x="150" y="174" text-anchor="middle" font-size="8.5" fill="#cbb98a" font-family="sans-serif">(top then bottom, working inward)</text>
+
+        <!-- dora indicator callout -->
+        <path d="M 249 44 L 249 30 L 300 30" fill="none" stroke="#7a5a12" stroke-width="1.4" marker-end="url(#arrD2)"/>
+        <text x="300" y="142" text-anchor="middle" font-size="9.5" fill="#7a5a12" font-family="sans-serif" font-weight="bold">top of stack 3 = initial dora indicator (D)</text>
+        <text x="300" y="154" text-anchor="middle" font-size="9" fill="#7a5a12" font-family="sans-serif">K1&#8211;K4 flip rightward, one per kan &#183; ura sits beneath each</text>
+
+        <!-- replenish callout: far end -->
+        <path d="M 480 64 L 428 64" fill="none" stroke="#1f7a4d" stroke-width="1.6" marker-end="url(#arrL2)"/>
+        <text x="500" y="60" text-anchor="middle" font-size="9" fill="#1f7a4d" font-family="sans-serif" font-weight="bold">last live</text>
+        <text x="500" y="72" text-anchor="middle" font-size="9" fill="#1f7a4d" font-family="sans-serif">tile slides</text>
+        <text x="500" y="84" text-anchor="middle" font-size="9" fill="#1f7a4d" font-family="sans-serif">in here (L)</text>
+        <text x="466" y="186" text-anchor="middle" font-size="8.5" fill="#1f7a4d" font-family="sans-serif">replenished from this end, so the</text>
+        <text x="466" y="197" text-anchor="middle" font-size="8.5" fill="#1f7a4d" font-family="sans-serif">dead wall always stays 14 tiles</text>
+
+        <defs>
+          <marker id="arrK2" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#cbb98a"/></marker>
+          <marker id="arrD2" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7a5a12"/></marker>
+          <marker id="arrL2" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#1f7a4d"/></marker>
+        </defs>
+      </svg>
+      <div class="cap"><b>Dead wall, labelled.</b> Reading from the break end: stacks 1&#8211;2 hold the four replacement tiles (drawn R1 &#8594; R2 &#8594; R3 &#8594; R4, top of a stack first then its bottom, working inward). The top of stack 3 is the initial dora indicator (D), with its ura-dora directly beneath; the kan-dora indicators K1&#8211;K4 flip along the top row toward the live-wall side, one for each kan made. When a kan empties a replacement slot, the last live tile slides onto the far end so the dead wall always holds 14 tiles.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Deal</b><span>Dealing runs clockwise from the left of the break. Starting with East, each player takes four tiles (two stacks) in turn, three times around &#8211; twelve tiles each.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 620 132" width="620" height="132">
+        <text x="310" y="16" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">read right &#8594; left (the order tiles actually leave the wall)</text>
+        <g font-family="sans-serif" font-size="9" fill="#1d1a15">
+          <rect x="556" y="36" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="566" y="50" text-anchor="middle">E</text>
+          <rect x="576" y="36" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="586" y="50" text-anchor="middle">E</text>
+          <rect x="556" y="56" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="566" y="70" text-anchor="middle">E</text>
+          <rect x="576" y="56" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="586" y="70" text-anchor="middle">E</text>
+          <rect x="508" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="518" y="50" text-anchor="middle">S</text>
+          <rect x="528" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="538" y="50" text-anchor="middle">S</text>
+          <rect x="508" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="518" y="70" text-anchor="middle">S</text>
+          <rect x="528" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="538" y="70" text-anchor="middle">S</text>
+          <rect x="460" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="470" y="50" text-anchor="middle">W</text>
+          <rect x="480" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="490" y="50" text-anchor="middle">W</text>
+          <rect x="460" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="470" y="70" text-anchor="middle">W</text>
+          <rect x="480" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="490" y="70" text-anchor="middle">W</text>
+          <rect x="412" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="422" y="50" text-anchor="middle">N</text>
+          <rect x="432" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="442" y="50" text-anchor="middle">N</text>
+          <rect x="412" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="422" y="70" text-anchor="middle">N</text>
+          <rect x="432" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="442" y="70" text-anchor="middle">N</text>
+          <rect x="364" y="36" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="374" y="50" text-anchor="middle">E</text>
+          <rect x="384" y="36" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="394" y="50" text-anchor="middle">E</text>
+          <rect x="364" y="56" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="374" y="70" text-anchor="middle">E</text>
+          <rect x="384" y="56" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="394" y="70" text-anchor="middle">E</text>
+          <rect x="316" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="326" y="50" text-anchor="middle">S</text>
+          <rect x="336" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="346" y="50" text-anchor="middle">S</text>
+          <rect x="316" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="326" y="70" text-anchor="middle">S</text>
+          <rect x="336" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="346" y="70" text-anchor="middle">S</text>
+          <rect x="268" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="278" y="50" text-anchor="middle">W</text>
+          <rect x="288" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="298" y="50" text-anchor="middle">W</text>
+          <rect x="268" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="278" y="70" text-anchor="middle">W</text>
+          <rect x="288" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="298" y="70" text-anchor="middle">W</text>
+          <rect x="220" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="230" y="50" text-anchor="middle">N</text>
+          <rect x="240" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="250" y="50" text-anchor="middle">N</text>
+          <rect x="220" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="230" y="70" text-anchor="middle">N</text>
+          <rect x="240" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="250" y="70" text-anchor="middle">N</text>
+          <rect x="172" y="36" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="182" y="50" text-anchor="middle">E</text>
+          <rect x="192" y="36" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="202" y="50" text-anchor="middle">E</text>
+          <rect x="172" y="56" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="182" y="70" text-anchor="middle">E</text>
+          <rect x="192" y="56" width="20" height="20" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.3"/><text x="202" y="70" text-anchor="middle">E</text>
+          <rect x="124" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="134" y="50" text-anchor="middle">S</text>
+          <rect x="144" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="154" y="50" text-anchor="middle">S</text>
+          <rect x="124" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="134" y="70" text-anchor="middle">S</text>
+          <rect x="144" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="154" y="70" text-anchor="middle">S</text>
+          <rect x="76" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="86" y="50" text-anchor="middle">W</text>
+          <rect x="96" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="106" y="50" text-anchor="middle">W</text>
+          <rect x="76" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="86" y="70" text-anchor="middle">W</text>
+          <rect x="96" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="106" y="70" text-anchor="middle">W</text>
+          <rect x="28" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="38" y="50" text-anchor="middle">N</text>
+          <rect x="48" y="36" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="58" y="50" text-anchor="middle">N</text>
+          <rect x="28" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="38" y="70" text-anchor="middle">N</text>
+          <rect x="48" y="56" width="20" height="20" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="58" y="70" text-anchor="middle">N</text>
+        </g>
+        <path d="M 598 92 L 26 92" stroke="#9b9486" stroke-width="1.2" marker-end="url(#arrowleftD)"/>
+        <defs><marker id="arrowleftD" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#9b9486"/></marker></defs>
+        <text x="310" y="110" text-anchor="middle" font-size="9" fill="#9b9486" font-family="sans-serif">one 4-tile stack at a time, E &#8594; S &#8594; W &#8594; N &#8594; E&#8230; (3 full passes = 12 tiles each)</text>
+      </svg>
+      <div class="cap"><b>Dealing, right-to-left stack pattern.</b> Starting at the stack nearest the break, East takes a full stack of 4, then South, West, and North each take the next stack of 4 to the left &#8211; three full passes until everyone holds 12 tiles.</div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 240 150" width="240" height="150">
+        <text x="120" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">chan-chan finale &#8211; 3 columns &#215; 2 rows</text>
+        <!-- top row: E, W, E -->
+        <rect x="20" y="34" width="54" height="36" fill="#0c3b2e" stroke="#093024"/><text x="47" y="57" text-anchor="middle" fill="#fff" font-size="14" font-family="sans-serif">E</text>
+        <rect x="86" y="34" width="54" height="36" fill="#0c3b2e" stroke="#093024"/><text x="113" y="57" text-anchor="middle" fill="#fff" font-size="14" font-family="sans-serif">W</text>
+        <rect x="152" y="34" width="54" height="36" fill="#c0341f" stroke="#8a2516"/><text x="179" y="57" text-anchor="middle" fill="#fff" font-size="14" font-family="sans-serif">E</text>
+        <!-- bottom row: S, N, blank -->
+        <rect x="20" y="74" width="54" height="36" fill="#0c3b2e" stroke="#093024"/><text x="47" y="97" text-anchor="middle" fill="#fff" font-size="14" font-family="sans-serif">S</text>
+        <rect x="86" y="74" width="54" height="36" fill="#0c3b2e" stroke="#093024"/><text x="113" y="97" text-anchor="middle" fill="#fff" font-size="14" font-family="sans-serif">N</text>
+        <rect x="152" y="74" width="54" height="36" fill="none" stroke="#cbbf9f" stroke-dasharray="3 3"/>
+        <text x="179" y="97" text-anchor="middle" fill="#9b9486" font-size="11" font-family="sans-serif">&#8211;</text>
+        <text x="120" y="128" text-anchor="middle" font-size="9" fill="#9b9486" font-family="sans-serif">East's 2nd tile (red) is the &#8220;jump&#8221; tile &#183; dashed cell = blank, not drawn</text>
+      </svg>
+      <div class="cap"><b>The chan-chan finale.</b> East does not take a neat stack of two. From the next two stacks, the first column's tiles go to East (top) and South (bottom); the second column's go to West (top) and North (bottom); then East jumps to grab the top tile of the third stack alone &#8211; the "jump" tile, and the click of East and South's tiles together is what names the motion. Result: East 14 (12 + 1 + 1), and South, West, North 13 each (12 + 1).</div>
+    </div>
+    <div class="codebar">After the deal: <b>East holds 14, South &#183; West &#183; North hold 13 each.</b></div>
+    <div class="note red"><b>No pre-play exchange</b> Japanese Riichi has no flowers to reveal and replace, and no passing phase. Once the deal is complete and the initial dora indicator is flipped, play begins immediately with East's first discard.</div>
+    <div class="note green"><b>Trap</b> Turn order runs counterclockwise around the players, but tiles leave the wall clockwise from the break point. The two directions are opposite.</div>
+  </div>
+</section>
+
+<!-- 06 TURN & CALLS -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <h2>Draw, act, discard, react</h2>
+    <div class="note green"><b>The classic trap</b> Turn order runs counterclockwise around the players, but tiles are drawn clockwise around the wall from the break. The two directions are opposite &#8211; don't let the wall's direction mislead you about whose turn comes next.</div>
+    <h3>Your turn</h3>
+    <div class="rows">
+      <div class="r"><b>1 &#183; Draw</b><span>One tile from the live wall.</span></div>
+      <div class="r"><b>2 &#183; Act (optional)</b><span>Declare a kan (replacement tile + new kan-dora), declare riichi, or win by self-draw (tsumo).</span></div>
+      <div class="r"><b>3 &#183; Discard</b><span>One tile face-up in your row. The reaction window opens, and closes the moment the next player touches the wall.</span></div>
+    </div>
+    <h3>Declaring riichi</h3>
+    <p>Closed and tenpai (one tile from complete): say "riichi," discard the tile sideways, and stake a 1,000-point stick as your deposit &#8211; it goes to whoever wins the hand next. Your hand locks in; only a qualifying concealed kan may change it from there. Riichi is itself a yaku; winning within one uncalled go-around adds ippatsu, and a riichi win reveals the ura-dora. WRC allows declaring riichi even below 1,000 points, while furiten, and on the wall's very last tile.</p>
+    <h3>Reactions to a discard</h3>
+    <p>A reaction window opens on each discard and closes the moment the next player draws. Only the most recently discarded tile can be claimed, and you cannot claim your own discard.</p>
+    <div class="rows">
+      <div class="r"><b>Pon</b><span>Any player holding a matching pair claims the discard for a triplet. Reveal, discard; skipped players lose that turn.</span></div>
+      <div class="r"><b>Kan</b><span>Any player holding a matching triplet claims the discard for a quad. Draw a replacement, flip a new kan-dora.</span></div>
+      <div class="r"><b>Chii</b><span>Next player only, a sequence in the same suit.</span></div>
+      <div class="r"><b>Ron</b><span>Win on the discard. Hand must be complete, hold at least one yaku, and not be furiten.</span></div>
+    </div>
+    <div class="codebar">Priority: <b>RON</b> &gt; <b>PON / KAN</b> &gt; <b>CHII</b> &nbsp;&#183;&nbsp; tied rons: nearest counterclockwise after the discarder wins it (head-bump) &nbsp;&#183;&nbsp; one winner per hand</div>
+    <div class="note red"><b>Swap-calling (kuikae) is forbidden</b> You can't claim a tile and immediately discard that same tile, nor claim a tile for a sequence and discard the tile from the other end of it. For example: calling a 1-pin to meld 1-2-3 pin, then discarding a 4-pin, is not allowed.</div>
+    <h3>Declaring a win: the checks</h3>
+    <div class="rows">
+      <div class="r"><b>&#9312; Shape</b><span>Four sets + one pair, or Seven Pairs, or Thirteen Orphans.</span></div>
+      <div class="r"><b>&#9313; Gate</b><span>At least one yaku. Dora never satisfies this on its own. If the only thing your hand has going for it is dora, you cannot declare &#8211; keep playing.</span></div>
+      <div class="r"><b>&#9314; Blocked?</b><span>Furiten blocks a ron win only; self-draw is always still allowed. Discard furiten: any of your own discards would complete your hand, blocking ron on every wait for as long as it sits in your pool. Temporary furiten: you passed up a winning discard this go-around, clearing on your next draw or call. Riichi furiten: passed after declaring riichi, lasting the rest of the hand.</span></div>
+      <div class="r"><b>Special wins</b><span>Chankan: ron the tile an opponent adds to a melded kan. Rinshan: win on your own kan replacement, which counts as a self-draw. A concealed kan can never be robbed this way.</span></div>
+      <div class="r"><b>&#9315; Declare</b><span>Tsumo: say "tsumo," reveal, keep the winning tile visibly apart so its fu and yaku can be read. Ron: say "ron," reveal, leave the tile in the discarder's pool.</span></div>
+      <div class="r"><b>False win (chonbo)</b><span>Declaring with no yaku, the wrong shape, or on a tile you're furiten on: the hand resets and the offender pays a heavy penalty to the other three players (a common value is mangan-sized). Being tenpai with no yaku at an exhaustive draw is completely fine on its own &#8211; it only becomes a chonbo if you actually declare a win without one.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 DORA -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">07 &#183; Dora</div>
+    <h2>Bonus tiles, not a set type</h2>
+    <p>At the deal, one tile on the dead wall is flipped face-up as the dora indicator. The indicator does not score itself &#8211; it points to the tile that does: the next tile in sequence after it. Every dora tile in your final hand is worth +1 han, on top of anything else the hand already earns.</p>
+    <h3 style="margin-top:0;">Reading an indicator</h3>
+    <div class="rows">
+      <div class="r"><b>Suit tile</b><span>The next number up, wrapping 9 back to 1. An indicator of 4-pin points to 5-pin as the dora.</span></div>
+      <div class="r"><b>Wind</b><span>East &#8594; South &#8594; West &#8594; North &#8594; East. An indicator of East points to South.</span></div>
+      <div class="r"><b>Dragon</b><span>Green &#8594; Red &#8594; White &#8594; Green. An indicator of Green points to Red.</span></div>
+    </div>
+    <h3>Three more dora families</h3>
+    <div class="rows">
+      <div class="r"><b>Kan-dora</b><span>One extra indicator flips for every kan made during the hand, by anyone.</span></div>
+      <div class="r"><b>Ura-dora</b><span>Hidden indicators sitting beneath the face-up ones, revealed only if you declared riichi and won.</span></div>
+      <div class="r"><b>Red fives (aka dora)</b><span>If your table plays with them, each red 5 in hand is +1 han, on top of normal dora. WRC tournaments leave these out; most casual and online tables (Tenhou, Mahjong Soul) keep them in.</span></div>
+    </div>
+    <div class="note red"><b>Dora cannot open the gate</b> A hand whose only value is dora, including red fives, is not a legal win. You still need at least one real yaku first &#8211; dora and red fives only inflate a hand that already qualifies.</div>
+  </div>
+</section>
+
+<!-- 08 SCORING -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">08 &#183; Scoring</div>
+    <h2>Han, fu, and the payments they set</h2>
+    <p>Running bank: each player starts a hanchan with 30,000 points (WRC; many casual tables use 25,000). Every hand moves points between the four pools; no money is ever part of the rules. A hand's value is built from two units that multiply together: <b>han</b> (from yaku and dora, roughly doubling per han) and <b>fu</b> (minipoints, which only matter below 5 han &#8211; from 5 han up, fu is ignored entirely).</p>
+    <div class="codebar">base = <b>fu &#215; 2^(2+han)</b>, capped at 2,000 &nbsp;&#183;&nbsp; &#215; seat &amp; win type &nbsp;&#183;&nbsp; round up to 100</div>
+    <h3>Counting han first</h3>
+    <p>Han is a running tally: every yaku your hand qualifies for (Section 09), at its listed value, plus +1 for every dora tile (Section 07). An open hand loses a han on any yaku marked &#8595;. Once you have the total: 1&#8211;4 han needs a fu count below; 5+ han skips fu entirely and reads straight off the limit tiers.</p>
+    <h3>Counting fu (only for 1&#8211;4 han hands)</h3>
+    <div class="rows">
+      <div class="r"><b>Base &#8211; 20</b><span>Every hand starts here, with two shortcut shapes that skip everything else: Seven Pairs is always 25 fu, flat. Pinfu is 20 fu on a self-draw, 30 fu on ron &#8211; if either applies, you're done.</span></div>
+      <div class="r"><b>How you won</b><span>+10 for ron on a closed hand (menzen kafu). +2 for self-draw (tsumo) &#8211; unless the hand is pinfu, which never takes this 2.</span></div>
+      <div class="r"><b>Triplets &amp; kans</b><span>Sequences score 0. For each triplet or kan, start at 2 and double for each condition: &#215;2 concealed, &#215;2 terminal or honour, &#215;4 if it's a kan. A concealed terminal triplet is 2&#215;2&#215;2 = 8; a concealed honour kan is 32.</span></div>
+      <div class="r"><b>The pair</b><span>+2 if the pair is a dragon, your seat wind, or the round wind. +4 if it's a double wind (both seat and round). Any other pair is 0.</span></div>
+      <div class="r"><b>The wait</b><span>+2 for a single-sided wait: an edge wait (the 3 of a 1-2, or the 7 of an 8-9), a closed/middle wait (the gap inside a sequence), or a pair wait. A plain two-sided wait is 0 &#8211; that's what lets pinfu reach zero.</span></div>
+      <div class="r"><b>Round up</b><span>Round the total up to the next 10: 22 &#8594; 30, 32 &#8594; 40, 40 stays 40.</span></div>
+    </div>
+    <div class="note green"><b>The shortcut most players actually use</b> After a few games you recognize the common results on sight: 20 fu is pinfu + self-draw &#183; 25 fu is seven pairs, always &#183; 30 fu is most open or simple hands, and pinfu by ron &#183; 40 fu is a concealed triplet or a closed-ron hand &#183; 50&#8211;110 is rare, mostly honour triplets and kans &#8211; count those out by hand.</div>
+    <h3>Limits (5+ han: fu is ignored)</h3>
+    <div class="rows">
+      <div class="r"><b>5 han</b><span>Mangan (満貫) &#183; base 2,000</span></div>
+      <div class="r"><b>6&#8211;7 han</b><span>Haneman (跳満) &#183; base 3,000</span></div>
+      <div class="r"><b>8&#8211;10 han</b><span>Baiman (倍満) &#183; base 4,000</span></div>
+      <div class="r"><b>11&#8211;12 han</b><span>Sanbaiman (三倍満) &#183; base 6,000</span></div>
+      <div class="r"><b>13+ han</b><span>Counted yakuman (yonbaiman) &#183; base 8,000 &#183; does not stack with a true yakuman</span></div>
+      <div class="r"><b>Yakuman</b><span>Base 8,000 per yakuman. WRC allows no double yakuman for special waits.</span></div>
+    </div>
+    <p class="muted">WRC kiriage: 4 han 30 fu and 3 han 60 fu both round up to mangan.</p>
+    <h3>Two worked examples</h3>
+    <div class="codebar">
+      Example A &#8211; closed, won by ron, riichi + 1 dora<br>
+      Han: Riichi (1) + All Simples (1) + 1 dora (1) = <b>3 han</b><br>
+      Fu: base 20 + closed ron 10 + one concealed simple triplet 4 + closed wait 2 = 36 &#8594; round up to <b>40 fu</b><br>
+      Result: <b>3 han 40 fu</b>
+    </div>
+    <div class="codebar">
+      Example B &#8211; the easy case: pinfu, self-draw, riichi<br>
+      Han: Riichi + Pinfu + Fully Concealed (tsumo) = <b>3 han</b><br>
+      Fu: pinfu self-draw is fixed at <b>20 fu</b><br>
+      Result: <b>3 han 20 fu</b>
+    </div>
+    <h3>Settlement</h3>
+    <div class="rows">
+      <div class="r"><b>Ron</b><span>The discarder settles the whole amount alone: 4&#215; base on a non-dealer win, 6&#215; base on a dealer win.</span></div>
+      <div class="r"><b>Tsumo</b><span>All three others settle. Non-dealer win: East pays 2&#215; base, the other two pay 1&#215; each. Dealer win: each of the three pays 2&#215; base.</span></div>
+      <div class="r"><b>Honba</b><span>+300 per continuance counter, added on top: +100 from each player on tsumo, +300 from the discarder alone on ron. The winner also collects every riichi deposit sitting on the table.</span></div>
+      <div class="r"><b>Liability (pao)</b><span>Feeding the final piece of Big Dragons, Big Winds, or Four Quads: the liable player settles that yakuman in full on a self-draw, or splits it with the discarder on ron.</span></div>
+    </div>
+    <div class="note gold"><b>Optional &#8211; converting points to a table stake</b> Tables that want to track a stake can agree a flat rate per point before play starts. This is a table convention layered on top of the score, never part of the rules.</div>
+  </div>
+</section>
+
+<!-- 09 YAKU CATALOG -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">09 &#183; The Yaku Catalog</div>
+    <h2>Every scoring pattern, complete</h2>
+    <div class="legend">CLOSED = closed hands only &nbsp;&#183;&nbsp; &#8595; = one han less when open</div>
+    <h3 style="margin-top:0;">Honor Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Value Honour<span class="jp">役牌</span></span><span class="ds">A triplet/quad of dragons, your seat wind, or the round wind. Each one scores; a double wind scores twice.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Little Dragons<span class="jp">小三元</span></span><span class="ds">Two dragon triplets plus a pair of the third; the triplets also score as value honours.</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">All Honours<span class="jp">字一色</span></span><span class="ds">Only winds and dragons.</span><span class="pill max">YKM</span></div>
+      <div class="y"><span class="nm">Little Winds<span class="jp">小四喜</span></span><span class="ds">Three wind triplets plus a pair of the fourth wind.</span><span class="pill max">YKM</span></div>
+      <div class="y"><span class="nm">Big Dragons<span class="jp">大三元</span></span><span class="ds">Triplets/quads of all three dragons. May trigger liability.</span><span class="pill max">YKM</span></div>
+      <div class="y"><span class="nm">Big Winds<span class="jp">大四喜</span></span><span class="ds">Triplets/quads of all four winds. May trigger liability.</span><span class="pill max">YKM</span></div>
+    </div>
+    <h3>Sequence Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Pinfu<span class="jp">平和</span></span><span class="ds">Four sequences plus a valueless pair, won on a two-sided wait. Zero fu by design. Closed hands only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Twin Sequences<span class="jp">一盃口</span></span><span class="ds">Two identical sequences: same numbers, same suit. Closed hands only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Double Twin Sequences<span class="jp">二盃口</span></span><span class="ds">Two independent pairs of twin sequences. Closed hands only.</span><span class="pill f3">3</span></div>
+      <div class="y"><span class="nm">Mixed Sequences &#8595;<span class="jp">三色同順</span></span><span class="ds">The same sequence in all three suits. (1 han open.)</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Full Straight &#8595;<span class="jp">一気通貫</span></span><span class="ds">1-2-3, 4-5-6, 7-8-9 sequences in one suit. (1 han open.)</span><span class="pill f2">2</span></div>
+    </div>
+    <h3>Triplet Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">All Triplets<span class="jp">対々和</span></span><span class="ds">Four triplets/quads and a pair; no sequences.</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Mixed Triplets<span class="jp">三色同刻</span></span><span class="ds">The same-numbered triplet in all three suits.</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Three Concealed Triplets<span class="jp">三暗刻</span></span><span class="ds">Three triplets/quads formed without claiming.</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Three Quads<span class="jp">三槓子</span></span><span class="ds">Three kans in one hand.</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Four Concealed Triplets<span class="jp">四暗刻</span></span><span class="ds">Four concealed triplets/quads. Closed hands only.</span><span class="pill max">YKM</span></div>
+      <div class="y"><span class="nm">Four Quads<span class="jp">四槓子</span></span><span class="ds">Four kans. May trigger liability payment.</span><span class="pill max">YKM</span></div>
+    </div>
+    <h3>Terminal &amp; Honor Triplets</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Common Terminals<span class="jp">混老頭</span></span><span class="ds">Only terminals and honours.</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Perfect Terminals<span class="jp">清老頭</span></span><span class="ds">Only terminals (1s and 9s), no honours.</span><span class="pill max">YKM</span></div>
+    </div>
+    <h3>Suit Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Common Ends &#8595;<span class="jp">混全帯幺</span></span><span class="ds">Every set and the pair contains a terminal or honour; at least one sequence and one honour. (1 han open.)</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Perfect Ends &#8595;<span class="jp">純全帯幺</span></span><span class="ds">Every set and the pair contains a terminal, no honours; at least one sequence. (2 han open.)</span><span class="pill f3">3</span></div>
+      <div class="y"><span class="nm">Common (Half) Flush &#8595;<span class="jp">混一色</span></span><span class="ds">One suit plus honours only. (2 han open.)</span><span class="pill f3">3</span></div>
+      <div class="y"><span class="nm">Perfect (Full) Flush &#8595;<span class="jp">清一色</span></span><span class="ds">A single suit, no honours at all. (5 han open.)</span><span class="pill f6">6</span></div>
+      <div class="y"><span class="nm">All Green<span class="jp">緑一色</span></span><span class="ds">Only bamboo 2, 3, 4, 6, 8 and the Green Dragon.</span><span class="pill max">YKM</span></div>
+      <div class="y"><span class="nm">Nine Gates<span class="jp">九蓮宝燈</span></span><span class="ds">1-1-1-2-3-4-5-6-7-8-9-9-9 in one suit, plus any tile of it. Closed hands only.</span><span class="pill max">YKM</span></div>
+    </div>
+    <h3>Number Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">All Simples<span class="jp">断幺</span></span><span class="ds">Only 2&#8211;8 suit tiles; no terminals or honours.</span><span class="pill f1">1</span></div>
+    </div>
+    <h3>Special Hands</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Seven Pairs<span class="jp">七対子</span></span><span class="ds">Seven different pairs. Always 25 fu. Closed hands only.</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Thirteen Orphans<span class="jp">国士無双</span></span><span class="ds">One of each terminal and honour, plus a duplicate of any. Closed hands only.</span><span class="pill max">YKM</span></div>
+    </div>
+    <h3>Win Manner &amp; Timing</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Fully Concealed Hand<span class="jp">門前清自摸和</span></span><span class="ds">Self-draw win on a fully concealed hand. Closed hands only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Last Tile Draw / Claim<span class="jp">海底&nbsp;/&nbsp;河底</span></span><span class="ds">Self-draw on the wall's last tile, or ron on the very last discard.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">After a Quad<span class="jp">嶺上開花</span></span><span class="ds">Won on the replacement tile drawn after your own kan.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Robbing a Quad<span class="jp">搶槓</span></span><span class="ds">Ron on the tile an opponent uses to promote a quad.</span><span class="pill f1">1</span></div>
+    </div>
+    <h3>Riichi-Specific Declarations</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Riichi<span class="jp">立直</span></span><span class="ds">Declared riichi and won. Closed hands only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Ippatsu<span class="jp">一発</span></span><span class="ds">Won within one go-around of declaring riichi, no calls in between. Closed hands only.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Double Riichi<span class="jp">ダブル立直</span></span><span class="ds">Riichi declared on your very first discard, no calls before it. Closed hands only.</span><span class="pill f2">2</span></div>
+    </div>
+    <h3>First Round Wins <span style="font-family:'Spline Sans Mono',monospace; font-size:10.5px; color:var(--ink-soft); text-transform:none; letter-spacing:0;">(役満 unless noted): base 8,000 each</span></h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Blessing of Heaven<span class="jp">天和</span></span><span class="ds">East wins by self-draw on the opening deal. Closed hands only.</span><span class="pill max">YKM</span></div>
+      <div class="y"><span class="nm">Blessing of Earth<span class="jp">地和</span></span><span class="ds">A non-dealer wins by self-draw on their first draw. Closed hands only.</span><span class="pill max">YKM</span></div>
+      <div class="y"><span class="nm">Blessing of Man<span class="jp">人和</span></span><span class="ds">Ron before your first draw. Worth mangan, not a yakuman; not cumulative with anything else.</span><span class="pill f5">5</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 THE FULL GAME -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">10 &#183; The Full Game</div>
+    <h2>Rounds, ranking, and the finish</h2>
+    <div class="rows">
+      <div class="r"><b>Hanchan</b><span>East round plus South round, four hands or more each (repeats add hands). A round ends when the original East player returns to the East seat. WRC plays no West or North round.</span></div>
+      <div class="r"><b>Dealer repeat</b><span>East stays on by winning, or by being tenpai at an exhaustive draw (tenpai renchan); each repeat adds a honba. Otherwise the South player becomes East, everyone shifts one seat counterclockwise, and honba reset.</span></div>
+    </div>
+    <div class="note green"><b>Tonpuusen &#8211; the short game</b> Many casual and online tables play a tonpuusen (East round only) for a quicker session. WRC's competitive standard is the full East + South hanchan.</div>
+    <h3>Exhaustive draw</h3>
+    <p>If the live wall runs out with no winner, players reveal whether they are tenpai (ready) or noten, declaring in turn from East. The noten side collectively pays the tenpai side:</p>
+    <div class="rows">
+      <div class="r"><b>1 noten player</b><span>Pays 3,000 &#8211; each of the three tenpai players collects 1,000.</span></div>
+      <div class="r"><b>2 noten players</b><span>Each pays 1,500 &#8211; each of the two tenpai players collects 1,500.</span></div>
+      <div class="r"><b>3 noten players</b><span>Each pays 1,000 &#8211; the lone tenpai player collects all 3,000.</span></div>
+      <div class="r"><b>0 or 4 noten</b><span>No payment either way.</span></div>
+    </div>
+    <p class="muted">Riichi deposits stay on the table for the next winner. A tenpai player may choose to declare noten and hide their hand &#8211; except after declaring riichi, which forces a tenpai reveal.</p>
+    <h3>Session end</h3>
+    <div class="rows">
+      <div class="r"><b>When it ends</b><span>The hanchan ends when the South round's final hand resolves, or when a time limit is reached.</span></div>
+      <div class="r"><b>No agari-yame</b><span>East cannot stop the game by winning the last hand while in the lead. Under a time limit, when the gong sounds, players finish the current hand and play one more (or two, if a hand had just ended).</span></div>
+      <div class="r"><b>Aborts</b><span>None under WRC: no nine-terminals, four-winds, or four-kong aborts. No fifth kong is allowed. No nagashi mangan. No bankruptcy: play continues below zero.</span></div>
+    </div>
+    <h3>Determining the winner</h3>
+    <p>Players rank by final points, adjusted by uma placement bonuses (+15,000 / +5,000 / &#8722;5,000 / &#8722;15,000, split on ties). The break-even point is 30,000, with no oka. Across a tournament, the player with the highest sum of hanchan scores wins; recommended tiebreakers are most first places, then fewest fourth places, then highest single hanchan.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq-band" id="faq">
+  <div class="faq-head">
+    <div class="band-kicker" style="color:var(--pin);">Frequently Asked</div>
+    <h2>Questions players actually ask</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Can pinfu's pair be an honor tile?</summary>
+      <p>Yes, but only a guest wind &#8211; one that's neither your seat wind nor the round wind. Dragons and valued winds are never allowed, because those pairs already carry their own yaku value on their own, and pinfu specifically requires a &#8220;valueless&#8221; pair. If your pair is a dragon or a valued wind, the hand doesn't qualify for pinfu (though the pair might still score its own separate yaku).</p>
+    </details>
+    <details class="faq-item">
+      <summary>I called chi to complete one of my sequences &#8211; does my hand still count as pinfu?</summary>
+      <p>No. Pinfu requires the <i>entire</i> hand to be fully concealed, not just the pair or the wait. Calling chi still leaves every set as a sequence, so the shape looks right, but any call &#8211; chi included &#8211; breaks the closed status pinfu depends on. It's not that chi specifically is banned; it's that pinfu is really &#8220;all sequences + closed,&#8221; and chi ends &#8220;closed.&#8221;</p>
+    </details>
+    <details class="faq-item">
+      <summary>If two players can both ron the same discard, do they both win?</summary>
+      <p>No &#8211; only one. The win goes to whichever eligible player sits nearest counterclockwise after the discarder (the &#8220;head-bump&#8221;); how fast anyone calls doesn't matter. There's only ever one winner per hand.</p>
+    </details>
+    <details class="faq-item">
+      <summary>After calling a tile to complete a sequence, can I discard the tile from the other end of that same run?</summary>
+      <p>No. This is called swap-calling (kuikae), and it's forbidden two ways: you can't claim a tile and immediately discard that exact same tile back, and you can't claim a tile to complete a sequence and then discard the tile from the other end of that same run. For example, calling a 1-circle to meld 1-2-3 circle and then discarding a 4-circle right after isn't allowed &#8211; it's functionally the same swap.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I rob a concealed kong (ankan) the way I can rob an open one?</summary>
+      <p>No. Robbing the kong (chankan) only applies to a kong made by adding a tile to an already-exposed pung &#8211; that's the one moment where the completing tile is out in the open before it's folded into the meld. A concealed kong is placed all at once, straight from your hand, so there's no equivalent moment to rob. Declaring an ankan is always safe from chankan.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does this ruleset use red fives (aka dora)?</summary>
+      <p>Not by default &#8211; the WRC 2025 tournament ruleset this book follows leaves them out entirely. If your table wants them, it's a common house addition worth +1 han per red 5 you hold, but it isn't part of the standard ruleset taught in this chapter.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does the dealer keep their seat after winning, or does it always rotate?</summary>
+      <p>The dealer stays if East wins, with a continuance counter (honba) added. It's not a fixed rule regardless of outcome, though &#8211; on a draw it depends on East's own status: if East is tenpai, the deal repeats and a honba is added; if East is noten, the deal rotates like a loss and all honba reset.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens if the hand ends in a draw?</summary>
+      <p>If the live wall runs out with no winner, every player reveals whether they're tenpai or noten. The noten side collectively pays 3,000 points to the tenpai side, split evenly across however many players are on each side &#8211; so a lone tenpai player collects the full 3,000, while three tenpai players each collect 1,000 from a single noten player, and so on. Whether the dealer stays afterward depends on East's own tenpai status (see above).</p>
+    </details>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can pinfu's pair be an honor tile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but only a guest wind - one that's neither your seat wind nor the round wind. Dragons and valued winds are never allowed, because those pairs already carry their own yaku value on their own, and pinfu specifically requires a \"valueless\" pair. If your pair is a dragon or a valued wind, the hand doesn't qualify for pinfu (though the pair might still score its own separate yaku)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I called chi to complete one of my sequences - does my hand still count as pinfu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Pinfu requires the entire hand to be fully concealed, not just the pair or the wait. Calling chi still leaves every set as a sequence, so the shape looks right, but any call - chi included - breaks the closed status pinfu depends on. It's not that chi specifically is banned; it's that pinfu is really \"all sequences + closed,\" and chi ends \"closed.\""
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If two players can both ron the same discard, do they both win?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - only one. The win goes to whichever eligible player sits nearest counterclockwise after the discarder (the \"head-bump\"); how fast anyone calls doesn't matter. There's only ever one winner per hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "After calling a tile to complete a sequence, can I discard the tile from the other end of that same run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This is called swap-calling (kuikae), and it's forbidden two ways: you can't claim a tile and immediately discard that exact same tile back, and you can't claim a tile to complete a sequence and then discard the tile from the other end of that same run. For example, calling a 1-circle to meld 1-2-3 circle and then discarding a 4-circle right after isn't allowed - it's functionally the same swap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rob a concealed kong (ankan) the way I can rob an open one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Robbing the kong (chankan) only applies to a kong made by adding a tile to an already-exposed pung - that's the one moment where the completing tile is out in the open before it's folded into the meld. A concealed kong is placed all at once, straight from your hand, so there's no equivalent moment to rob. Declaring an ankan is always safe from chankan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this ruleset use red fives (aka dora)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by default - the WRC 2025 tournament ruleset this book follows leaves them out entirely. If your table wants them, it's a common house addition worth +1 han per red 5 you hold, but it isn't part of the standard ruleset taught in this chapter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the dealer keep their seat after winning, or does it always rotate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The dealer stays if East wins, with a continuance counter (honba) added. It's not a fixed rule regardless of outcome, though - on a draw it depends on East's own status: if East is tenpai, the deal repeats and a honba is added; if East is noten, the deal rotates like a loss and all honba reset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the hand ends in a draw?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the live wall runs out with no winner, every player reveals whether they're tenpai or noten. The noten side collectively pays 3,000 points to the tenpai side, split evenly across however many players are on each side - so a lone tenpai player collects the full 3,000, while three tenpai players each collect 1,000 from a single noten player, and so on. Whether the dealer stays afterward depends on East's own tenpai status (see above)."
+      }
+    }
+  ]
+}
+</script>
+
+<section class="srcband">
+  <p>This is the full chapter version, built from the World Riichi Championship (WRC) 2025 competition rules.</p>
+</section>
+
+<section class="fbband">
+  <div class="fb-inner">
+    <h3>Spot something off?</h3>
+    <p class="fb-sub">Played it differently at your table, or think there's a more common way to run a rule? Let us know &#8211; genuinely appreciated, and repeated feedback can shape a revision.</p>
+    <form name="feedback-riichi-full" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="feedback-riichi-full" />
+      <p class="fb-hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <label for="fb-name-riichi-full">Name</label>
+      <input id="fb-name-riichi-full" type="text" name="name" placeholder="Your name" required />
+      <label for="fb-variant-riichi-full">Variant</label>
+      <input id="fb-variant-riichi-full" type="text" name="variant" value="Japanese Riichi (full chapter)" readonly />
+      <label for="fb-comments-riichi-full">Your feedback</label>
+      <textarea id="fb-comments-riichi-full" name="comments" placeholder="What did we get wrong, or what would you play differently?" required></textarea>
+      <button type="submit">Send feedback</button>
+    </form>
+  </div>
+</section>
+
+<section class="crosslink">
+  <p>Eight more traditions are waiting.</p>
+  <a href="index.html#variants">Explore the Variants</a>
+  <a href="book.html">Preorder the Book</a>
+</section>
+
+<footer>
+  <div class="ftop">
+    <div class="fmark">THE MAHJONG ARCHIVE</div>
+    <ul class="flinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fundamentals.html">Fundamentals</a></li>
+      <li><a href="book.html">Book</a></li>
+      <li><a href="tiles.html">Tiles</a></li>
+      <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+  <p>JAPANESE RIICHI &#183; FULL CHAPTER</p>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){ mobileMenu.classList.toggle('open'); });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>

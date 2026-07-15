@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TWBF6D3Q');</script>
+<!-- End Google Tag Manager -->
+
+<!--
+  ============================================================
+  THE MAHJONG ARCHIVE - VARIANT PAGE TEMPLATE (Academy style)
+  ============================================================
+  To create a new variant page from this file, change:
+    1. <title> text
+    2. The VARIANT THEME block in :root  (two hex values + nothing else)
+    3. .hero ghost kanji + kicker + h1 + sub + chips
+    4. The "on" class in the nav dropdown (marks the current variant)
+    5. Content inside each numbered section (structure stays identical)
+  Section order (fixed for all nine variants):
+    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
+    05 Setup - 06 The turn & the calls - 07 Scoring
+    08 Fan/yaku catalog - 09 The full game
+  Components available anywhere:
+    .snap (key/value grid) - .rail (numbered quick-start)
+    .rows/.r (definition rows) - .codebar (felt formula strip)
+    .note.red / .note.green (tinted callouts, no side stripes)
+    .cat/.y + .pill (catalog rows with value pills)
+  ============================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Play MCR Mahjong | The Mahjong Archive</title>
+<meta name="description" content="Learn MCR (Mahjong Competition Rules): the official 2021 ruleset with all 81 scoring patterns, an 8-point minimum, and full setup instructions.">
+<link rel="canonical" href="https://mahjongarchive.com/variant-mcr.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Play MCR Mahjong | The Mahjong Archive">
+<meta property="og:description" content="Learn MCR (Mahjong Competition Rules): the official 2021 ruleset with all 81 scoring patterns, an 8-point minimum, and full setup instructions.">
+<meta property="og:url" content="https://mahjongarchive.com/variant-mcr.html">
+<meta property="og:site_name" content="The Mahjong Archive">
+<meta property="og:image" content="https://mahjongarchive.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Play MCR Mahjong | The Mahjong Archive">
+<meta name="twitter:description" content="Learn MCR (Mahjong Competition Rules): the official 2021 ruleset with all 81 scoring patterns, an 8-point minimum, and full setup instructions.">
+<meta name="twitter:image" content="https://mahjongarchive.com/og-image.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --felt:#0c3b2e; --felt-deep:#082a21; --ivory:#efe7d4; --paper:#fcf9f1;
+    --ink:#1d1a15; --ink-soft:#5b554a; --cream:#f3ecdb; --cream-soft:#d8c79b; --cream-kicker:#cbb98a;
+    --hatsu:#1f7a4d; --pin:#1f5c8c; --gold:#bd8e2a; --chun:#c0341f;
+    --line:rgba(29,26,21,0.14); --line-strong:rgba(29,26,21,0.28);
+    /* ============ VARIANT THEME (change these two) ============ */
+    --vp:#680002;   /* primary: MCR dark maroon */
+    --va:#D5C95B;   /* accent:  MCR tan-gold */
+    /* ========================================================== */
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
+
+  /* ---- NAV (shared with site) ---- */
+  nav{ position:absolute; top:0; left:0; right:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:26px 46px; }
+  .wordmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--cream); letter-spacing:0.02em; }
+  .wordmark a{ color:var(--cream); text-decoration:none; }
+  .nav-links{ display:flex; gap:28px; list-style:none; align-items:center; }
+  .nav-links a{ color:var(--cream-kicker); text-decoration:none; font-size:11.5px; letter-spacing:0.05em; text-transform:uppercase; }
+  .nav-cta{ background:var(--gold); color:var(--felt-deep) !important; padding:9px 18px; border-radius:3px;
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px !important; }
+  .nav-links li{ position:relative; }
+  .drop{ position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%); background:var(--paper);
+    border-radius:10px; padding:8px; min-width:220px; box-shadow:0 26px 44px -18px rgba(0,0,0,0.5);
+    opacity:0; visibility:hidden; transition:opacity 0.18s; z-index:40; }
+  .drop::before{ content:""; position:absolute; top:-10px; left:0; right:0; height:10px; }
+  .has-drop:hover .drop, .has-drop:focus-within .drop{ opacity:1; visibility:visible; }
+  .drop a{ display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:6px; color:var(--ink);
+    font-family:"Bricolage Grotesque"; font-weight:600; font-size:12.5px; text-transform:none; letter-spacing:0.01em; }
+  .drop a:hover{ background:rgba(12,59,46,0.06); }
+  .drop a.on{ background:rgba(12,59,46,0.08); }
+  .drop .dk{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; width:18px; text-align:center; flex-shrink:0; }
+  .nav-toggle{ display:none; background:none; border:1px solid rgba(243,236,219,0.35); color:var(--cream);
+    font-size:17px; line-height:1; padding:7px 12px; border-radius:6px; cursor:pointer; }
+  .mobile-menu{ display:none; position:absolute; top:74px; left:14px; right:14px; z-index:60; background:var(--paper);
+    border-radius:12px; padding:12px; box-shadow:0 30px 54px -20px rgba(0,0,0,0.55); }
+  .mobile-menu.open{ display:block; }
+  .mm-group summary{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; color:var(--ink);
+    cursor:pointer; padding:10px 8px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  .mm-group summary::-webkit-details-marker{ display:none; }
+  .mm-group summary::after{ content:"\25BE"; color:var(--ink-soft); }
+  .mm-group[open] summary::after{ content:"\25B4"; }
+  .mm-list{ display:grid; grid-template-columns:1fr 1fr; gap:2px; padding:2px 0 10px; }
+  .mm-list a{ display:flex; gap:9px; align-items:center; padding:9px 8px; border-radius:6px; text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:600; font-size:12px; }
+  .mm-list .dk{ font-weight:800; font-size:14px; width:16px; text-align:center; flex-shrink:0; }
+  .mm-link{ display:block; padding:12px 8px; border-top:1px solid rgba(29,26,21,0.1); text-decoration:none;
+    color:var(--ink); font-family:"Bricolage Grotesque"; font-weight:800; font-size:13.5px; }
+  .mm-cta{ display:block; margin-top:10px; text-align:center; background:var(--gold); color:var(--felt-deep);
+    font-family:"Bricolage Grotesque"; font-weight:800; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.03em; padding:13px; border-radius:6px; text-decoration:none; }
+
+  /* ---- HERO ---- */
+  .hero{
+    position:relative; overflow:hidden; text-align:center; padding:150px 24px 84px;
+    background:
+      radial-gradient(ellipse 900px 520px at 50% 0%, color-mix(in srgb, var(--vp) 34%, transparent), transparent 62%),
+      radial-gradient(circle at 50% 70%, var(--felt) 0%, var(--felt-deep) 82%);
+  }
+  .hero .ghost{
+    position:absolute; top:-30px; right:-10px; font-family:"Bricolage Grotesque"; font-weight:800;
+    font-size:min(30vw,300px); color:rgba(243,236,219,0.06); line-height:1; pointer-events:none; user-select:none;
+  }
+  .hero .kicker{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:11.5px; letter-spacing:0.3em;
+    text-transform:uppercase; color:var(--cream-kicker); margin-bottom:18px; position:relative; }
+  .hero h1{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(38px,6.4vw,72px); color:var(--cream);
+    line-height:1; letter-spacing:-0.015em; position:relative; }
+  .hero .sub{ margin-top:14px; font-family:"Bricolage Grotesque"; font-weight:600; font-size:clamp(13px,1.8vw,17px);
+    color:var(--cream-soft); position:relative; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:28px; position:relative; }
+  .chip{ font-family:"Spline Sans Mono", monospace; font-size:11.5px; background:rgba(243,236,219,0.12);
+    color:var(--cream-soft); border-radius:100px; padding:7px 14px; }
+  .chip b{ color:var(--cream); font-weight:600; }
+
+  /* ---- SECTION BANDS ---- */
+  .band{ padding:74px 46px; }
+  .on-paper{ background:var(--paper); }
+  .on-ivory{ background:var(--ivory); }
+  .band-inner{ max-width:880px; margin:0 auto; }
+  .sect-kicker{ font-family:"Spline Sans Mono", monospace; font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--vp); margin-bottom:12px; }
+  .band h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; margin-bottom:22px; }
+  .band h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:15px; margin:22px 0 10px;
+    padding-bottom:6px; border-bottom:2px solid var(--va); display:inline-block; }
+  .band p{ font-size:13.5px; line-height:1.65; color:var(--ink-soft); margin-bottom:12px; }
+  .band p b{ color:var(--ink); }
+
+  /* ---- SNAPSHOT ---- */
+  .snap{ display:grid; grid-template-columns:150px 1fr; border-top:1px solid var(--line-strong); }
+  .snap>div{ padding:11px 10px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.5; }
+  .snap>div:nth-child(odd){ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; color:var(--vp); padding-top:13px; }
+
+  /* ---- PLAY NOW RAIL ---- */
+  .rail{ background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:22px 26px; }
+  .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
+    text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
+  .rail ol{ list-style:none; counter-reset:pn; }
+  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li b{ color:var(--ink); }
+  .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
+    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+
+  /* ---- DEFINITION ROWS ---- */
+  .rows{ border-top:1px solid var(--line-strong); }
+  .rows .r{ display:grid; grid-template-columns:178px 1fr; gap:12px; padding:10px 4px; border-bottom:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rows .r b{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .rows .r span b{ font-family:"Inter"; font-weight:600; }
+
+  /* ---- CODEBAR ---- */
+  .codebar{ background:var(--felt); color:var(--cream-soft); font-family:"Spline Sans Mono", monospace;
+    font-size:11.5px; border-radius:8px; padding:11px 14px; text-align:center; margin:16px 0; }
+  .codebar b{ color:#fff; font-weight:600; }
+
+  /* ---- DIAGRAM (ported from chapter source) ---- */
+  .diagram{ background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; margin:14px 0; text-align:center; }
+  .diagram svg{ max-width:100%; height:auto; }
+  .diagram .cap{ font-size:12px; color:var(--ink-soft); margin-top:10px; text-align:left; line-height:1.5; }
+  .diagram .cap b{ color:var(--ink); }
+
+  /* ---- TILE FACES (ported from chapter source) ---- */
+  .tile{ display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:30px; padding:0 5px; border-radius:5px;
+    background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
+    font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
+  .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
+  .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
+  .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
+  .tile.aka{ color:var(--chun); background:linear-gradient(#fff,#fbe4df); border-color:var(--chun); }
+  .tile.flw{ color:var(--gold); }
+  .tile.side{ transform:rotate(-90deg); margin:0 7px; }
+  .tile.stacked{ flex-direction:column; gap:0; min-width:28px; height:36px; padding:3px 4px; }
+  .tile.stacked .rk{ font-family:"Spline Sans Mono",monospace; font-weight:700; font-size:13px; line-height:1; }
+  .tile.stacked .sym{ font-size:11px; line-height:1; margin-top:1px; display:flex; align-items:center; justify-content:center; height:12px; }
+  .tile.man.stacked .sym{ font-size:10px; }
+  .tile.bam.stacked .sym{ letter-spacing:-1.5px; }
+  .tile.bam.stacked .sym .bar{ display:block; width:3px; height:11px; background:var(--hatsu); border-radius:1.5px; }
+  .tile, .tile.cjk{ min-width:28px; height:36px; }
+  .tile.cjk{ display:inline-flex; align-items:center; justify-content:center; }
+  .suitrow{ display:flex; align-items:center; gap:14px; margin:8px 0; padding:8px 10px; background:var(--paper); border:1px solid var(--line); border-radius:10px; }
+  .suitlabel{ flex:none; width:104px; font-size:12px; line-height:1.3; color:var(--ink); }
+  .suitlabel b{ font-family:"Bricolage Grotesque"; font-size:13px; }
+  .suitlabel .cjk{ font-size:14px; }
+  .suitstrip{ display:flex; flex-wrap:wrap; gap:4px; }
+  .tilegrid{ display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .tcell{ background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 6px 6px; text-align:center; width:78px; }
+  .tcell .tile{ display:flex; margin:0 auto 4px; }
+  .tcell .lbl{ font-size:9.5px; color:var(--ink-soft); line-height:1.2; }
+  .suitblock{ display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+  @media (max-width:560px){ .suitrow{ flex-direction:column; align-items:flex-start; gap:6px; } .suitlabel{ width:auto; } }
+
+  /* ---- NOTES (tinted cards, no side stripes) ---- */
+  .note{ border-radius:8px; padding:12px 15px; font-size:12.5px; line-height:1.55; margin:12px 0; color:var(--ink-soft); }
+  .note.example{ background:rgba(0,0,0,0.03); border:1px solid var(--line); padding:16px 18px; }
+  .note.example .ex-label{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--vp); font-weight:700; display:block; margin-bottom:8px; }
+  .note.example .ex-hand{ font-family:"Spline Sans Mono", monospace; font-size:15px; letter-spacing:0.02em; color:var(--ink); line-height:1.9; }
+  .note.example .ex-hand .grp{ display:inline-block; padding:2px 7px; margin:2px 3px 2px 0; border-radius:5px; background:var(--paper, #fff); border:1px solid var(--line-strong); }
+  .note.example .ex-note{ margin-top:10px; font-size:12.5px; color:var(--ink-soft); font-family:"Inter",sans-serif; letter-spacing:0; }
+  .note b:first-child{ display:block; font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+    letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+  .note.red{ background:rgba(192,52,31,0.07); }
+  .note.red b:first-child{ color:var(--chun); }
+  .note.green{ background:rgba(31,122,77,0.08); }
+  .note.green b:first-child{ color:var(--hatsu); }
+
+  /* ---- CATALOG + PILLS ---- */
+  .legend{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-bottom:10px; letter-spacing:0.02em; }
+  .cat{ border-top:1px solid var(--line-strong); }
+  .cat .y{ display:grid; grid-template-columns:212px 1fr 52px; gap:10px; align-items:start; padding:9px 4px;
+    border-bottom:1px solid var(--line); font-size:12.5px; line-height:1.5; color:var(--ink-soft); }
+  .cat .y .nm{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--ink); }
+  .cat .y .nm .jp{ font-weight:600; color:var(--ink-soft); font-size:11px; margin-left:5px; }
+  .pill{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; letter-spacing:0.02em;
+    color:#fff; border-radius:6px; padding:5px 0; text-align:center; }
+  .pill.f1{ background:var(--hatsu); } .pill.f2{ background:var(--pin); } .pill.f3{ background:var(--gold); }
+  .pill.f4{ background:#7a4d1f; } .pill.f5{ background:var(--ink); } .pill.f8{ background:#3d2a52; } .pill.max{ background:var(--chun); }
+
+  .rule{ font-family:"Spline Sans Mono", monospace; font-size:10px; letter-spacing:0.05em; color:var(--gold); vertical-align:1px; }
+  .src{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; color:var(--ink-soft); margin-top:16px; line-height:1.6; }
+
+  /* ---- CROSSLINK + FOOTER ---- */
+  .crosslink{ background:var(--ivory); padding:56px 46px; text-align:center; border-top:1px solid var(--line); }
+  .crosslink p{ font-family:"Bricolage Grotesque"; font-weight:600; font-size:17px; margin-bottom:12px; color:var(--ink); }
+  .crosslink a{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.03em;
+    text-transform:uppercase; color:var(--hatsu); text-decoration:none; margin:0 14px; }
+
+  .srcband{ background:var(--paper); padding:34px 46px; border-top:1px solid var(--line); text-align:center; }
+  .srcband p{ font-family:"Spline Sans Mono", monospace; font-size:12px; color:var(--ink-soft); letter-spacing:0.01em; max-width:640px; margin:0 auto; line-height:1.6; }
+
+  .fbband{ background:var(--felt); padding:52px 46px; }
+  .fbband .fb-inner{ max-width:520px; margin:0 auto; }
+  .fbband h3{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:20px; color:var(--cream); text-align:center; margin:0 0 6px; }
+  .fbband .fb-sub{ font-family:"Inter",sans-serif; font-size:13px; color:var(--cream-soft); text-align:center; margin:0 0 26px; opacity:0.85; }
+  .fbband label{ display:block; font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--cream-kicker); margin:16px 0 6px; }
+  .fbband input, .fbband textarea{ width:100%; box-sizing:border-box; padding:10px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.06); color:var(--cream); font-family:"Inter",sans-serif; font-size:14px; }
+  .fbband input:focus, .fbband textarea:focus{ outline:none; border-color:var(--cream-soft); }
+  .fbband input[readonly]{ opacity:0.65; }
+  .fbband textarea{ min-height:110px; resize:vertical; }
+  .fbband button{ margin-top:20px; width:100%; padding:12px; border-radius:6px; border:none; background:var(--hatsu); color:#fff; font-family:"Bricolage Grotesque"; font-weight:800; font-size:14px; letter-spacing:0.02em; cursor:pointer; }
+  .fbband button:hover{ opacity:0.92; }
+  .fbband .fb-hp{ position:absolute; left:-9999px; top:-9999px; }
+  footer{ background:var(--felt-deep); padding:34px 46px; }
+  .ftop{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-bottom:18px; margin-bottom:14px; border-bottom:1px solid rgba(243,236,219,0.12); }
+  .flinks{ display:flex; gap:22px; flex-wrap:wrap; list-style:none; }
+  .flinks a{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--cream-kicker); text-decoration:none; }
+  .flinks a:hover{ color:var(--cream); }
+  footer .fmark{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:12.5px; color:var(--cream); }
+  footer p{ font-family:"Spline Sans Mono", monospace; font-size:10px; color:var(--cream-kicker); letter-spacing:0.06em; }
+  /* ---- FAQ ---- */
+  .faq-band{ background:var(--paper); padding:100px 46px; }
+  .faq-head{ max-width:760px; margin:0 auto 40px; text-align:center; }
+  .faq-head h2{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:clamp(23px,3vw,32px);
+    letter-spacing:-0.01em; line-height:1.12; }
+  .faq-list{ max-width:820px; margin:0 auto; border-top:1px solid rgba(29,26,21,0.15); }
+  .faq-item{ border-bottom:1px solid rgba(29,26,21,0.15); }
+  .faq-item summary{ list-style:none; cursor:pointer; padding:22px 4px; display:flex; justify-content:space-between;
+    align-items:center; gap:16px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:15.5px; color:var(--ink); }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{ content:"\002B"; font-size:22px; color:var(--ink-soft); flex-shrink:0; font-weight:400; }
+  .faq-item[open] summary::after{ content:"\2212"; }
+  .faq-item p{ padding:0 4px 22px; font-size:13.5px; line-height:1.7; color:var(--ink-soft); max-width:720px; }
+
+
+  @media (max-width:860px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .band{ padding:56px 20px; }
+    .snap{ grid-template-columns:112px 1fr; }
+    .rows .r{ grid-template-columns:1fr; gap:3px; }
+    .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
+    .cat .y .nm{ grid-column:1; grid-row:1; }
+    .cat .y .ds{ grid-column:1; grid-row:2; }
+    .cat .y .pill{ grid-column:2; grid-row:1 / 3; align-self:center; min-width:40px; }
+    .hero{ padding:130px 18px 64px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mahjongarchive.com/#organization",
+      "name": "The Mahjong Archive",
+      "url": "https://mahjongarchive.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://mahjongarchive.com/og-image.png"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://mahjongarchive.com/variant-mcr.html#article",
+      "headline": "How to Play MCR Mahjong",
+      "description": "Learn MCR (Mahjong Competition Rules): the official 2021 ruleset with all 81 scoring patterns, an 8-point minimum, and full setup instructions.",
+      "url": "https://mahjongarchive.com/variant-mcr.html",
+      "mainEntityOfPage": "https://mahjongarchive.com/variant-mcr.html",
+      "datePublished": "2026-07-15",
+      "dateModified": "2026-07-15",
+      "author": {
+        "@type": "Organization",
+        "name": "The Mahjong Archive Editorial Team"
+      },
+      "publisher": {
+        "@id": "https://mahjongarchive.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mahjongarchive.com/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MCR",
+          "item": "https://mahjongarchive.com/variant-mcr.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TWBF6D3Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<nav>
+  <div class="wordmark"><a href="index.html">THE MAHJONG ARCHIVE</a></div>
+  <ul class="nav-links">
+    <li class="has-drop">
+      <a href="index.html#variants">Variants &#9662;</a>
+      <div class="drop">
+        <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Japanese Riichi</a>
+        <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Japanese Sanma</a>
+        <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+        <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+        <a class="on" href="#"><span class="dk" style="color:#680002;">标</span>MCR / Official</a>
+        <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+        <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+        <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+        <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+      </div>
+    </li>
+    <li><a href="fundamentals.html">Fundamentals</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="tiles.html">Tiles</a></li>
+    <li><a href="book.html" class="nav-cta">Preorder the Book</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">&#9776;</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <details class="mm-group" open>
+    <summary>Variants</summary>
+    <div class="mm-list">
+      <a href="variant-riichi.html"><span class="dk" style="color:#1E110D;">立</span>Riichi</a>
+      <a href="variant-sanma.html"><span class="dk" style="color:#004EEF;">三</span>Sanma</a>
+      <a href="variant-hongkong.html"><span class="dk" style="color:#E02B20;">港</span>Hong Kong</a>
+      <a href="variant-taiwanese.html"><span class="dk" style="color:#00008F;">台</span>Taiwanese</a>
+      <a class="on" href="#"><span class="dk" style="color:#680002;">标</span>MCR</a>
+      <a href="variant-singaporean.html"><span class="dk" style="color:#C41E3A;">新</span>Singaporean</a>
+      <a href="variant-malaysian.html"><span class="dk" style="color:#1A4D8F;">马</span>Malaysian</a>
+      <a href="variant-vietnamese.html"><span class="dk" style="color:#F7A101;">越</span>Vietnamese</a>
+      <a href="variant-american.html"><span class="dk" style="color:#0A2F5E;">美</span>American</a>
+    </div>
+  </details>
+  <a class="mm-link" href="fundamentals.html">Fundamentals</a>
+  <a class="mm-link" href="book.html">Book</a>
+  <a class="mm-link" href="tiles.html">Tiles</a>
+  <a class="mm-cta" href="book.html">Preorder the Book</a>
+</div>
+
+<section class="hero">
+  <div class="ghost">标</div>
+  <div class="kicker">How to Setup and Play</div>
+  <h1>MCR / Chinese Official</h1>
+  <div class="sub">4 Players &#183; The 81-Pattern Catalogue &#183; The Governing-Body Ruleset</div>
+  <div class="chips">
+    <span class="chip"><b>4</b> players</span>
+    <span class="chip"><b>144</b> tiles</span>
+    <span class="chip"><b>13</b>-tile hand</span>
+    <span class="chip">win gate: <b>8 points</b></span>
+    <span class="chip">difficulty <b>5/5</b></span>
+  </div>
+</section>
+
+<!-- 01 SNAPSHOT -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">01 &#183; Snapshot</div>
+    <h2>The whole game at a glance</h2>
+    <div class="snap">
+      <div>Players</div><div>4 &#183; East / South / West / North &#183; play runs counterclockwise</div>
+      <div>Tiles</div><div>144: 108 suits + 16 winds + 12 dragons + 8 flowers &amp; seasons</div>
+      <div>Hand</div><div>13 tiles (dealer 14 before discarding) &#183; 4 sets + 1 pair</div>
+      <div>Win gate</div><div>At least 8 points from the scoring patterns. A structurally complete hand under 8 points cannot be declared.</div>
+      <div>Rounds</div><div>4 wind rounds (East / South / West / North) of 4 hands each &#8211; 16 hands total, fixed</div>
+      <div>Scoring</div><div>Running tournament score &#183; sum every pattern the hand qualifies for (1&#8211;88) &#183; add a fixed 8-point base</div>
+      <div>Signature</div><div>The 81-pattern catalogue and its 8-point floor: you don't just complete a hand, you engineer one worth enough to be legal, then stack every pattern it qualifies for under a strict no-double-count rule</div>
+    </div>
+    <p class="muted">Best for players who want the competitive, internationally standardized game and enjoy optimizing a hand against a large, exact scoring table.</p>
+  </div>
+</section>
+
+<!-- 02 PLAY NOW -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">02 &#183; Play Now</div>
+    <h2>The 60-second on-ramp</h2>
+    <div class="rail">
+      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <ol>
+        <li>Four players: East, South, West, North. Draw winds for seats; East is the dealer and goes first.</li>
+        <li>Use the full 144-tile set: three suits 1&#8211;9, the four winds, the three dragons, and the eight flowers and seasons.</li>
+        <li>Build a wall 18 stacks long, 2 high, on each of the four sides. Break it with two dice throws, then deal.</li>
+        <li>Deal so the dealer holds 14 tiles and everyone else holds 13. Reveal any flowers and seasons and draw replacements before play.</li>
+        <li>East &#8594; South &#8594; West &#8594; North: draw, then discard. Claim discards to chow (next player only), pung, or kong.</li>
+        <li>Win with four sets + a pair, but only if the hand is worth at least 8 points on the scoring table. The seats rotate every hand.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TILES -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">03 &#183; Tiles</div>
+    <h2>What's on the table</h2>
+    <p>MCR uses the complete base set: all three suits and all honours, plus the eight flower and season bonus tiles. Nothing is dropped and there are no wild tiles &#8211; every set is built from genuine matching or consecutive tiles.</p>
+    <div class="rows">
+      <div class="r"><b>Suits &#183; 108</b><span>Characters (萬), dots (筒), bamboo (索). 1&#8211;9, four copies each.</span></div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Characters</b><br><span class="cjk">萬</span> &#183; &#215;4 each</div>
+        <div class="suitstrip">
+          <span class="tile man stacked"><span class="rk">1</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">2</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">3</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">4</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">5</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">6</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">7</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">8</span><span class="cjk sym">萬</span></span>
+          <span class="tile man stacked"><span class="rk">9</span><span class="cjk sym">萬</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Dots</b><br><span class="cjk">筒</span> &#183; &#215;4 each</div>
+        <div class="suitstrip">
+          <span class="tile dot stacked"><span class="rk">1</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">2</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">4</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">6</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">7</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">8</span><span class="sym">&#9679;</span></span>
+          <span class="tile dot stacked"><span class="rk">9</span><span class="sym">&#9679;</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="suitblock">
+      <div class="suitrow">
+        <div class="suitlabel"><b>Bamboo</b><br><span class="cjk">索</span> &#183; &#215;4 each</div>
+        <div class="suitstrip">
+          <span class="tile bam stacked"><span class="rk">1</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">2</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">3</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">4</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">5</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">6</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">7</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">8</span><span class="sym"><span class="bar"></span></span></span>
+          <span class="tile bam stacked"><span class="rk">9</span><span class="sym"><span class="bar"></span></span></span>
+        </div>
+      </div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. A pung or kong of a dragon, your seat wind, or the round wind scores.</span></div>
+    </div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red Dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green Dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile wht">白</span><div class="lbl">White Dragon &#215;4</div></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Flowers &amp; seasons &#183; 8</b><span>Four flowers (梅蘭竹菊), four seasons (春夏秋冬). Never form sets: revealed and replaced the moment they're drawn, and each is worth one point at scoring.</span></div>
+    </div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile flw cjk">梅</span><div class="lbl">Plum (1)</div></div>
+      <div class="tcell"><span class="tile flw cjk">蘭</span><div class="lbl">Orchid (2)</div></div>
+      <div class="tcell"><span class="tile flw cjk">竹</span><div class="lbl">Bamboo (3)</div></div>
+      <div class="tcell"><span class="tile flw cjk">菊</span><div class="lbl">Chrys. (4)</div></div>
+      <div class="tcell"><span class="tile flw cjk">春</span><div class="lbl">Spring (1)</div></div>
+      <div class="tcell"><span class="tile flw cjk">夏</span><div class="lbl">Summer (2)</div></div>
+      <div class="tcell"><span class="tile flw cjk">秋</span><div class="lbl">Autumn (3)</div></div>
+      <div class="tcell"><span class="tile flw cjk">冬</span><div class="lbl">Winter (4)</div></div>
+    </div>
+    <div class="codebar">Total: <b>144 tiles</b> = 108 suits + 16 winds + 12 dragons + 8 flowers &amp; seasons</div>
+  </div>
+</section>
+
+<!-- 04 BUILDING A HAND -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">04 &#183; Building a Hand</div>
+    <h2>Sets, the pair, and the point floor</h2>
+    <div class="rows">
+      <div class="r"><b>Sequence (chow)</b><span>Three consecutive tiles, same suit. Claimable from a discard only by the next player in turn order.</span></div>
+      <div class="r"><b>Triplet (pung)</b><span>Three identical tiles. Any player may claim a discard to complete one.</span></div>
+      <div class="r"><b>Quad (kong)</b><span>Four identical tiles. Concealed if drawn entirely in hand; exposed if made from a discard, or by adding a drawn fourth tile to an exposed pung. Every kong triggers a replacement draw from the dead wall.</span></div>
+      <div class="r"><b>Pair</b><span>Two identical tiles, the hand's single pair (the "eye"). You may only claim a discard for the pair when that tile completes the whole winning hand.</span></div>
+      <div class="r"><b>Concealed vs. exposed</b><span>A set built only from your own draws is concealed; any set completed by claiming a discard is exposed. Fully Concealed Hand, the Concealed Pungs series, and Melded Hand all turn on this split.</span></div>
+    </div>
+    <p style="margin-top:14px;"><b>Complete hand:</b> four sets + one pair (14 tiles with the winning tile). A handful of special hands &#8211; Seven Pairs, Thirteen Orphans, the knitted-tile hands &#8211; break this shape and are listed directly in the catalogue.</p>
+    <div class="note example">
+      <span class="ex-label">Example &#183; a legal winning hand</span>
+      <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile dot stacked"><span class="rk">2</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">4</span><span class="sym">&#9679;</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">6</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">7</span><span class="sym">&#9679;</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">3</span><span class="sym">&#9679;</span></span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile cjk red">中</span><span class="tile cjk red">中</span><span class="tile cjk red">中</span>
+        </span>
+        <span class="grp" style="display:inline-flex; gap:1px;">
+          <span class="tile dot stacked"><span class="rk">8</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">8</span><span class="sym">&#9679;</span></span>
+        </span>
+      </div>
+      <div class="ex-note">Two sequences, two triplets, one pair &#8211; 14 tiles, all one suit plus a single honour. This clears the gate exactly: <b>Half Flush</b> (6) + <b>Dragon Pung</b> (2) = 8 points, no more, no less.</div>
+    </div>
+    <div class="note red"><b>Win gate: at least 8 points</b> Points come only from the 81 scoring patterns, not from the base 8 added at settlement. Completing the shape is the easy part; the work is making sure the hand is worth 8 points or more before you can legally declare it.</div>
+    <h3>The five combination principles</h3>
+    <p>Patterns stack by simple addition, but under strict rules so the same tiles are never scored twice:</p>
+    <div class="rows">
+      <div class="r"><b>No double-counting</b><span>If one pattern always implies another, the implied one is not added again.</span></div>
+      <div class="r"><b>No splitting</b><span>Once a set is used for a pattern, its tiles can't be re-split to form a different pattern.</span></div>
+      <div class="r"><b>No identical reuse</b><span>Tiles already used for a pattern can't form that same pattern again with other tiles.</span></div>
+      <div class="r"><b>Take the higher</b><span>When tiles could form two patterns but only one may be scored, score the higher value.</span></div>
+      <div class="r"><b>Account once</b><span>An unused set may be paired with one already-scored set a single time.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SETUP -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">05 &#183; Setup</div>
+    <h2>Seats, wall, and the deal</h2>
+    <div class="rows">
+      <div class="r"><b>Seats</b><span>Each player draws one of the four wind tiles; whoever draws East takes the East seat and is the first dealer. Play and seating both run counterclockwise: East &#8594; South &#8594; West &#8594; North.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 360 340" width="360" height="340"><rect x="20" y="20" width="320" height="300" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/><path d="M 274.1 156.8 A 95 95 0 0 0 85.0 170.0 A 95 95 0 0 0 155.4 261.8" fill="none" stroke="#cbb98a" stroke-width="2" stroke-linecap="round" marker-end="url(#sa)"/><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs><rect x="140" y="145" width="80" height="50" rx="6" fill="rgba(243,236,219,0.08)" stroke="#cbb98a" stroke-width="1"/><text x="180" y="174" text-anchor="middle" fill="#cbb98a" font-size="10" letter-spacing="1">TABLE</text><rect x="272" y="118" width="58" height="104" rx="6" fill="none" stroke="#c0341f" stroke-width="2.5"/><text x="301" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#26481;</text><text x="301" y="180" text-anchor="middle" fill="#cbb98a" font-size="10">EAST</text><text x="301" y="195" text-anchor="middle" fill="#ffb4a3" font-size="9">DEALER</text><circle cx="275" cy="170" r="4.5" fill="#c0341f"/><rect x="128" y="34" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="64" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21335;</text><text x="180" y="80" text-anchor="middle" fill="#cbb98a" font-size="10">SOUTH</text><rect x="30" y="118" width="58" height="104" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="59" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#35199;</text><text x="59" y="178" text-anchor="middle" fill="#cbb98a" font-size="10">WEST</text><rect x="128" y="252" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="282" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21271;</text><text x="180" y="298" text-anchor="middle" fill="#cbb98a" font-size="10">NORTH</text><g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle"><circle cx="318" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="318" y="134" fill="#0c3b2e">1</text><circle cx="220" cy="46" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="50" fill="#0c3b2e">2</text><circle cx="76" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="76" y="134" fill="#0c3b2e">3</text><circle cx="220" cy="264" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="268" fill="#0c3b2e">4</text></g></svg>
+      <div class="cap"><b>Seating &amp; turn direction.</b> East's panel is outlined in red with the starting dot. The swept arrows run counterclockwise, East &#8594; South &#8594; West &#8594; North, before returning to East.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Wall</b><span>Each player builds a wall 18 stacks long, 2 tiles high: 36 tiles per side, 144 total. The four sections push together into a closed square.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 240" width="320" height="240">
+        <rect x="70" y="22" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="16" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">SOUTH &#8211; 18 stacks &#215;2 = 36</text>
+        <rect x="70" y="200" width="180" height="18" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="232" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">NORTH &#8211; 18 stacks &#215;2 = 36</text>
+        <rect x="32" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="14" y="120" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(-90 14 120)">WEST &#8211; 18 stacks &#215;2 = 36</text>
+        <rect x="270" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="306" y="120" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(90 306 120)">EAST &#8211; 18 stacks &#215;2 = 36</text>
+        <rect x="70" y="50" width="180" height="140" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
+        <text x="160" y="124" text-anchor="middle" font-size="10" fill="#9b9486" font-family="sans-serif">closed square &#183; 144 tiles</text>
+      </svg>
+      <div class="cap"><b>Wall build.</b> Top-down view of the four 36-tile wall sections forming a closed square. Each bar represents one player's wall, two tiles high.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Break</b><span>Two dice throws. First, East rolls and sums, then counts that many walls counterclockwise (East's own wall as 1, South's as 2, and so on) to pick which wall breaks. Second, the owner of that wall rolls and sums, then counts that many stacks along from the right-hand end to break it there.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 240" width="320" height="240">
+        <rect x="70" y="24" width="180" height="16" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="18" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">SOUTH</text>
+        <rect x="36" y="64" width="16" height="120" rx="3" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="2"/>
+        <text x="14" y="124" text-anchor="middle" font-size="10" fill="#8a6510" font-family="sans-serif" transform="rotate(-90 14 124)">WEST</text>
+        <rect x="268" y="64" width="16" height="120" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="306" y="124" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(90 306 124)">EAST</text>
+        <rect x="70" y="208" width="180" height="16" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
+        <text x="160" y="234" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">NORTH</text>
+        <rect x="70" y="56" width="180" height="128" rx="8" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
+        <circle cx="44" cy="150" r="5" fill="#bd8e2a"/>
+        <text x="44" y="172" text-anchor="middle" font-size="9" fill="#8a6510" font-family="sans-serif">BREAK</text>
+        <path d="M 44 144 L 44 110" stroke="#bd8e2a" stroke-width="1.5" marker-end="url(#arrB)"/>
+        <defs><marker id="arrB" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#bd8e2a"/></marker></defs>
+      </svg>
+      <div class="cap"><b>Break point (example).</b> The two throws have selected a wall and a stack on it. The marker shows where the wall opens; the arrow shows the direction tiles are drawn into the live wall.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Dead wall</b><span>Counting back from the break, the 14 tiles to the right form the dead wall (the "Kong Box"); everything to the left is the live wall. Reserved for replacement draws, taken whenever a player reveals a flower or season, or declares a kong.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 460 120" width="460" height="120">
+        <text x="120" y="16" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">LIVE WALL (drawn from here)</text>
+        <text x="370" y="16" text-anchor="middle" font-size="10" fill="#8a6510" font-family="sans-serif">DEAD WALL &#8211; 14 tiles</text>
+        <!-- live cells -->
+        <g>
+          <rect x="20" y="30" width="200" height="22" fill="#fcf9f1" stroke="#cbbf9f"/>
+          <rect x="20" y="52" width="200" height="22" fill="#fcf9f1" stroke="#cbbf9f"/>
+        </g>
+        <!-- gap / break -->
+        <line x1="232" y1="24" x2="232" y2="80" stroke="#bd8e2a" stroke-width="2" stroke-dasharray="3 3"/>
+        <text x="232" y="96" text-anchor="middle" font-size="9" fill="#8a6510" font-family="sans-serif">break</text>
+        <!-- dead cells (shaded) -->
+        <g>
+          <rect x="244" y="30" width="196" height="22" fill="rgba(189,142,42,0.16)" stroke="#bd8e2a"/>
+          <rect x="244" y="52" width="196" height="22" fill="rgba(189,142,42,0.16)" stroke="#bd8e2a"/>
+        </g>
+        <text x="120" y="68" text-anchor="middle" font-size="9" fill="#9b9486" font-family="sans-serif">&#8592; draw direction</text>
+      </svg>
+      <div class="cap"><b>Dead wall (Kong Box).</b> The 14 tiles to the right of the break are held in reserve. As replacement tiles are taken from one end, the dead wall is topped up from the live wall's tail so it always stays at 14 tiles.</div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Deal</b><span>Twelve stacks of four leave the wall in three full E&#8211;S&#8211;W&#8211;N passes.</span></div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 560 140" width="560" height="140"><text x="280" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">read right &#8594; left (the order tiles leave the wall) &#183; 3 full E-S-W-N passes = 12 tiles each</text><rect x="502" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="511" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="522" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="531" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="502" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="511" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="522" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="531" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="457" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="466" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="477" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="486" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="457" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="466" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="477" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="486" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="412" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="421" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="432" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="441" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="412" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="421" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="432" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="441" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="367" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="376" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="387" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="396" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="367" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="376" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="387" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="396" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="322" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="331" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="342" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="351" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="322" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="331" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="342" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="351" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="277" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="286" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="297" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="306" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="277" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="286" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="297" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="306" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="232" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="241" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="252" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="261" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="232" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="241" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="252" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="261" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="187" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="196" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="207" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="216" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="187" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="196" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="207" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="216" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="142" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="151" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="162" y="34" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="171" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="142" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="151" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="162" y="54" width="18" height="18" fill="#fcf9f1" stroke="#bd8e2a" stroke-width="1.3"/><text x="171" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">E</text><rect x="97" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="106" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="117" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="126" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="97" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="106" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="117" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="126" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">S</text><rect x="52" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="61" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="72" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="81" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="52" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="61" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="72" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="81" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">W</text><rect x="7" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="16" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="27" y="34" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="36" y="47" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="7" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="16" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text><rect x="27" y="54" width="18" height="18" fill="#fcf9f1" stroke="#cbbf9f" stroke-width="1"/><text x="36" y="67" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#1d1a15">N</text></svg>
+      <div class="cap"><b>The deal.</b> Twelve stacks of four leave the wall in three full E&#8211;S&#8211;W&#8211;N passes (East's stacks outlined in gold). The finale below adds the last tiles.</div>
+    </div>
+    <div class="note gold"><b>The finale &#8211; "one and three" (chan-chan)</b> For the last tiles, the dealer does not take a neat stack of two. In the common tournament motion, East takes the top tile of the first stack and the top tile of the third stack together (skipping the second), clicking them together &#8211; the sound that gives chan-chan its name. South, West, and North each then take one tile. A simpler table variant lets East just take a stack of two; either way East ends on 14 and the rest on 13.</div>
+    <div class="diagram">
+      <svg viewBox="0 0 320 150" width="320" height="150">
+        <text x="160" y="14" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif">finale &#8211; 3 columns × 2 rows</text>
+        <!-- top row: E, W, E -->
+        <rect x="20" y="35" width="84" height="34" fill="#0c3b2e" stroke="#093024"/><text x="62" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">E</text>
+        <rect x="118" y="35" width="84" height="34" fill="#0c3b2e" stroke="#093024"/><text x="160" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">W</text>
+        <rect x="216" y="35" width="84" height="34" fill="#0c3b2e" stroke="#093024"/><text x="258" y="57" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">E</text>
+        <!-- bottom row: S, N, blank -->
+        <rect x="20" y="73" width="84" height="34" fill="#0c3b2e" stroke="#093024"/><text x="62" y="95" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">S</text>
+        <rect x="118" y="73" width="84" height="34" fill="#0c3b2e" stroke="#093024"/><text x="160" y="95" text-anchor="middle" fill="#fff" font-size="13" font-family="sans-serif">N</text>
+        <rect x="216" y="73" width="84" height="34" fill="none" stroke="#cbbf9f" stroke-dasharray="3 3"/>
+        <text x="160" y="122" text-anchor="middle" font-size="9" fill="#9b9486" font-family="sans-serif">dashed cell = blank, not drawn</text>
+      </svg>
+      <div class="cap"><b>The jump-draw finale.</b> Top row reads E, W, E; bottom row reads S, N, blank. Column 1 (E + S) and column 2 (W + N) are each taken as a pair, then East takes one more alone in column 3, reaching 14 while South, West, and North hold 13 each.</div>
+    </div>
+    <div class="codebar">Dealer = 14 tiles &#183; South, West &amp; North = 13 tiles each</div>
+    <div class="rows">
+      <div class="r"><b>Exchange</b><span>Before the first discard, players in turn starting with East set aside any flower or season tiles face-up and draw replacements from the dead wall. If a replacement is itself a flower or season, it's shown and replaced again, chaining until a normal tile is drawn. A concealed kong already in hand may also be declared and replaced at this point.</span></div>
+    </div>
+    <div class="note red"><b>Trap</b> Turn order runs counterclockwise around the players, but tiles are consumed clockwise around the wall from the break. The two directions are opposite.</div>
+  </div>
+</section>
+
+<!-- 06 TURN & CALLS -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <h2>Draw, act, discard, react</h2>
+    <h3 style="margin-top:0;">Your turn</h3>
+    <div class="rows">
+      <div class="r"><b>1 &#183; Draw</b><span>One tile from the live wall.</span></div>
+      <div class="r"><b>2 &#183; Act (optional)</b><span>Declare a kong (concealed, or by adding a drawn fourth tile to an exposed pung), then draw a replacement from the dead wall. Reveal and replace any flower or season just drawn. Or declare a win by self-draw.</span></div>
+      <div class="r"><b>3 &#183; Discard</b><span>One tile face-up in the centre. Your turn ends; the reaction window opens.</span></div>
+    </div>
+    <h3>Reactions to a discard</h3>
+    <p>A reaction window opens on each discard and closes when the next player draws.</p>
+    <div class="rows">
+      <div class="r"><b>Pung</b><span>Any player holding a matching pair claims the discard for a triplet. Expose it, then discard.</span></div>
+      <div class="r"><b>Kong</b><span>Any player holding a matching triplet claims the discard for a quad, then draws a replacement from the dead wall.</span></div>
+      <div class="r"><b>Chow</b><span>Only the next player in turn may claim a discard to complete a sequence in the same suit.</span></div>
+      <div class="r"><b>Win (hu)</b><span>Any player whose hand is complete and worth at least 8 points may claim the discard.</span></div>
+    </div>
+    <div class="codebar">Priority: <b>WIN</b> &gt; <b>PUNG / KONG</b> &gt; <b>CHOW</b> &nbsp;&#183;&nbsp; tied wins: nearer counterclockwise after the discarder &nbsp;&#183;&nbsp; pung/kong always beats a competing chow</div>
+    <div class="note green"><b>Partial-set claim</b> You may claim a tile that completes a chow or pung and then discard a leftover tile from that same group &#8211; for example claim a tile to fill <span class="tile dot stacked" style="margin:0 1px;"><span class="rk">2</span><span class="sym">&#9679;</span></span><span class="tile dot stacked" style="margin:0 1px;"><span class="rk">3</span><span class="sym">&#9679;</span></span><span class="tile dot stacked" style="margin:0 1px;"><span class="rk">4</span><span class="sym">&#9679;</span></span> and discard the <span class="tile dot stacked" style="margin:0 1px;"><span class="rk">5</span><span class="sym">&#9679;</span></span> you no longer need.</div>
+    <h3>Declaring a win: the checks</h3>
+    <div class="rows">
+      <div class="r"><b>&#9312; Shape</b><span>Four sets plus a pair, or one of the listed special shapes (Seven Pairs, Thirteen Orphans, the knitted hands).</span></div>
+      <div class="r"><b>&#9313; Gate</b><span>Total the scoring patterns. The sum must reach at least 8 points. If it falls short, you cannot declare &#8211; keep building.</span></div>
+      <div class="r"><b>&#9314; Blocked?</b><span>No. MCR has no furiten or "sacred discard" rule. You may win on a tile you discarded earlier in the hand.</span></div>
+      <div class="r"><b>&#9315; Declare</b><span>Self-draw: announce "hu," reveal the full hand, and keep the winning tile set apart. Discard win: announce "hu," reveal the full hand, and leave the winning tile in the discarder's pool. Other players keep their hands concealed until the win is confirmed.</span></div>
+      <div class="r"><b>False win (錯和)</b><span>Declaring a win that doesn't reach 8 points, or on a tile that doesn't actually complete your hand: the hand is stopped for you, you play on as a non-winner, and you pay 10 points to each other player.</span></div>
+      <div class="r"><b>False declaration off a non-ready hand (詐和)</b><span>Declaring a win while still more than one tile away from ready: you pay 20 points to each other player and play on as a non-winner.</span></div>
+    </div>
+    <div class="note gold"><b>First-game sidebar</b> Skip these penalties for your first game. Just play, and fix mistakes as they come.</div>
+  </div>
+</section>
+
+<!-- 07 SCORING -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">07 &#183; Scoring</div>
+    <h2>Points in, running total out</h2>
+    <p>MCR uses a running tournament score. Points are not a depleting pool you can be knocked out of, and not a per-hand cash settlement &#8211; each player carries a cumulative total that rises across the session. Standings are read off that total at any time.</p>
+    <p>A winning hand scores the sum of every pattern it qualifies for (Section 08), following the five combination principles from Section 04 so nothing is double-counted. A fixed base of 8 is then added at settlement.</p>
+    <h3>Settlement</h3>
+    <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px;">
+      <thead><tr style="background:var(--th, rgba(0,0,0,0.04));"><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);"></th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Who settles</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">How much</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);"><b>Self-draw</b></td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">All three other players settle</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">each settles (points + 8)</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);"><b>Discard win</b></td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">The discarder settles the full hand; the other two settle only the base</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">discarder settles (points + 8) &#183; each other settles 8</td></tr>
+        <tr><td style="padding:7px 10px;"><b>Dealer</b></td><td style="padding:7px 10px;">No special multiplier &#8211; the dealer settles and receives exactly like any seat</td><td style="padding:7px 10px;">same as above</td></tr>
+      </tbody>
+    </table>
+    <div class="codebar">15-point hand, discard win: discarder settles (15+8) = <b>23</b> &#183; each other settles <b>8</b> &#183; winner receives (23+8+8) = <b>39</b></div>
+    <div class="codebar">15-point hand, self-drawn: each of the three settles (15+8) = <b>23</b> &#183; winner receives (23&#215;3) = <b>69</b></div>
+    <div class="note gold"><b>MCR's only "liability" is structural</b> There's no separate pao or responsibility rule. The natural consequence of feeding a big hand is built into the formula above: on a discard win, only the discarder settles the hand's full point value, while the other two settle just the 8-point base. Self-drawing spreads the full cost across all three opponents instead.</div>
+  </div>
+</section>
+
+<!-- 08 FAN CATALOG -->
+<section class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">08 &#183; The Point Catalogue</div>
+    <h2>Every scoring pattern, complete</h2>
+    <div class="legend">Points stack by simple addition under the five combination principles in Section 04. 81 patterns, 1 to 88 points each.</div>
+    <h3 style="margin-top:0;">Honor Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Pung of Terminals or Honours<span class="jp">么九刻</span></span><span class="ds">A pung or kong of 1s, 9s, or a non-scoring wind or dragon.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Dragon Pung<span class="jp">箭刻</span></span><span class="ds">A pung or kong of any dragon.</span><span class="pill f1">2</span></div>
+      <div class="y"><span class="nm">Prevalent Wind<span class="jp">圈風刻</span></span><span class="ds">A pung or kong of the round's wind.</span><span class="pill f1">2</span></div>
+      <div class="y"><span class="nm">Seat Wind<span class="jp">門風刻</span></span><span class="ds">A pung or kong of your own seat wind.</span><span class="pill f1">2</span></div>
+      <div class="y"><span class="nm">Two Dragon Pungs<span class="jp">雙箭刻</span></span><span class="ds">Pungs of two different dragons.</span><span class="pill f2">6</span></div>
+      <div class="y"><span class="nm">Big Three Winds<span class="jp">三風刻</span></span><span class="ds">Pungs or kongs of three different winds.</span><span class="pill f3">12</span></div>
+      <div class="y"><span class="nm">Little Three Dragons<span class="jp">小三元</span></span><span class="ds">Two dragon pungs plus a pair of the third dragon.</span><span class="pill f8">64</span></div>
+      <div class="y"><span class="nm">Little Four Winds<span class="jp">小四喜</span></span><span class="ds">Three wind pungs plus a pair of the fourth wind.</span><span class="pill f8">64</span></div>
+      <div class="y"><span class="nm">All Honours<span class="jp">字一色</span></span><span class="ds">The whole hand made of winds and dragons only.</span><span class="pill f8">64</span></div>
+      <div class="y"><span class="nm">Big Three Dragons<span class="jp">大三元</span></span><span class="ds">Pungs or kongs of all three dragons.</span><span class="pill max">88</span></div>
+      <div class="y"><span class="nm">Big Four Winds<span class="jp">大四喜</span></span><span class="ds">Pungs or kongs of all four winds, plus any pair.</span><span class="pill max">88</span></div>
+    </div>
+    <h3>Sequence Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Pure Double Chow<span class="jp">一般高</span></span><span class="ds">The same chow twice in one suit.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Mixed Double Chow<span class="jp">喜相逢</span></span><span class="ds">The same numbered chow in two suits.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Short Straight<span class="jp">連六</span></span><span class="ds">Two consecutive chows in one suit, e.g. 1-2-3 and 4-5-6.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Two Terminal Chows<span class="jp">老少副</span></span><span class="ds">A 1-2-3 and a 7-8-9 chow in the same suit.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">All Chows<span class="jp">平和</span></span><span class="ds">Four chows and an ordinary pair, no scoring honours.</span><span class="pill f1">2</span></div>
+      <div class="y"><span class="nm">Mixed Shifted Chows<span class="jp">三色三步高</span></span><span class="ds">Three chows across the three suits, each shifted up by one.</span><span class="pill f2">6</span></div>
+      <div class="y"><span class="nm">Mixed Straight<span class="jp">花龍</span></span><span class="ds">1-2-3, 4-5-6 and 7-8-9 spread one run to each of the three suits.</span><span class="pill f3">8</span></div>
+      <div class="y"><span class="nm">Mixed Triple Chow<span class="jp">三色三同順</span></span><span class="ds">The same numbered chow in all three suits.</span><span class="pill f3">8</span></div>
+      <div class="y"><span class="nm">Mixed Shifted Pungs<span class="jp">三色三節高</span></span><span class="ds">Three pungs across the three suits, each one number higher.</span><span class="pill f3">8</span></div>
+      <div class="y"><span class="nm">Pure Straight<span class="jp">清龍</span></span><span class="ds">1-2-3, 4-5-6 and 7-8-9 all in one suit.</span><span class="pill f4">16</span></div>
+      <div class="y"><span class="nm">Three-Suited Terminal Chows<span class="jp">三色雙龍會</span></span><span class="ds">A 1-2-3 and a 7-8-9 chow in two suits, plus a pair of 5 in the third.</span><span class="pill f4">16</span></div>
+      <div class="y"><span class="nm">Pure Shifted Chows<span class="jp">一色三步高</span></span><span class="ds">Three chows in one suit, each shifted up by one or by two.</span><span class="pill f4">16</span></div>
+      <div class="y"><span class="nm">Triple Pung<span class="jp">三同刻</span></span><span class="ds">The same numbered pung in all three suits.</span><span class="pill f4">16</span></div>
+      <div class="y"><span class="nm">Pure Triple Chow<span class="jp">一色三同順</span></span><span class="ds">The same chow three times in one suit.</span><span class="pill f4">24</span></div>
+      <div class="y"><span class="nm">Pure Shifted Pungs<span class="jp">一色三節高</span></span><span class="ds">Three pungs in one suit, each one number higher than the last.</span><span class="pill f4">24</span></div>
+      <div class="y"><span class="nm">Four Shifted Chows<span class="jp">一色四步高</span></span><span class="ds">Four chows in one suit, each shifted up by one (or by two).</span><span class="pill f5">32</span></div>
+      <div class="y"><span class="nm">Quadruple Chow<span class="jp">一色四同順</span></span><span class="ds">The same chow four times in one suit.</span><span class="pill f5">48</span></div>
+      <div class="y"><span class="nm">Four Pure Shifted Pungs<span class="jp">一色四節高</span></span><span class="ds">Four pungs in one suit, each one number higher than the last.</span><span class="pill f5">48</span></div>
+      <div class="y"><span class="nm">Pure Terminal Chows<span class="jp">一色雙龍會</span></span><span class="ds">Two 1-2-3 and two 7-8-9 chows in one suit, with a pair of that suit's 5.</span><span class="pill f8">64</span></div>
+    </div>
+    <h3>Triplet Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Melded Kong<span class="jp">明槓</span></span><span class="ds">One exposed kong.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Double Pung<span class="jp">雙同刻</span></span><span class="ds">The same numbered pung in two suits.</span><span class="pill f1">2</span></div>
+      <div class="y"><span class="nm">Two Concealed Pungs<span class="jp">雙暗刻</span></span><span class="ds">Two pungs formed without claiming a discard.</span><span class="pill f1">2</span></div>
+      <div class="y"><span class="nm">Concealed Kong<span class="jp">暗槓</span></span><span class="ds">One concealed kong.</span><span class="pill f1">2</span></div>
+      <div class="y"><span class="nm">Two Kongs<span class="jp">雙明槓</span></span><span class="ds">Two kongs, both of them exposed.</span><span class="pill f2">4</span></div>
+      <div class="y"><span class="nm">All Pungs<span class="jp">碰碰和</span></span><span class="ds">Four pungs or kongs plus a pair, no chows.</span><span class="pill f2">6</span></div>
+      <div class="y"><span class="nm">Two Concealed Kongs<span class="jp">雙暗槓</span></span><span class="ds">Two concealed kongs.</span><span class="pill f3">8</span></div>
+      <div class="y"><span class="nm">Three Concealed Pungs<span class="jp">三暗刻</span></span><span class="ds">Three pungs formed without claiming a discard.</span><span class="pill f4">16</span></div>
+      <div class="y"><span class="nm">All Even Pungs<span class="jp">全雙刻</span></span><span class="ds">Four pungs of even simples (2, 4, 6, 8) and an even pair.</span><span class="pill f4">24</span></div>
+      <div class="y"><span class="nm">Three Kongs<span class="jp">三槓</span></span><span class="ds">Three kongs in one hand.</span><span class="pill f5">32</span></div>
+      <div class="y"><span class="nm">Four Concealed Pungs<span class="jp">四暗刻</span></span><span class="ds">Four pungs, all formed without claiming a discard.</span><span class="pill f8">64</span></div>
+      <div class="y"><span class="nm">Four Kongs<span class="jp">四槓</span></span><span class="ds">Four kongs in one hand.</span><span class="pill max">88</span></div>
+    </div>
+    <h3>Terminal & Honor Triplets</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Outside Hand<span class="jp">全帶么</span></span><span class="ds">Every set and the pair contains a terminal or an honour.</span><span class="pill f2">4</span></div>
+      <div class="y"><span class="nm">All Terminals and Honours<span class="jp">混么九</span></span><span class="ds">Every set a pung of terminals or honours, with a terminal/honour pair.</span><span class="pill f5">32</span></div>
+      <div class="y"><span class="nm">All Terminals<span class="jp">清么九</span></span><span class="ds">Every set a pung or kong of 1s or 9s, with a terminal pair.</span><span class="pill f8">64</span></div>
+    </div>
+    <h3>Suit Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">One Voided Suit<span class="jp">缺一門</span></span><span class="ds">The hand uses only two of the three suits.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">No Honours<span class="jp">無字</span></span><span class="ds">No winds or dragons anywhere in the hand.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Half Flush<span class="jp">混一色</span></span><span class="ds">One suit plus honours only.</span><span class="pill f2">6</span></div>
+      <div class="y"><span class="nm">Full Flush<span class="jp">清一色</span></span><span class="ds">The entire hand in one suit, no honours.</span><span class="pill f4">24</span></div>
+      <div class="y"><span class="nm">All Green<span class="jp">綠一色</span></span><span class="ds">Built only from green tiles: bamboo 2, 3, 4, 6, 8 and the Green Dragon.</span><span class="pill max">88</span></div>
+    </div>
+    <h3>Number Based</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">All Simples<span class="jp">斷么</span></span><span class="ds">No terminals or honours; only the 2 through 8 tiles.</span><span class="pill f1">2</span></div>
+      <div class="y"><span class="nm">Upper Four<span class="jp">全大</span></span><span class="ds">Every tile numbered 6, 7, 8 or 9.</span><span class="pill f3">12</span></div>
+      <div class="y"><span class="nm">Lower Four<span class="jp">全小</span></span><span class="ds">Every tile numbered 1, 2, 3 or 4.</span><span class="pill f3">12</span></div>
+      <div class="y"><span class="nm">All Fives<span class="jp">全帶五</span></span><span class="ds">Every set and the pair contains a 5.</span><span class="pill f4">16</span></div>
+      <div class="y"><span class="nm">Upper Tiles<span class="jp">大</span></span><span class="ds">Every tile numbered 7, 8 or 9.</span><span class="pill f4">24</span></div>
+      <div class="y"><span class="nm">Middle Tiles<span class="jp">中</span></span><span class="ds">Every tile numbered 4, 5 or 6.</span><span class="pill f4">24</span></div>
+      <div class="y"><span class="nm">Lower Tiles<span class="jp">小</span></span><span class="ds">Every tile numbered 1, 2 or 3.</span><span class="pill f4">24</span></div>
+    </div>
+    <h3>Special Hands</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Reversible Tiles<span class="jp">推不倒</span></span><span class="ds">Only tiles that look the same upside-down: dots 1-5, 8, 9; bamboo 2, 4, 5, 6, 8, 9; White Dragon.</span><span class="pill f3">8</span></div>
+      <div class="y"><span class="nm">Lesser Honours and Knitted Tiles<span class="jp">全不靠</span></span><span class="ds">Knitted singles (1-4-7 / 2-5-8 / 3-6-9 split across suits) plus some honours, no sets.</span><span class="pill f3">12</span></div>
+      <div class="y"><span class="nm">Knitted Straight<span class="jp">組合龍</span></span><span class="ds">1-4-7 in one suit, 2-5-8 in another, 3-6-9 in the third.</span><span class="pill f3">12</span></div>
+      <div class="y"><span class="nm">Seven Pairs<span class="jp">七對</span></span><span class="ds">Seven distinct pairs, fully concealed.</span><span class="pill f4">24</span></div>
+      <div class="y"><span class="nm">Greater Honours and Knitted Tiles<span class="jp">七星不靠</span></span><span class="ds">All seven honours, plus single knitted tiles filling the rest, no sets.</span><span class="pill f4">24</span></div>
+      <div class="y"><span class="nm">Nine Gates<span class="jp">九蓮寶燈</span></span><span class="ds">Concealed one suit shaped 1-1-1-2-3-4-5-6-7-8-9-9-9 plus one more of that suit.</span><span class="pill max">88</span></div>
+      <div class="y"><span class="nm">Seven Shifted Pairs<span class="jp">連七對</span></span><span class="ds">Seven consecutive pairs in one suit, e.g. 1-1 2-2 ... 7-7.</span><span class="pill max">88</span></div>
+      <div class="y"><span class="nm">Thirteen Orphans<span class="jp">十三么</span></span><span class="ds">One of each terminal and honour, plus a second copy of any one of them.</span><span class="pill max">88</span></div>
+    </div>
+    <h3>Win Manner & Timing</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Edge Wait<span class="jp">邊張</span></span><span class="ds">Win on a 3 while holding 1-2, or on a 7 while holding 8-9.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Closed Wait<span class="jp">坎張</span></span><span class="ds">Win on the inside tile of a sequence, e.g. hold 2-4, win on 3.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Single Wait<span class="jp">單釣將</span></span><span class="ds">Win by completing the pair.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Self-Drawn<span class="jp">自摸</span></span><span class="ds">Win on a tile drawn from the wall.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Concealed Hand<span class="jp">門前清</span></span><span class="ds">Fully concealed, but won on a discard.</span><span class="pill f1">2</span></div>
+      <div class="y"><span class="nm">Tile Hog<span class="jp">四歸一</span></span><span class="ds">All four copies of one tile used in the hand without forming a kong.</span><span class="pill f1">2</span></div>
+      <div class="y"><span class="nm">Fully Concealed Hand<span class="jp">不求人</span></span><span class="ds">Fully concealed and won by self-draw.</span><span class="pill f2">4</span></div>
+      <div class="y"><span class="nm">Last Tile<span class="jp">和絕張</span></span><span class="ds">Win on the fourth and final copy of a tile, the other three already shown.</span><span class="pill f2">4</span></div>
+      <div class="y"><span class="nm">Melded Hand<span class="jp">全求人</span></span><span class="ds">Every set, and the winning pair, completed from discards; win on a discard.</span><span class="pill f2">6</span></div>
+      <div class="y"><span class="nm">Chicken Hand<span class="jp">無番和</span></span><span class="ds">A complete hand that scores nothing else; this point lets it reach the gate.</span><span class="pill f3">8</span></div>
+      <div class="y"><span class="nm">Last Tile Draw<span class="jp">妙手回春</span></span><span class="ds">Self-draw the very last tile of the live wall.</span><span class="pill f3">8</span></div>
+      <div class="y"><span class="nm">Last Tile Claim<span class="jp">海底撈月</span></span><span class="ds">Win on the very last discard of the hand.</span><span class="pill f3">8</span></div>
+      <div class="y"><span class="nm">Out with Replacement Tile<span class="jp">槓上開花</span></span><span class="ds">Win on the replacement drawn right after declaring a kong.</span><span class="pill f3">8</span></div>
+      <div class="y"><span class="nm">Robbing the Kong<span class="jp">搶槓和</span></span><span class="ds">Win on the tile a player adds to an exposed pung to make a kong.</span><span class="pill f3">8</span></div>
+    </div>
+    <h3>Other</h3>
+    <div class="cat">
+      <div class="y"><span class="nm">Flower Tiles<span class="jp">花牌</span></span><span class="ds">One point for each flower or season tile held.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">All Types<span class="jp">五門齊</span></span><span class="ds">All five tile types present: three suits, winds and dragons.</span><span class="pill f2">6</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 THE FULL GAME -->
+<section class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">09 &#183; The Full Game</div>
+    <h2>Rounds, ranking, and the finish</h2>
+    <div class="rows">
+      <div class="r"><b>Dealer rotation</b><span>After every hand, a win or a draw alike, the seat winds rotate one position counterclockwise. There is no dealer repeat: the East seat simply passes to the next player each hand.</span></div>
+      <div class="r"><b>Round structure</b><span>A full game is four wind rounds &#8211; East, South, West, North &#8211; of four hands each, 16 hands in all. The prevailing wind advances by round, and over the four rounds every player sits in each of the four seats once.</span></div>
+      <div class="r"><b>Tournament reseating</b><span>In organized tournaments, players are also re-seated between wind rounds so everyone faces a fresh mix of opponents. At a fixed home table you can skip this and just rotate seats counterclockwise each hand.</span></div>
+      <div class="r"><b>Exhaustive draw</b><span>If the live wall is used up with no winner, the hand is a draw. No points change hands, there is no tenpai/noten payment, and the seat still rotates as normal into the next hand.</span></div>
+      <div class="r"><b>Aborts</b><span>None: no nine-terminals abort, no four-winds abort. A hand ends only with a win or with the wall exhausted.</span></div>
+      <div class="r"><b>Dealer bonus</b><span>None at all. The dealer scores and pays exactly like any other seat. Unlike Riichi's renchan, winning as dealer earns no extra and does not extend the deal.</span></div>
+      <div class="r"><b>Disruption penalty</b><span>A player who disrupts the wall so a hand cannot continue pays 30 points to each other player.</span></div>
+      <div class="r"><b>Session end</b><span>The game ends when the sixteenth hand &#8211; the last hand of the North round &#8211; resolves. Tournaments may instead cap a table by time, finishing the hand in progress when time is called.</span></div>
+      <div class="r"><b>Ranking</b><span>The player with the highest running total at the end wins. In tournament play, ties are broken by the organizers' regulations &#8211; commonly by the number of hands won, or by head-to-head result.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq-band" id="faq">
+  <div class="faq-head">
+    <div class="band-kicker" style="color:var(--pin);">Frequently Asked</div>
+    <h2>Questions players actually ask</h2>
+  </div>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Can my pair be a dragon or wind tile in an All Chows (平和) hand?</summary>
+      <p>No. All Chows requires four chows plus an <i>ordinary</i> pair &#8211; meaning a plain numbered-suit tile, not a dragon or wind. If your pair is an honor tile, the hand doesn't qualify for All Chows, even though it might still be a perfectly valid winning hand scoring other patterns.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do I need to self-draw to score All Chows?</summary>
+      <p>No &#8211; there's no self-draw requirement. You can win All Chows off anyone's discard.</p>
+    </details>
+    <details class="faq-item">
+      <summary>If two players can both win on the same discard, do they both win?</summary>
+      <p>No &#8211; only one. The player nearer counterclockwise after the discarder takes it. There's only ever one winner per hand.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I rob a concealed kong the way I can rob an exposed one?</summary>
+      <p>No. Robbing the Kong only applies to a kong made by adding a tile to an already-exposed pung. A concealed kong is placed all at once from your own hand, so there's no equivalent moment to rob.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is the 8-point minimum to win the same as the 8-point base added at settlement?</summary>
+      <p>No &#8211; they're two unrelated 8s that happen to share a number. The 8-point <i>minimum</i> is a gate: your hand's pattern total from the 1–88 catalogue must reach 8 before you're even allowed to declare. The 8-point <i>base</i> is added separately at settlement, on top of whatever your pattern total is, every single time &#8211; it doesn't change how the payout math works once you've already qualified to declare.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does the dealer get any special multiplier in MCR?</summary>
+      <p>No &#8211; this is one of MCR's bigger departures from other variants. The dealer settles and receives exactly like any other seat, with no double-payment rule at all. If you're used to a variant where the dealer pays or collects double, don't carry that assumption into MCR.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does MCR have a separate liability (pao) rule for big hands?</summary>
+      <p>No standalone liability rule exists &#8211; but the same effect happens automatically through the settlement formula. On a discard win, only the discarder settles the hand's full value; the other two players pay just the 8-point base. So feeding someone a big hand already costs you disproportionately, without needing a named pao rule to enforce it.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I win on a tile I discarded earlier in the hand?</summary>
+      <p>Yes. MCR has no furiten and no &#8220;sacred discard&#8221; restriction &#8211; there's nothing here that blocks an otherwise-legal win, even if the winning tile is one you passed on or discarded yourself earlier.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens if I declare a win by mistake?</summary>
+      <p>It depends how wrong the declaration was. If your hand doesn't actually reach 8 points, or the tile you called doesn't really complete it, that's a false win (錯和) &#8211; you pay 10 points to each other player and keep playing as a non-winner. If you declare while still more than one tile away from being ready at all, that's a false declaration off a non-ready hand (诈和) &#8211; a steeper 20 points to each other player.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is there a rule against combining certain patterns on the same hand?</summary>
+      <p>Yes &#8211; five combination principles govern how patterns stack: no double-counting a pattern that's already implied by a bigger one you're also scoring; no re-splitting a set that's already been used for one pattern to make a different pattern; no reusing the same tiles to score the identical pattern twice; when tiles could be read two ways, you always take the higher-scoring reading; and an unused set can only be paired with an already-scored set once. In short: stack everything a hand genuinely qualifies for, but each tile's contribution only gets counted the best way, once.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do flower or season tiles score extra if they match my own seat?</summary>
+      <p>No &#8211; every flower and season tile is worth a flat 1 point, regardless of whose seat it is or which flower it is. There's no seat-matching bonus in MCR the way some other variants have.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does the dealer keep their seat after winning, or does it always rotate?</summary>
+      <p>It always rotates &#8211; MCR has no dealer-repeat rule at all. Even if East wins, the East seat passes to the next player exactly like any other hand. This is a real departure from most other variants in this book, where winning keeps you as dealer.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens if the hand ends in a draw?</summary>
+      <p>No points change hands and there's no tenpai/noten payment step. The seat rotates into the next hand exactly as it would after any other hand.</p>
+    </details>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can my pair be a dragon or wind tile in an All Chows (平和) hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All Chows requires four chows plus an ordinary pair - meaning a plain numbered-suit tile, not a dragon or wind. If your pair is an honor tile, the hand doesn't qualify for All Chows, even though it might still be a perfectly valid winning hand scoring other patterns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to self-draw to score All Chows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - there's no self-draw requirement. You can win All Chows off anyone's discard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If two players can both win on the same discard, do they both win?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - only one. The player nearer counterclockwise after the discarder takes it. There's only ever one winner per hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rob a concealed kong the way I can rob an exposed one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Robbing the Kong only applies to a kong made by adding a tile to an already-exposed pung. A concealed kong is placed all at once from your own hand, so there's no equivalent moment to rob."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the 8-point minimum to win the same as the 8-point base added at settlement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - they're two unrelated 8s that happen to share a number. The 8-point minimum is a gate: your hand's pattern total from the 1–88 catalogue must reach 8 before you're even allowed to declare. The 8-point base is added separately at settlement, on top of whatever your pattern total is, every single time - it doesn't change how the payout math works once you've already qualified to declare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the dealer get any special multiplier in MCR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - this is one of MCR's bigger departures from other variants. The dealer settles and receives exactly like any other seat, with no double-payment rule at all. If you're used to a variant where the dealer pays or collects double, don't carry that assumption into MCR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does MCR have a separate liability (pao) rule for big hands?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No standalone liability rule exists - but the same effect happens automatically through the settlement formula. On a discard win, only the discarder settles the hand's full value; the other two players pay just the 8-point base. So feeding someone a big hand already costs you disproportionately, without needing a named pao rule to enforce it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I win on a tile I discarded earlier in the hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. MCR has no furiten and no \"sacred discard\" restriction - there's nothing here that blocks an otherwise-legal win, even if the winning tile is one you passed on or discarded yourself earlier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I declare a win by mistake?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends how wrong the declaration was. If your hand doesn't actually reach 8 points, or the tile you called doesn't really complete it, that's a false win (錯和) - you pay 10 points to each other player and keep playing as a non-winner. If you declare while still more than one tile away from being ready at all, that's a false declaration off a non-ready hand (诈和) - a steeper 20 points to each other player."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a rule against combining certain patterns on the same hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes - five combination principles govern how patterns stack: no double-counting a pattern that's already implied by a bigger one you're also scoring; no re-splitting a set that's already been used for one pattern to make a different pattern; no reusing the same tiles to score the identical pattern twice; when tiles could be read two ways, you always take the higher-scoring reading; and an unused set can only be paired with an already-scored set once. In short: stack everything a hand genuinely qualifies for, but each tile's contribution only gets counted the best way, once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do flower or season tiles score extra if they match my own seat?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No - every flower and season tile is worth a flat 1 point, regardless of whose seat it is or which flower it is. There's no seat-matching bonus in MCR the way some other variants have."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the dealer keep their seat after winning, or does it always rotate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It always rotates - MCR has no dealer-repeat rule at all. Even if East wins, the East seat passes to the next player exactly like any other hand. This is a real departure from most other variants in this book, where winning keeps you as dealer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the hand ends in a draw?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No points change hands and there's no tenpai/noten payment step. The seat rotates into the next hand exactly as it would after any other hand."
+      }
+    }
+  ]
+}
+</script>
+
+<section class="srcband">
+  <p>This is the full chapter version, built from the official MCR 2021 (ZC2021) ruleset and <i>MCR_A_GUIDE_TO_MAHJONG</i>.</p>
+</section>
+
+<section class="fbband">
+  <div class="fb-inner">
+    <h3>Spot something off?</h3>
+    <p class="fb-sub">Played it differently at your table, or think there's a more common way to run a rule? Let us know &#8211; genuinely appreciated, and repeated feedback can shape a revision.</p>
+    <form name="feedback-mcr-full" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="feedback-mcr-full" />
+      <p class="fb-hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <label for="fb-name-mcr-full">Name</label>
+      <input id="fb-name-mcr-full" type="text" name="name" placeholder="Your name" required />
+      <label for="fb-variant-mcr-full">Variant</label>
+      <input id="fb-variant-mcr-full" type="text" name="variant" value="MCR / Chinese Official (full chapter)" readonly />
+      <label for="fb-comments-mcr-full">Your feedback</label>
+      <textarea id="fb-comments-mcr-full" name="comments" placeholder="What did we get wrong, or what would you play differently?" required></textarea>
+      <button type="submit">Send feedback</button>
+    </form>
+  </div>
+</section>
+
+<section class="crosslink">
+  <p>Eight more traditions are waiting.</p>
+  <a href="index.html#variants">Explore the Variants</a>
+  <a href="book.html">Preorder the Book</a>
+</section>
+
+<footer>
+  <div class="ftop">
+    <div class="fmark">THE MAHJONG ARCHIVE</div>
+    <ul class="flinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fundamentals.html">Fundamentals</a></li>
+      <li><a href="book.html">Book</a></li>
+      <li><a href="tiles.html">Tiles</a></li>
+      <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+  <p>MCR (MAHJONG COMPETITION RULES) &#183; FULL CHAPTER</p>
+</footer>
+
+<script>
+  var navToggle = document.getElementById('navToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', function(){ mobileMenu.classList.toggle('open'); });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ mobileMenu.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>
