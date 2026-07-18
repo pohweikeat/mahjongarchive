@@ -19,10 +19,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     3. .hero ghost kanji + kicker + h1 + sub + chips
     4. The "on" class in the nav dropdown (marks the current variant)
     5. Content inside each numbered section (structure stays identical)
-  Section order (fixed for all nine variants):
-    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
-    05 Setup - 06 The turn & the calls - 07 Scoring
-    08 Fan/yaku catalog - 09 The full game
+  Section order (base template, nine sections):
+    01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a hand
+    05 Setup - 06 Playing a Turn - 07 The Scoring Pattern Catalog
+    08 Settlement - 09 The full game
+  A variant with its own signature mechanic (a wildcard, a bonus-tile
+  family, etc.) gets an extra numbered section for it. This is a
+  per-variant decision, confirmed with Edward before building, not a
+  default.
+  (MCR, 2026-07-17: ported to the new format. 02 was "Play Now," 06 was
+   "The Turn & the Calls," 07 was "Scoring," 08 was "The Point/Fan
+   Catalogue," in that order. MCR's signature mechanic is the five
+   combination rules governing how the 81 patterns are allowed to
+   stack (no double-counting, no splitting, no identical reuse, take
+   the higher, account once) - previously a subsection buried inside
+   Building a Hand, even though Scoring already cross-referenced it
+   as if it were its own thing. Promoted to its own Section 07,
+   positioned before the Catalog, same reasoning as Malaysian's fei:
+   a reader needs the anti-double-counting rules explained before
+   they start using the catalogue to total a hand, not after. Catalog
+   and Settlement then kept their existing positions relative to each
+   other (Catalog was already ahead of Scoring in the old numbering),
+   so only Full Game's paper/ivory class needed to flip to
+   accommodate the inserted section. MCR's actual order is now:
+     01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a Hand
+     05 Setup - 06 Playing a Turn - 07 The Combination Rules
+     08 The Scoring Pattern Catalog - 09 Settlement - 10 The Full Game
+   Also flagging, not resolving: the catalogue's "Two Kongs 雙明槓"
+   entry has a known unresolved semantic question between its Chinese
+   label and English gloss, logged before this port began. Left
+   as-is pending Edward's ruling against the source PDF. See
+   WEBSITE_DESIGN_SYSTEM.md for the ruling.)
   Components available anywhere:
     .snap (key/value grid) - .rail (numbered quick-start)
     .rows/.r (definition rows) - .codebar (felt formula strip)
@@ -67,6 +94,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* ========================================================== */
   }
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{ scroll-behavior:smooth; }
   body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
 
   /* ---- NAV (shared with site) ---- */
@@ -155,10 +183,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
     text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
   .rail ol{ list-style:none; counter-reset:pn; }
-  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li{ counter-increment:pn; display:grid; grid-template-columns:26px 150px 1fr; gap:14px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
   .rail li b{ color:var(--ink); }
   .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
-    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+    font-weight:600; font-size:11px; color:var(--vp); }
+  @media (max-width:560px){ .rail li{ grid-template-columns:1fr; row-gap:2px; } }
+
+  /* ---- TABLE OF CONTENTS ---- */
+  .toc{ position:static; display:block; justify-content:normal; align-items:normal; background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:14px 20px; margin:28px auto 0; max-width:960px; }
+  .toc-label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--ink); margin-bottom:6px; }
+  .toc-grid{ display:grid; grid-template-columns:1fr; gap:0 8px; }
+  @media (min-width:640px){ .toc-grid{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:960px){ .toc-grid{ grid-template-columns:1fr 1fr 1fr; } }
+  .toc-item{ display:flex; align-items:baseline; gap:9px; padding:3px 8px; text-decoration:none;
+    border-radius:6px; transition:background 0.15s; }
+  .toc-item:hover{ background:rgba(29,26,21,0.05); }
+  .toc-num{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; font-weight:600; color:var(--vp); min-width:18px; flex-shrink:0; }
+  .toc-title{ font-size:13px; color:var(--ink); line-height:1.25; }
 
   /* ---- DEFINITION ROWS ---- */
   .rows{ border-top:1px solid var(--line-strong); }
@@ -182,6 +224,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
     font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
   .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.wnd{ color:var(--pin); }
+  .tile.wht .frm{ display:inline-block; width:14px; height:14px; border:2px solid var(--pin); border-radius:2px; box-sizing:border-box; }
   .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
   .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
   .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
@@ -286,6 +330,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-links{ display:none; }
     .nav-toggle{ display:block; }
     .band{ padding:56px 20px; }
+    .toc{ margin:20px 18px 0; }
     .snap{ grid-template-columns:112px 1fr; }
     .rows .r{ grid-template-columns:1fr; gap:3px; }
     .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
@@ -403,7 +448,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="hero">
   <div class="ghost">标</div>
-  <div class="kicker">How to Setup and Play</div>
+  <div class="kicker">How to Set Up and Play</div>
   <h1>MCR / Chinese Official</h1>
   <div class="sub">4 Players &#183; The 81-Pattern Catalogue &#183; The Governing-Body Ruleset</div>
   <div class="chips">
@@ -415,8 +460,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc-label">In This Chapter</div>
+  <div class="toc-grid">
+    <a href="#s01" class="toc-item"><span class="toc-num">01</span><span class="toc-title">Snapshot</span></a>
+    <a href="#s02" class="toc-item"><span class="toc-num">02</span><span class="toc-title">The Walkthrough</span></a>
+    <a href="#s03" class="toc-item"><span class="toc-num">03</span><span class="toc-title">Tiles</span></a>
+    <a href="#s04" class="toc-item"><span class="toc-num">04</span><span class="toc-title">Building a Hand</span></a>
+    <a href="#s05" class="toc-item"><span class="toc-num">05</span><span class="toc-title">Setup</span></a>
+    <a href="#s06" class="toc-item"><span class="toc-num">06</span><span class="toc-title">Playing a Turn</span></a>
+    <a href="#s07" class="toc-item"><span class="toc-num">07</span><span class="toc-title">The Combination Rules</span></a>
+    <a href="#s08" class="toc-item"><span class="toc-num">08</span><span class="toc-title">The Scoring Pattern Catalog</span></a>
+    <a href="#s09" class="toc-item"><span class="toc-num">09</span><span class="toc-title">Settlement</span></a>
+    <a href="#s10" class="toc-item"><span class="toc-num">10</span><span class="toc-title">The Full Game</span></a>
+  </div>
+</nav>
+
 <!-- 01 SNAPSHOT -->
-<section class="band on-paper">
+<section id="s01" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">01 &#183; Snapshot</div>
     <h2>The whole game at a glance</h2>
@@ -433,27 +494,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 02 PLAY NOW -->
-<section class="band on-ivory">
+<!-- 02 THE WALKTHROUGH -->
+<section id="s02" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">02 &#183; Play Now</div>
-    <h2>The 60-second on-ramp</h2>
+    <div class="sect-kicker">02 &#183; The Walkthrough</div>
+    <h2>Everything you need for your first hand</h2>
     <div class="rail">
-      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <div class="label">The Goal</div>
+      <div class="codebar" style="text-align:left;">Collect 14 tiles that form four sets of three plus one pair, worth at least 8 points, before anyone else does.</div>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px;">Requirements</div>
       <ol>
-        <li>Four players: East, South, West, North. Draw winds for seats; East is the dealer and goes first.</li>
-        <li>Use the full 144-tile set: three suits 1&#8211;9, the four winds, the three dragons, and the eight flowers and seasons.</li>
-        <li>Build a wall 18 stacks long, 2 high, on each of the four sides. Break it with two dice throws, then deal.</li>
-        <li>Deal so the dealer holds 14 tiles and everyone else holds 13. Reveal any flowers and seasons and draw replacements before play.</li>
-        <li>East &#8594; South &#8594; West &#8594; North: draw, then discard. Claim discards to chow (next player only), pung, or kong.</li>
-        <li>Win with four sets + a pair, but only if the hand is worth at least 8 points on the scoring table. The seats rotate every hand.</li>
+        <li><b>Four players.</b> Seats are East, South, West, North; both seating and play run counterclockwise. Draw winds for seats; whoever draws East is the first dealer.</li>
+        <li><b>144 tiles.</b> Three suits 1&#8211;9 (four copies each), four winds and three dragons (four copies each), plus eight flower and season bonus tiles. Full rules for the bonus tiles are in Section 03.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Setup</div>
+      <ol style="counter-reset:pn 2;">
+        <li><b>Deal.</b> The dealer takes 14 tiles; the other three players take 13 each. The wall-building and dealing procedure is in Section 05.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Pre-Game</div>
+      <ol style="counter-reset:pn 3;">
+        <li><b>Set bonus tiles aside.</b> Reveal any flowers or seasons dealt to you and draw replacements immediately, continuing until you hold none. East goes first, then South, West, North.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Gameplay</div>
+      <ol style="counter-reset:pn 4;">
+        <li><b>Take turns: draw one, discard one.</b> East goes first, then South, West, North, counterclockwise. On your turn, draw one tile from the wall, then discard one face-up. Exception: East (with 14 tiles) discards on the first turn.</li>
+        <li><b>Claim discards (optional).</b> Claiming (chow, pung, or kong) skips your draw, not your discard: take the tile, then discard one from your hand. Chow is restricted to the next player only. Full rules in Section 06.</li>
+        <li><b>Win.</b><span>Your hand must pass two checks: <b>Shape</b> (four sets plus a pair, or a special shape) and <b>Value</b> (at least 8 points; the patterns are in Section 08). Pass both, declare your win. Every seat then rotates one position, whether you won or not &#8211; full rules in Section 10.</span></li>
       </ol>
     </div>
   </div>
 </section>
 
 <!-- 03 TILES -->
-<section class="band on-paper">
+<section id="s03" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">03 &#183; Tiles</div>
     <h2>What's on the table</h2>
@@ -513,44 +586,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. A pung or kong of a dragon, your seat wind, or the round wind scores.</span></div>
     </div>
     <div class="tilegrid">
-      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">北</span><div class="lbl">North &#215;4</div></div>
       <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red Dragon &#215;4</div></div>
       <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green Dragon &#215;4</div></div>
-      <div class="tcell"><span class="tile wht">白</span><div class="lbl">White Dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile wht"><span class="frm"></span></span><div class="lbl">White Dragon &#215;4</div></div>
     </div>
     <div class="rows">
       <div class="r"><b>Flowers &amp; seasons &#183; 8</b><span>Four flowers (梅蘭竹菊), four seasons (春夏秋冬). Never form sets: revealed and replaced the moment they're drawn, and each is worth one point at scoring.</span></div>
     </div>
+    <!-- Edward's ruling: Chrysanthemum=3/West, Bamboo=4/North (supersedes this chapter's earlier 3/4 pairing) -->
     <div class="tilegrid">
-      <div class="tcell"><span class="tile flw cjk">梅</span><div class="lbl">Plum (1)</div></div>
-      <div class="tcell"><span class="tile flw cjk">蘭</span><div class="lbl">Orchid (2)</div></div>
-      <div class="tcell"><span class="tile flw cjk">竹</span><div class="lbl">Bamboo (3)</div></div>
-      <div class="tcell"><span class="tile flw cjk">菊</span><div class="lbl">Chrys. (4)</div></div>
-      <div class="tcell"><span class="tile flw cjk">春</span><div class="lbl">Spring (1)</div></div>
-      <div class="tcell"><span class="tile flw cjk">夏</span><div class="lbl">Summer (2)</div></div>
-      <div class="tcell"><span class="tile flw cjk">秋</span><div class="lbl">Autumn (3)</div></div>
-      <div class="tcell"><span class="tile flw cjk">冬</span><div class="lbl">Winter (4)</div></div>
+      <div class="tcell"><span class="tile flw cjk">梅</span><div class="lbl">Plum (1, East)</div></div>
+      <div class="tcell"><span class="tile flw cjk">蘭</span><div class="lbl">Orchid (2, South)</div></div>
+      <div class="tcell"><span class="tile flw cjk">菊</span><div class="lbl">Chrys. (3, West)</div></div>
+      <div class="tcell"><span class="tile flw cjk">竹</span><div class="lbl">Bamboo (4, North)</div></div>
+      <div class="tcell"><span class="tile flw cjk">春</span><div class="lbl">Spring (1, East)</div></div>
+      <div class="tcell"><span class="tile flw cjk">夏</span><div class="lbl">Summer (2, South)</div></div>
+      <div class="tcell"><span class="tile flw cjk">秋</span><div class="lbl">Autumn (3, West)</div></div>
+      <div class="tcell"><span class="tile flw cjk">冬</span><div class="lbl">Winter (4, North)</div></div>
     </div>
     <div class="codebar">Total: <b>144 tiles</b> = 108 suits + 16 winds + 12 dragons + 8 flowers &amp; seasons</div>
   </div>
 </section>
 
 <!-- 04 BUILDING A HAND -->
-<section class="band on-ivory">
+<section id="s04" class="band on-ivory">
   <div class="band-inner">
     <div class="sect-kicker">04 &#183; Building a Hand</div>
-    <h2>Sets, the pair, and the point floor</h2>
+    <h2>What a winning hand looks like</h2>
+    <p><b>The goal.</b> A winning hand is 14 tiles: four sets, plus one pair &#8211; or one of a handful of special shapes (Seven Pairs, Thirteen Orphans, the knitted-tile hands), listed directly in the catalogue. Between turns you hold 13; the 14th is the tile that completes your hand, whether you draw it yourself or claim it from a discard.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The sets &#183; you need four, any mix</div>
     <div class="rows">
       <div class="r"><b>Sequence (chow)</b><span>Three consecutive tiles, same suit. Claimable from a discard only by the next player in turn order.</span></div>
       <div class="r"><b>Triplet (pung)</b><span>Three identical tiles. Any player may claim a discard to complete one.</span></div>
-      <div class="r"><b>Quad (kong)</b><span>Four identical tiles. Concealed if drawn entirely in hand; exposed if made from a discard, or by adding a drawn fourth tile to an exposed pung. Every kong triggers a replacement draw from the dead wall.</span></div>
-      <div class="r"><b>Pair</b><span>Two identical tiles, the hand's single pair (the "eye"). You may only claim a discard for the pair when that tile completes the whole winning hand.</span></div>
-      <div class="r"><b>Concealed vs. exposed</b><span>A set built only from your own draws is concealed; any set completed by claiming a discard is exposed. Fully Concealed Hand, the Concealed Pungs series, and Melded Hand all turn on this split.</span></div>
+      <div class="r"><b>Quad (kong)</b><span>Four identical tiles. Concealed if drawn entirely in hand; exposed if made from a discard, or by adding a drawn fourth tile to an exposed pung. Every kong triggers a replacement draw; full rules are in Section 06, and its combination-scoring consequences are in Section 07.</span></div>
     </div>
-    <p style="margin-top:14px;"><b>Complete hand:</b> four sets + one pair (14 tiles with the winning tile). A handful of special hands &#8211; Seven Pairs, Thirteen Orphans, the knitted-tile hands &#8211; break this shape and are listed directly in the catalogue.</p>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Any combination of these counts. Your hand does not need one of each.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The pair &#183; exactly one</div>
+    <div class="rows">
+      <div class="r"><b>Pair</b><span>Two identical tiles, the hand's only non-set piece &#8211; also called the eye. Claimable from a discard solely as your winning tile, never mid-hand to build the pair itself.</span></div>
+    </div>
     <div class="note example">
       <span class="ex-label">Example &#183; a legal winning hand</span>
       <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -570,23 +648,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="tile dot stacked"><span class="rk">8</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">8</span><span class="sym">&#9679;</span></span>
         </span>
       </div>
-      <div class="ex-note">Two sequences, two triplets, one pair &#8211; 14 tiles, all one suit plus a single honour. This clears the gate exactly: <b>Half Flush</b> (6) + <b>Dragon Pung</b> (2) = 8 points, no more, no less.</div>
+      <div class="ex-note">Two sequences, two triplets, one pair: one legal mix among many, all one suit plus a single honour. Counting the points:</div>
+      <div class="rows" style="border-top:none; margin-top:8px;">
+        <div class="r"><b>Half Flush</b><span>6 points &#8211; one suit plus honours only.</span></div>
+        <div class="r"><b>Dragon Pung</b><span>2 points &#8211; the Red Dragon triplet.</span></div>
+        <div class="r" style="border-bottom:none;"><b>Total</b><span><b>8 points</b> &#8211; clears the win gate exactly, no more, no less.</span></div>
+      </div>
     </div>
-    <div class="note red"><b>Win gate: at least 8 points</b> Points come only from the 81 scoring patterns, not from the base 8 added at settlement. Completing the shape is the easy part; the work is making sure the hand is worth 8 points or more before you can legally declare it.</div>
-    <h3>The five combination principles</h3>
-    <p>Patterns stack by simple addition, but under strict rules so the same tiles are never scored twice:</p>
+    <p style="margin-top:14px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink);">To win, your hand must pass both checks</p>
     <div class="rows">
-      <div class="r"><b>No double-counting</b><span>If one pattern always implies another, the implied one is not added again.</span></div>
-      <div class="r"><b>No splitting</b><span>Once a set is used for a pattern, its tiles can't be re-split to form a different pattern.</span></div>
-      <div class="r"><b>No identical reuse</b><span>Tiles already used for a pattern can't form that same pattern again with other tiles.</span></div>
-      <div class="r"><b>Take the higher</b><span>When tiles could form two patterns but only one may be scored, score the higher value.</span></div>
-      <div class="r"><b>Account once</b><span>An unused set may be paired with one already-scored set a single time.</span></div>
+      <div class="r"><b>&#9312; Shape</b><span>Four sets + one pair, 14 tiles &#8211; or one of the special shapes above.</span></div>
+      <div class="r"><b>&#9313; Value</b><span>Value is measured in <b>points</b>, this variant's scoring unit. Your hand needs at least 8 points from the 81-pattern catalogue alone &#8211; a separate 8-point base gets added later at settlement (Section 09), but it never counts toward this gate; the two 8s are unrelated. Every way to earn points is in Section 08; the combination rules that govern how they stack are in Section 07.</span></div>
     </div>
+    <p style="margin-top:10px; font-size:13px; line-height:1.55; color:var(--ink-soft);">A hand can pass Shape and still fail Value: a structurally complete hand under 8 points is not a legal win yet, even one tile from finishing. Keep improving it.</p>
   </div>
 </section>
 
 <!-- 05 SETUP -->
-<section class="band on-paper">
+<section id="s05" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">05 &#183; Setup</div>
     <h2>Seats, wall, and the deal</h2>
@@ -596,6 +675,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="diagram">
       <svg viewBox="0 0 360 340" width="360" height="340"><rect x="20" y="20" width="320" height="300" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/><path d="M 274.1 156.8 A 95 95 0 0 0 85.0 170.0 A 95 95 0 0 0 155.4 261.8" fill="none" stroke="#cbb98a" stroke-width="2" stroke-linecap="round" marker-end="url(#sa)"/><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs><rect x="140" y="145" width="80" height="50" rx="6" fill="rgba(243,236,219,0.08)" stroke="#cbb98a" stroke-width="1"/><text x="180" y="174" text-anchor="middle" fill="#cbb98a" font-size="10" letter-spacing="1">TABLE</text><rect x="272" y="118" width="58" height="104" rx="6" fill="none" stroke="#c0341f" stroke-width="2.5"/><text x="301" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#26481;</text><text x="301" y="180" text-anchor="middle" fill="#cbb98a" font-size="10">EAST</text><text x="301" y="195" text-anchor="middle" fill="#ffb4a3" font-size="9">DEALER</text><circle cx="275" cy="170" r="4.5" fill="#c0341f"/><rect x="128" y="34" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="64" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21335;</text><text x="180" y="80" text-anchor="middle" fill="#cbb98a" font-size="10">SOUTH</text><rect x="30" y="118" width="58" height="104" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="59" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#35199;</text><text x="59" y="178" text-anchor="middle" fill="#cbb98a" font-size="10">WEST</text><rect x="128" y="252" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="282" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21271;</text><text x="180" y="298" text-anchor="middle" fill="#cbb98a" font-size="10">NORTH</text><g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle"><circle cx="318" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="318" y="134" fill="#0c3b2e">1</text><circle cx="220" cy="46" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="50" fill="#0c3b2e">2</text><circle cx="76" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="76" y="134" fill="#0c3b2e">3</text><circle cx="220" cy="264" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="268" fill="#0c3b2e">4</text></g></svg>
       <div class="cap"><b>Seating &amp; turn direction.</b> East's panel is outlined in red with the starting dot. The swept arrows run counterclockwise, East &#8594; South &#8594; West &#8594; North, before returning to East.</div>
+    </div>
+    <div class="note red"><b>Three directions in one setup</b> The break is counted one way, the deal runs the other way, and turns run back the first way. Keep them straight and the rest of setup is easy.</div>
+    <div class="diagram">
+      <svg viewBox="0 0 460 150" width="460" height="150">
+        <g font-family="sans-serif">
+          <rect x="20" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.5"/>
+          <text x="80" y="56" text-anchor="middle" font-size="12" fill="#c0341f" font-weight="bold">1. Break point</text>
+          <text x="80" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="80" y="100" text-anchor="middle" font-size="10" fill="#5b554a">count seats from East</text>
+          <rect x="170" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#cbb98a" stroke-width="1.5"/>
+          <text x="230" y="56" text-anchor="middle" font-size="12" fill="#cbb98a" font-weight="bold">2. Deal</text>
+          <text x="230" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">clockwise</text>
+          <text x="230" y="100" text-anchor="middle" font-size="10" fill="#5b554a">tiles leave the wall</text>
+          <rect x="320" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#1f7a4d" stroke-width="1.5"/>
+          <text x="380" y="56" text-anchor="middle" font-size="12" fill="#1f7a4d" font-weight="bold">3. Play</text>
+          <text x="380" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="380" y="100" text-anchor="middle" font-size="10" fill="#5b554a">turns pass round</text>
+          <text x="155" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+          <text x="305" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+        </g>
+      </svg>
+      <div class="cap"><b>The three directions.</b> Counting the break runs counterclockwise from East; dealing then runs clockwise from the break point; turns during play run counterclockwise again, matching the swept arrow in the seating diagram above. The deal and the play sweep opposite ways &#8211; this is the setup step beginners get wrong most often.</div>
     </div>
     <div class="rows">
       <div class="r"><b>Wall</b><span>Each player builds a wall 18 stacks long, 2 tiles high: 36 tiles per side, 144 total. The four sections push together into a closed square.</span></div>
@@ -687,14 +788,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="rows">
       <div class="r"><b>Exchange</b><span>Before the first discard, players in turn starting with East set aside any flower or season tiles face-up and draw replacements from the dead wall. If a replacement is itself a flower or season, it's shown and replaced again, chaining until a normal tile is drawn. A concealed kong already in hand may also be declared and replaced at this point.</span></div>
     </div>
-    <div class="note red"><b>Trap</b> Turn order runs counterclockwise around the players, but tiles are consumed clockwise around the wall from the break. The two directions are opposite.</div>
   </div>
 </section>
 
-<!-- 06 TURN & CALLS -->
-<section class="band on-ivory">
+<!-- 06 PLAYING A TURN -->
+<section id="s06" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <div class="sect-kicker">06 &#183; Playing a Turn</div>
     <h2>Draw, act, discard, react</h2>
     <h3 style="margin-top:0;">Your turn</h3>
     <div class="rows">
@@ -725,34 +825,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 07 SCORING -->
-<section class="band on-paper">
+<!-- 07 THE COMBINATION RULES -->
+<section id="s07" class="band on-paper">
   <div class="band-inner">
-    <div class="sect-kicker">07 &#183; Scoring</div>
-    <h2>Points in, running total out</h2>
-    <p>MCR uses a running tournament score. Points are not a depleting pool you can be knocked out of, and not a per-hand cash settlement &#8211; each player carries a cumulative total that rises across the session. Standings are read off that total at any time.</p>
-    <p>A winning hand scores the sum of every pattern it qualifies for (Section 08), following the five combination principles from Section 04 so nothing is double-counted. A fixed base of 8 is then added at settlement.</p>
-    <h3>Settlement</h3>
-    <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px;">
-      <thead><tr style="background:var(--th, rgba(0,0,0,0.04));"><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);"></th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Who settles</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">How much</th></tr></thead>
-      <tbody>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);"><b>Self-draw</b></td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">All three other players settle</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">each settles (points + 8)</td></tr>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);"><b>Discard win</b></td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">The discarder settles the full hand; the other two settle only the base</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">discarder settles (points + 8) &#183; each other settles 8</td></tr>
-        <tr><td style="padding:7px 10px;"><b>Dealer</b></td><td style="padding:7px 10px;">No special multiplier &#8211; the dealer settles and receives exactly like any seat</td><td style="padding:7px 10px;">same as above</td></tr>
-      </tbody>
-    </table>
-    <div class="codebar">15-point hand, discard win: discarder settles (15+8) = <b>23</b> &#183; each other settles <b>8</b> &#183; winner receives (23+8+8) = <b>39</b></div>
-    <div class="codebar">15-point hand, self-drawn: each of the three settles (15+8) = <b>23</b> &#183; winner receives (23&#215;3) = <b>69</b></div>
-    <div class="note gold"><b>MCR's only "liability" is structural</b> There's no separate pao or responsibility rule. The natural consequence of feeding a big hand is built into the formula above: on a discard win, only the discarder settles the hand's full point value, while the other two settle just the 8-point base. Self-drawing spreads the full cost across all three opponents instead.</div>
+    <div class="sect-kicker">07 &#183; The Combination Rules</div>
+    <h2>How patterns are allowed to stack</h2>
+    <p>Points add up by simple addition &#8211; but under five strict rules that stop the same tiles from scoring twice under two different names. Every pattern in Section 08's catalogue is written assuming you already know these five.</p>
+    <div class="rows">
+      <div class="r"><b>No double-counting</b><span>If one pattern always implies another, the implied one is not added again.</span></div>
+      <div class="r"><b>No splitting</b><span>Once a set is used for a pattern, its tiles can't be re-split to form a different pattern.</span></div>
+      <div class="r"><b>No identical reuse</b><span>Tiles already used for a pattern can't form that same pattern again with other tiles.</span></div>
+      <div class="r"><b>Take the higher</b><span>When tiles could form two patterns but only one may be scored, score the higher value.</span></div>
+      <div class="r"><b>Account once</b><span>An unused set may be paired with one already-scored set a single time.</span></div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Example &#183; no double-counting in practice</span>
+      <div class="ex-note">Two dragon pungs in the same hand technically satisfy "Dragon Pung" (2 points) twice over. No-double-counting says the more specific pattern absorbs the simpler ones it implies, rather than stacking alongside them:</div>
+      <div class="rows" style="border-top:none; margin-top:8px;">
+        <div class="r"><b>Wrong</b><span>Dragon Pung &#215; 2 (4) + Two Dragon Pungs (6) = 10</span></div>
+        <div class="r" style="border-bottom:none;"><b>Correct</b><span>Two Dragon Pungs alone = <b>6</b> &#8211; it already implies both individual Dragon Pungs, so they aren't added on top</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- 08 FAN CATALOG -->
-<section class="band on-ivory">
+<!-- 08 THE SCORING PATTERN CATALOG -->
+<section id="s08" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">08 &#183; The Point Catalogue</div>
-    <h2>Every scoring pattern, complete</h2>
-    <div class="legend">Points stack by simple addition under the five combination principles in Section 04. 81 patterns, 1 to 88 points each.</div>
+    <div class="sect-kicker">08 &#183; The Scoring Pattern Catalog</div>
+    <h2>Every scoring pattern in standard play</h2>
+    <p>This catalogue is your hand's <b>Value</b>, itemized. Every pattern below adds points, and clearing the 8-point win gate means qualifying for enough of them, stacked under the combination rules in Section 07. Keep this section open while you decide what your hand is trying to become.</p>
+    <div class="rows" style="margin-bottom:16px;">
+      <div class="r"><b>Concealed</b><span>A set built only from your own draws, never claimed. Fully Concealed Hand, the Concealed Pungs series, and Melded Hand all turn on this split.</span></div>
+      <div class="r"><b>Exposed</b><span>Any set completed by claiming a discard becomes exposed &#8211; and from then on, your hand is no longer concealed.</span></div>
+    </div>
+    <div class="legend">Points stack by simple addition under the five combination rules in Section 07. 81 patterns, 1 to 88 points each.</div>
     <h3 style="margin-top:0;">Honor Based</h3>
     <div class="cat">
       <div class="y"><span class="nm">Pung of Terminals or Honours<span class="jp">么九刻</span></span><span class="ds">A pung or kong of 1s, 9s, or a non-scoring wind or dragon.</span><span class="pill f1">1</span></div>
@@ -850,7 +957,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="y"><span class="nm">Fully Concealed Hand<span class="jp">不求人</span></span><span class="ds">Fully concealed and won by self-draw.</span><span class="pill f2">4</span></div>
       <div class="y"><span class="nm">Last Tile<span class="jp">和絕張</span></span><span class="ds">Win on the fourth and final copy of a tile, the other three already shown.</span><span class="pill f2">4</span></div>
       <div class="y"><span class="nm">Melded Hand<span class="jp">全求人</span></span><span class="ds">Every set, and the winning pair, completed from discards; win on a discard.</span><span class="pill f2">6</span></div>
-      <div class="y"><span class="nm">Chicken Hand<span class="jp">無番和</span></span><span class="ds">A complete hand that scores nothing else; this point lets it reach the gate.</span><span class="pill f3">8</span></div>
+      <div class="y"><span class="nm">Chicken Hand<span class="jp">無番和</span></span><span class="ds">A complete hand that scores nothing else; its 8 points are exactly enough to reach the gate.</span><span class="pill f3">8</span></div>
       <div class="y"><span class="nm">Last Tile Draw<span class="jp">妙手回春</span></span><span class="ds">Self-draw the very last tile of the live wall.</span><span class="pill f3">8</span></div>
       <div class="y"><span class="nm">Last Tile Claim<span class="jp">海底撈月</span></span><span class="ds">Win on the very last discard of the hand.</span><span class="pill f3">8</span></div>
       <div class="y"><span class="nm">Out with Replacement Tile<span class="jp">槓上開花</span></span><span class="ds">Win on the replacement drawn right after declaring a kong.</span><span class="pill f3">8</span></div>
@@ -864,16 +971,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 09 THE FULL GAME -->
-<section class="band on-paper">
+
+<!-- 09 SETTLEMENT -->
+<section id="s09" class="band on-paper">
   <div class="band-inner">
-    <div class="sect-kicker">09 &#183; The Full Game</div>
+    <div class="sect-kicker">09 &#183; Settlement</div>
+    <h2>Points in, running total out</h2>
+    <p>MCR uses a running tournament score. Points are not a depleting pool you can be knocked out of, and not a per-hand cash settlement &#8211; each player carries a cumulative total that rises across the session. Standings are read off that total at any time.</p>
+    <p>A winning hand scores the sum of every pattern it qualifies for (Section 08), following the five combination rules from Section 07 so nothing is double-counted. A fixed base of 8 is then added at settlement.</p>
+    <h3>Who pays</h3>
+    <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px;">
+      <thead><tr style="background:var(--th, rgba(0,0,0,0.04));"><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);"></th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Who settles</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">How much</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);"><b>Self-draw</b></td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">All three other players settle</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">each settles (points + 8)</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);"><b>Discard win</b></td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">The discarder settles the full hand; the other two settle only the base</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">discarder settles (points + 8) &#183; each other settles 8</td></tr>
+        <tr><td style="padding:7px 10px;"><b>Dealer</b></td><td style="padding:7px 10px;">No special multiplier &#8211; the dealer settles and receives exactly like any seat</td><td style="padding:7px 10px;">same as above</td></tr>
+      </tbody>
+    </table>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; 15 points, discard win</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Discarder settles</b><span>15 + 8 = 23</span></div>
+        <div class="r"><b>Each other player settles</b><span>8 (base only)</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span>23 + 8 + 8 = <b>39</b></span></div>
+      </div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; 15 points, self-drawn</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Each of the three settles</b><span>15 + 8 = 23</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span>23 &#215; 3 = <b>69</b></span></div>
+      </div>
+    </div>
+    <div class="note gold"><b>MCR's only "liability" is structural</b> There's no separate pao or responsibility rule. The natural consequence of feeding a big hand is built into the formula above: on a discard win, only the discarder settles the hand's full point value, while the other two settle just the 8-point base. Self-drawing spreads the full cost across all three opponents instead.</div>
+  </div>
+</section>
+
+<!-- 10 THE FULL GAME -->
+<section id="s10" class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">10 &#183; The Full Game</div>
     <h2>Rounds, ranking, and the finish</h2>
     <div class="rows">
       <div class="r"><b>Dealer rotation</b><span>After every hand, a win or a draw alike, the seat winds rotate one position counterclockwise. There is no dealer repeat: the East seat simply passes to the next player each hand.</span></div>
       <div class="r"><b>Round structure</b><span>A full game is four wind rounds &#8211; East, South, West, North &#8211; of four hands each, 16 hands in all. The prevailing wind advances by round, and over the four rounds every player sits in each of the four seats once.</span></div>
       <div class="r"><b>Tournament reseating</b><span>In organized tournaments, players are also re-seated between wind rounds so everyone faces a fresh mix of opponents. At a fixed home table you can skip this and just rotate seats counterclockwise each hand.</span></div>
-      <div class="r"><b>Exhaustive draw</b><span>If the live wall is used up with no winner, the hand is a draw. No points change hands, there is no tenpai/noten payment, and the seat still rotates as normal into the next hand.</span></div>
+      <div class="r"><b>Exhaustive draw</b><span>If the live wall is used up with no winner, the hand is a draw. No points change hands, there is no other reveal or settlement step, and the seat still rotates as normal into the next hand.</span></div>
       <div class="r"><b>Aborts</b><span>None: no nine-terminals abort, no four-winds abort. A hand ends only with a win or with the wall exhausted.</span></div>
       <div class="r"><b>Dealer bonus</b><span>None at all. The dealer scores and pays exactly like any other seat. Unlike Riichi's renchan, winning as dealer earns no extra and does not extend the deal.</span></div>
       <div class="r"><b>Disruption penalty</b><span>A player who disrupts the wall so a hand cannot continue pays 30 points to each other player.</span></div>
@@ -928,7 +1071,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
     <details class="faq-item">
       <summary>Is there a rule against combining certain patterns on the same hand?</summary>
-      <p>Yes &#8211; five combination principles govern how patterns stack: no double-counting a pattern that's already implied by a bigger one you're also scoring; no re-splitting a set that's already been used for one pattern to make a different pattern; no reusing the same tiles to score the identical pattern twice; when tiles could be read two ways, you always take the higher-scoring reading; and an unused set can only be paired with an already-scored set once. In short: stack everything a hand genuinely qualifies for, but each tile's contribution only gets counted the best way, once.</p>
+      <p>Yes &#8211; five combination rules govern how patterns stack, covering double-counting, re-splitting a set, reusing the same tiles, competing readings, and pairing with an already-scored set. In short: stack everything a hand genuinely qualifies for, but each tile's contribution only counts the best way, once. Full explanation with a worked example is in Section 07.</p>
     </details>
     <details class="faq-item">
       <summary>Do flower or season tiles score extra if they match my own seat?</summary>
@@ -940,7 +1083,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
     <details class="faq-item">
       <summary>What happens if the hand ends in a draw?</summary>
-      <p>No points change hands and there's no tenpai/noten payment step. The seat rotates into the next hand exactly as it would after any other hand.</p>
+      <p>No points change hands and there's no other reveal or settlement step. The seat rotates into the next hand exactly as it would after any other hand.</p>
     </details>
   </div>
 </section>
@@ -1027,7 +1170,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "Is there a rule against combining certain patterns on the same hand?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes - five combination principles govern how patterns stack: no double-counting a pattern that's already implied by a bigger one you're also scoring; no re-splitting a set that's already been used for one pattern to make a different pattern; no reusing the same tiles to score the identical pattern twice; when tiles could be read two ways, you always take the higher-scoring reading; and an unused set can only be paired with an already-scored set once. In short: stack everything a hand genuinely qualifies for, but each tile's contribution only gets counted the best way, once."
+        "text": "Yes - five combination rules govern how patterns stack, covering double-counting, re-splitting a set, reusing the same tiles, competing readings, and pairing with an already-scored set. In short: stack everything a hand genuinely qualifies for, but each tile's contribution only counts the best way, once. Full explanation with a worked example is in Section 07."
       }
     },
     {
@@ -1051,7 +1194,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "What happens if the hand ends in a draw?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No points change hands and there's no tenpai/noten payment step. The seat rotates into the next hand exactly as it would after any other hand."
+        "text": "No points change hands and there's no other reveal or settlement step. The seat rotates into the next hand exactly as it would after any other hand."
       }
     }
   ]
@@ -1059,7 +1202,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <section class="srcband">
-  <p>This is the full chapter version, built from the official MCR 2021 (ZC2021) ruleset and <i>MCR_A_GUIDE_TO_MAHJONG</i>.</p>
+  <p>This is a guide to MCR Mahjong, built from the official MCR 2021 (ZC2021) ruleset and <i>MCR_A_GUIDE_TO_MAHJONG</i>.</p>
 </section>
 
 <section class="fbband">
@@ -1095,6 +1238,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="book.html">Book</a></li>
       <li><a href="tiles.html">Tiles</a></li>
       <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://buymeacoffee.com/mahjongarchive" target="_blank" rel="noopener">Support</a></li>
     </ul>
   </div>
   <p>MCR (MAHJONG COMPETITION RULES) &#183; FULL CHAPTER</p>

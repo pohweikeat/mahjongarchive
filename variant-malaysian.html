@@ -19,10 +19,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     3. .hero ghost kanji + kicker + h1 + sub + chips
     4. The "on" class in the nav dropdown (marks the current variant)
     5. Content inside each numbered section (structure stays identical)
-  Section order (fixed for all nine variants):
-    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
-    05 Setup - 06 The turn & the calls - 07 Scoring
-    08 Fan/yaku catalog - 09 The full game
+  Section order (base template, nine sections):
+    01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a hand
+    05 Setup - 06 Playing a Turn - 07 The Scoring Pattern Catalog
+    08 Settlement - 09 The full game
+  A variant with its own signature mechanic (a wildcard, a bonus-tile
+  family, etc.) gets an extra numbered section for it, positioned where
+  a reader needs the mechanic explained before it recurs elsewhere,
+  not folded into a fine-print aside. This is a per-variant decision,
+  confirmed with Edward before building, not a default.
+  (Malaysian pilot, 2026-07-17: 02/06/07/08 renamed and 07/08 swapped vs.
+   the original template names "Play Now / The turn & the calls / Scoring /
+   Fan catalog" in that order. See WEBSITE_DESIGN_SYSTEM.md for the ruling.)
+  (Malaysian, 2026-07-17: the fei wildcard promoted to its own Section 07,
+   moved out of Section 03's brief intro + Section 06's fine-print block.
+   Malaysian's actual order is now:
+     01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a Hand
+     05 Setup - 06 Playing a Turn - 07 Fei - 08 The Scoring Pattern Catalog
+     09 Settlement - 10 The Full Game
+   See WEBSITE_DESIGN_SYSTEM.md for the ruling.)
   Components available anywhere:
     .snap (key/value grid) - .rail (numbered quick-start)
     .rows/.r (definition rows) - .codebar (felt formula strip)
@@ -67,6 +82,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* ========================================================== */
   }
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{ scroll-behavior:smooth; }
   body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
 
   /* ---- NAV (shared with site) ---- */
@@ -155,10 +171,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
     text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
   .rail ol{ list-style:none; counter-reset:pn; }
-  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li{ counter-increment:pn; display:grid; grid-template-columns:26px 150px 1fr; gap:14px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
   .rail li b{ color:var(--ink); }
   .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
-    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+    font-weight:600; font-size:11px; color:var(--vp); }
+  @media (max-width:560px){ .rail li{ grid-template-columns:1fr; row-gap:2px; } }
+
+  /* ---- TABLE OF CONTENTS ---- */
+  .toc{ position:static; display:block; justify-content:normal; align-items:normal; background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:14px 20px; margin:28px auto 0; max-width:960px; }
+  .toc-label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--ink); margin-bottom:6px; }
+  .toc-grid{ display:grid; grid-template-columns:1fr; gap:0 8px; }
+  @media (min-width:640px){ .toc-grid{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:960px){ .toc-grid{ grid-template-columns:1fr 1fr 1fr; } }
+  .toc-item{ display:flex; align-items:baseline; gap:9px; padding:3px 8px; text-decoration:none;
+    border-radius:6px; transition:background 0.15s; }
+  .toc-item:hover{ background:rgba(29,26,21,0.05); }
+  .toc-num{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; font-weight:600; color:var(--vp); min-width:18px; flex-shrink:0; }
+  .toc-title{ font-size:13px; color:var(--ink); line-height:1.25; }
 
   /* ---- DEFINITION ROWS ---- */
   .rows{ border-top:1px solid var(--line-strong); }
@@ -182,12 +212,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
     font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
   .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.wnd{ color:var(--pin); }
+  .tile.wht .frm{ display:inline-block; width:14px; height:14px; border:2px solid var(--pin); border-radius:2px; box-sizing:border-box; }
   .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
   .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
   .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
   .tile.aka{ color:var(--chun); background:linear-gradient(#fff,#fbe4df); border-color:var(--chun); }
   .tile.flw{ color:var(--gold); }
-  .tile.fly{ color:var(--pin); font-weight:800; }
+  .tile.fly{ color:var(--chun); font-weight:800; }
   .tile.side{ transform:rotate(-90deg); margin:0 7px; }
   .tile.stacked{ flex-direction:column; gap:0; min-width:28px; height:36px; padding:3px 4px; }
   .tile.stacked .rk{ font-family:"Spline Sans Mono",monospace; font-weight:700; font-size:13px; line-height:1; }
@@ -216,7 +248,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .note.example .ex-hand{ font-family:"Spline Sans Mono", monospace; font-size:15px; letter-spacing:0.02em; color:var(--ink); line-height:1.9; }
   .note.example .ex-hand .grp{ display:inline-block; padding:2px 7px; margin:2px 3px 2px 0; border-radius:5px; background:var(--paper, #fff); border:1px solid var(--line-strong); }
   .note.example .ex-note{ margin-top:10px; font-size:12.5px; color:var(--ink-soft); font-family:"Inter",sans-serif; letter-spacing:0; }
-  .note b:first-child{ display:block; font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
+  .note > b:first-child{ display:block; font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px;
     letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
   .note.red{ background:rgba(192,52,31,0.07); }
   .note.red b:first-child{ color:var(--chun); }
@@ -287,6 +319,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-links{ display:none; }
     .nav-toggle{ display:block; }
     .band{ padding:56px 20px; }
+    .toc{ margin:20px 18px 0; }
     .snap{ grid-template-columns:112px 1fr; }
     .rows .r{ grid-template-columns:1fr; gap:3px; }
     .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
@@ -404,7 +437,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="hero">
   <div class="ghost">马</div>
-  <div class="kicker">How to Setup and Play</div>
+  <div class="kicker">How to Set Up and Play</div>
   <h1>Malaysian Mahjong</h1>
   <div class="sub">3-Player &#183; Dots-Only &#183; The Fei Wildcard &#183; 5&#8211;15 Minute Hands</div>
   <div class="chips">
@@ -416,8 +449,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc-label">In This Chapter</div>
+  <div class="toc-grid">
+    <a href="#s01" class="toc-item"><span class="toc-num">01</span><span class="toc-title">Snapshot</span></a>
+    <a href="#s02" class="toc-item"><span class="toc-num">02</span><span class="toc-title">The Walkthrough</span></a>
+    <a href="#s03" class="toc-item"><span class="toc-num">03</span><span class="toc-title">Tiles</span></a>
+    <a href="#s04" class="toc-item"><span class="toc-num">04</span><span class="toc-title">Building a Hand</span></a>
+    <a href="#s05" class="toc-item"><span class="toc-num">05</span><span class="toc-title">Setup</span></a>
+    <a href="#s06" class="toc-item"><span class="toc-num">06</span><span class="toc-title">Playing a Turn</span></a>
+    <a href="#s07" class="toc-item"><span class="toc-num">07</span><span class="toc-title">Fei</span></a>
+    <a href="#s08" class="toc-item"><span class="toc-num">08</span><span class="toc-title">The Scoring Pattern Catalog</span></a>
+    <a href="#s09" class="toc-item"><span class="toc-num">09</span><span class="toc-title">Settlement</span></a>
+    <a href="#s10" class="toc-item"><span class="toc-num">10</span><span class="toc-title">The Full Game</span></a>
+  </div>
+</nav>
+
 <!-- 01 SNAPSHOT -->
-<section class="band on-paper">
+<section id="s01" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">01 &#183; Snapshot</div>
     <h2>The whole game at a glance</h2>
@@ -428,33 +477,45 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div>Win gate</div><div>At least 5 fan: hand fan + flower fan combined</div>
       <div>Rounds</div><div>None fixed. Winner becomes next dealer; session ends by table agreement.</div>
       <div>Scoring</div><div>Direct payout &#183; fan count &#183; 5-fan floor, 10-fan cap (爆番)</div>
-      <div>Signature</div><div>The fei (飛): a wild that completes almost any set, can be redeemed back, and four in hand is an instant win</div>
+      <div>Signature</div><div>The fei (飛) is this variant's joker: a wild that completes almost any set, can be redeemed back into your hand, and wins instantly if you hold all four</div>
     </div>
     <p class="muted">Best for groups of exactly three, players who want fast hands (5&#8211;15 min) and like a wildcard mechanic over deep scoring math.</p>
   </div>
 </section>
 
 <!-- 02 PLAY NOW -->
-<section class="band on-ivory">
+<section id="s02" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">02 &#183; Play Now</div>
-    <h2>The 60-second on-ramp</h2>
+    <div class="sect-kicker">02 &#183; The Walkthrough</div>
+    <h2>Everything you need for your first hand</h2>
     <div class="rail">
-      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <div class="label">The Goal</div>
+      <div class="codebar" style="text-align:left;">Collect 14 tiles that form four sets of three plus one pair, worth at least 5 fan, before anyone else does.</div>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px;">Requirements</div>
       <ol>
-        <li>Three players: East, South, West. No North seat; every hand is treated as an East-round hand.</li>
-        <li>84 tiles: the dot suit 1&#8211;9, seven honours, four fei, and the flower/animal/head bonus group.</li>
-        <li>Each player builds a wall 14 stacks long, 2 high. Highest of two dice is first dealer (East).</li>
-        <li>Deal: dealer 14 tiles, South and West 13 each. Reveal bonus tiles and draw replacements first.</li>
-        <li>East &#8594; South &#8594; West: draw, then discard. Claim discards to chow (next player, dots only), pong, or kong; a fei can stand in for almost any tile.</li>
-        <li>Win with four sets + a pair and at least 5 fan. The winner deals the next hand.</li>
+        <li><b>Three players.</b> Seats are called East, South, and West; there is no North seat. Roll two dice; the highest roll is the first dealer and sits East.</li>
+        <li><b>84 tiles.</b> The dot suit 1&#8211;9 (four of each), the four winds and three dragons (four of each), four fei jokers, and sixteen bonus tiles. No characters, no bamboo: dots are the only number suit.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Setup</div>
+      <ol style="counter-reset:pn 2;">
+        <li><b>Deal.</b> The dealer takes 14 tiles; the other two players take 13 each. The wall-building and dealing procedure is in Section 05.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Pre-Game</div>
+      <ol style="counter-reset:pn 3;">
+        <li><b>Set bonus tiles aside.</b> Any flower, season, animal, or head tile never joins your hand. Place it face-up beside your hand and draw a replacement. It scores extra at the end. This applies whenever you draw one, now or mid-game.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Gameplay</div>
+      <ol style="counter-reset:pn 4;">
+        <li><b>Take turns: draw one, discard one.</b> East goes first, then South, then West. On your turn, draw one tile from the wall, then discard one face-up. That is the whole loop. Exception: East (with 14 tiles) discards on the first turn.</li>
+        <li><b>Claim discards (optional).</b> Claiming (pong, kong, or chow) skips your draw, not your discard: take the tile, then discard one from your hand. Full rules in Section 06.</li>
+        <li><b>Win.</b><span>Your hand must pass two checks: <b>Shape</b> (four sets plus a pair) and <b>Value</b> (worth at least 5 fan; the patterns in Section 08 are where fan comes from). Pass both, declare your win. The winner deals the next hand.</span></li>
       </ol>
     </div>
   </div>
 </section>
 
 <!-- 03 TILES -->
-<section class="band on-paper">
+<section id="s03" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">03 &#183; Tiles</div>
     <h2>What's on the table</h2>
@@ -482,69 +543,70 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. Form triplets/kongs only, never sequences.</span></div>
     </div>
     <div class="tilegrid">
-      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Chun &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Hatsu &#215;4</div></div>
-      <div class="tcell"><span class="tile wht">白</span><div class="lbl">Haku &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red Dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green Dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile wht"><span class="frm"></span></span><div class="lbl">White Dragon &#215;4</div></div>
     </div>
     <div class="rows">
-      <div class="r"><b>Bonus &#183; 16</b><span>Four seasons, four flowers, four animals, four heads. Never join a set: set aside on draw, replaced immediately, scored separately at the end.</span></div>
+      <div class="r"><b>Flowers &amp; seasons &#183; 8</b><span>Four flowers, four seasons, each numbered 1&#8211;4. Malaysian is a 3-player table, so No.1&#8211;3 tie to East, South, West &#8211; and No.4, with no North seat to own it, scores for anyone. Never join a set: set aside on draw, replaced immediately, scored separately at the end.</span></div>
+    </div>
+    <!-- Edward's ruling: Chrysanthemum=3/West, Bamboo=4/Anyone (supersedes this chapter's earlier 3/4 pairing) -->
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile flw cjk">梅</span><div class="lbl">Plum (1, East)</div></div>
+      <div class="tcell"><span class="tile flw cjk">蘭</span><div class="lbl">Orchid (2, South)</div></div>
+      <div class="tcell"><span class="tile flw cjk">菊</span><div class="lbl">Chrysanth. (3, West)</div></div>
+      <div class="tcell"><span class="tile flw cjk">竹</span><div class="lbl">Bamboo (4, Anyone)</div></div>
+      <div class="tcell"><span class="tile flw cjk">春</span><div class="lbl">Spring (1, East)</div></div>
+      <div class="tcell"><span class="tile flw cjk">夏</span><div class="lbl">Summer (2, South)</div></div>
+      <div class="tcell"><span class="tile flw cjk">秋</span><div class="lbl">Autumn (3, West)</div></div>
+      <div class="tcell"><span class="tile flw cjk">冬</span><div class="lbl">Winter (4, Anyone)</div></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Animals &amp; heads &#183; 8</b><span>Four animals, four heads. Malaysian has no Singaporean-style "Bite" pairing, so these simply join the bonus group: melded face-up on draw, replaced immediately, each worth 1 fan on its own at the end.</span></div>
     </div>
     <div class="tilegrid">
-      <div class="tcell"><span class="tile flw cjk">春</span><div class="lbl">Spring</div></div>
-      <div class="tcell"><span class="tile flw cjk">夏</span><div class="lbl">Summer</div></div>
-      <div class="tcell"><span class="tile flw cjk">秋</span><div class="lbl">Autumn</div></div>
-      <div class="tcell"><span class="tile flw cjk">冬</span><div class="lbl">Winter</div></div>
-      <div class="tcell"><span class="tile flw cjk">梅</span><div class="lbl">Plum</div></div>
-      <div class="tcell"><span class="tile flw cjk">蘭</span><div class="lbl">Orchid</div></div>
-      <div class="tcell"><span class="tile flw cjk">竹</span><div class="lbl">Bamboo</div></div>
-      <div class="tcell"><span class="tile flw cjk">菊</span><div class="lbl">Chrysanth.</div></div>
       <div class="tcell"><span class="tile flw cjk">貓</span><div class="lbl">Cat</div></div>
-      <div class="tcell"><span class="tile flw cjk">鼠</span><div class="lbl">Rat</div></div>
+      <div class="tcell"><span class="tile flw cjk">鼠</span><div class="lbl">Mouse</div></div>
       <div class="tcell"><span class="tile flw cjk">雞</span><div class="lbl">Rooster</div></div>
       <div class="tcell"><span class="tile flw cjk">蟲</span><div class="lbl">Centipede</div></div>
-      <div class="tcell"><span class="tile" style="font-size:18px;">&#128100;</span><div class="lbl">Head &#215;4</div></div>
+      <div class="tcell"><span class="tile flw cjk">J</span><div class="lbl">Head &#215;4</div></div>
     </div>
     <div class="rows">
-      <div class="r"><b>Fei (飛) &#183; 4</b><span>Malaysian's defining extra tile. Functions like a joker: a true wild that can stand in for almost any tile when completing a set, can later be swapped back for the real tile, and four fei in hand is its own instant-win condition. Full mechanics in Section 04.</span></div>
+      <div class="r"><b>Fei (飛) &#183; 4</b><span>Malaysian's joker: a true wildcard that stands in for almost any tile when completing a set, can later be swapped back for the real tile, and holding all four is an instant win. Full rules in Section 07.</span></div>
     </div>
-    <div class="tilegrid" style="grid-template-columns:repeat(4,minmax(64px,1fr)); max-width:280px;">
-      <div class="tcell"><span class="tile cjk fly">飛</span><div class="lbl">fei &#215;4</div></div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile cjk fly">飛</span><div class="lbl">Fei &#215;4</div></div>
     </div>
     <div class="codebar">Total: <b>84 tiles</b> = 36 dots + 16 winds + 12 dragons + 4 fei + 16 bonus</div>
   </div>
 </section>
 
 <!-- 04 BUILDING A HAND -->
-<section class="band on-ivory">
+<section id="s04" class="band on-ivory">
   <div class="band-inner">
     <div class="sect-kicker">04 &#183; Building a Hand</div>
-    <h2>Sets, the pair, and the fei</h2>
+    <h2>What a winning hand looks like</h2>
+    <p><b>The goal.</b> A winning hand is 14 tiles: four sets, plus one pair. Between turns you hold 13; the 14th is the tile that completes your hand, whether you draw it yourself or claim it from a discard.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The sets &#183; you need four, any mix</div>
     <div class="rows">
-      <div class="r"><b>Sequence (chow)</b><span>Three consecutive dots. Only the next player in turn may claim one; only from dots.</span></div>
-      <div class="r"><b>Triplet (pong)</b><span>Three identical tiles: dots, winds, or dragons. Any player may claim a discard for one.</span></div>
-      <div class="r"><b>Quad (kong)</b><span>Four identical tiles, concealed or exposed (a fourth added to an already-claimed pong).</span></div>
-      <div class="r"><b>Pair</b><span>Two identical tiles, the hand's fifth, non-set component.</span></div>
-      <div class="r"><b>Concealed vs. exposed</b><span>Built entirely from your own draws = concealed. Claiming from a discard makes that set exposed. Several maximum hands and the no-flower bonus require staying fully concealed.</span></div>
+      <div class="r"><b>Sequence (chow)</b><span>Three consecutive dots, such as 4-5-6. Only the player after you in turn order may claim one from a discard, and only in dots: winds and dragons never form sequences.</span></div>
+      <div class="r"><b>Triplet (pong)</b><span>Three identical tiles: dots, winds, or dragons. Any player may claim a discard to complete one.</span></div>
+      <div class="r"><b>Quad (kong)</b><span>Four identical tiles, counting as a single set. Declaring one earns you a replacement draw; how and when you can form one is in Section 06.</span></div>
     </div>
-    <h3>Fei as a wild</h3>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Any combination of these counts: four triplets, four sequences, or anything in between. Your hand does not need one of each.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The pair &#183; exactly one</div>
     <div class="rows">
-      <div class="r"><b>Pong</b><span>One fei completes a pong. Two fei may pong a discard together. Three fei cannot pong: that counts toward the Four Flying win instead.</span></div>
-      <div class="r"><b>Chow</b><span>One fei may complete a chow claimed from a discard. Two fei claimed together count as a pong, not a chow, but two fei can form a concealed chow within your own hand.</span></div>
-      <div class="r"><b>Pair</b><span>Two fei may serve as the winning pair in an ordinary hand.</span></div>
-      <div class="r"><b>Kong</b><span>A fei may never be part of a kong.</span></div>
-      <div class="r"><b>As a flower</b><span>A fei may instead be declared a bonus tile for +1 fan, if the hand is short of the 5-fan minimum. Irreversible once declared.</span></div>
-      <div class="r"><b>Redeeming a fei</b><span>Exposed a fei to stand for a real tile, then drew that exact tile yourself: swap it in and take the fei back. Counts as a self-draw if you were already tenpai.</span></div>
+      <div class="r"><b>Pair</b><span>Two identical tiles. Every winning hand needs exactly one pair alongside its four sets.</span></div>
     </div>
-    <p style="margin-top:14px;"><b>Complete hand:</b> four sets + one pair (14 tiles with the winning tile). Chows from dots only; triplets and kongs from any tile, including honours.</p>
     <div class="note example">
       <span class="ex-label">Example &#183; a legal winning hand</span>
       <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
         <span class="grp" style="display:inline-flex; gap:1px;">
-          <span class="tile cjk">東</span><span class="tile cjk">東</span><span class="tile cjk">東</span>
+          <span class="tile cjk wnd">東</span><span class="tile cjk wnd">東</span><span class="tile cjk wnd">東</span>
         </span>
         <span class="grp" style="display:inline-flex; gap:1px;">
           <span class="tile cjk red">中</span><span class="tile cjk red">中</span><span class="tile cjk red">中</span>
@@ -559,15 +621,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span>
         </span>
       </div>
-      <div class="ex-note">Four triplets and a pair &#8211; 14 tiles, no chows at all. This is <b>All triplets</b>, 3 fan, plus the East pung and the Red Dragon pung each add their own fan on top &#8211; well clear of the 5-fan floor.</div>
+      <div class="ex-note">Four triplets and a pair: one legal mix among many, this one happens to use no sequences at all. Say you won this from the East seat. Counting the fan, line by line:</div>
+      <div class="rows" style="border-top:none; margin-top:8px;">
+        <div class="r"><b>East pong</b><span>2 fan (East's own wind; 1 fan if you sit South or West)</span></div>
+        <div class="r"><b>Red Dragon pong</b><span>1 fan</span></div>
+        <div class="r"><b>All triplets</b><span>3 fan</span></div>
+        <div class="r" style="border-bottom:none;"><b>Total</b><span><b>6 fan</b> &#8211; clears the 5-fan gate. From South or West this same hand totals exactly 5, still a legal win.</span></div>
+      </div>
     </div>
-    <div class="note red"><b>Win gate: at least 5 fan</b> Hand fan + flower fan combined. A structurally complete hand worth 3 or 4 fan is not yet a legal win.</div>
-    <div class="note gold"><b>Using a fei as a bonus tile</b> If your completed hand is short of the 5-fan minimum, you may declare one of your fei tiles as a bonus tile instead of a wild &#8211; it scores +1 fan like a flower, and you draw a replacement from the live wall. This action cannot be reversed: once declared, that fei is permanently a bonus tile for the rest of the hand and can never be reclaimed as a wild or swapped back.</div>
+    <p style="margin-top:14px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink);">To win, your hand must pass both checks</p>
+    <div class="rows">
+      <div class="r"><b>&#9312; Shape</b><span>Four sets + one pair, 14 tiles.</span></div>
+      <div class="r"><b>&#9313; Value</b><span>Value is measured in <b>fan</b>, this variant's scoring unit. Your hand needs at least 5 fan, counting hand patterns and bonus tiles together. Every way to earn fan is in Section 08.</span></div>
+    </div>
+    <p style="margin-top:10px; font-size:13px; line-height:1.55; color:var(--ink-soft);">A hand can pass Shape and still fail Value: perfectly formed but worth only 3 or 4 fan is not a legal win yet. Keep improving it.</p>
   </div>
 </section>
 
 <!-- 05 SETUP -->
-<section class="band on-paper">
+<section id="s05" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">05 &#183; Setup</div>
     <h2>Seats, wall, and the deal</h2>
@@ -577,6 +649,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="diagram">
       <svg viewBox="0 0 360 340" width="360" height="340"><rect x="20" y="20" width="320" height="300" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/><path d="M 274.1 156.8 A 95 95 0 0 0 88.0 158.0" fill="none" stroke="#cbb98a" stroke-width="2" stroke-linecap="round" marker-end="url(#sa)"/><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs><rect x="140" y="145" width="80" height="50" rx="6" fill="rgba(243,236,219,0.08)" stroke="#cbb98a" stroke-width="1"/><text x="180" y="174" text-anchor="middle" fill="#cbb98a" font-size="10" letter-spacing="1">TABLE</text><rect x="272" y="118" width="58" height="104" rx="6" fill="none" stroke="#c0341f" stroke-width="2.5"/><text x="301" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#26481;</text><text x="301" y="180" text-anchor="middle" fill="#cbb98a" font-size="10">EAST</text><text x="301" y="195" text-anchor="middle" fill="#ffb4a3" font-size="9">DEALER</text><circle cx="275" cy="170" r="4.5" fill="#c0341f"/><rect x="128" y="34" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="64" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21335;</text><text x="180" y="80" text-anchor="middle" fill="#cbb98a" font-size="10">SOUTH</text><rect x="30" y="118" width="58" height="104" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="59" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#35199;</text><text x="59" y="178" text-anchor="middle" fill="#cbb98a" font-size="10">WEST</text><rect x="128" y="252" width="104" height="58" rx="6" fill="none" stroke="#54635b" stroke-width="1.2" stroke-dasharray="4 4"/><text x="180" y="278" text-anchor="middle" fill="#6f7d75" font-size="10">NORTH</text><text x="180" y="293" text-anchor="middle" fill="#6f7d75" font-size="8.5">(no seat &#183; 3 players)</text><g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle"><circle cx="318" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="318" y="134" fill="#0c3b2e">1</text><circle cx="220" cy="46" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="50" fill="#0c3b2e">2</text><circle cx="76" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="76" y="134" fill="#0c3b2e">3</text></g></svg>
       <div class="cap"><b>Seating &amp; dice count, 3-player adaptation.</b> East's panel is outlined in red with the starting dot; the swept arrow runs counterclockwise, East &#8594; South &#8594; West, before returning to East. North is omitted entirely &#8211; there is no fourth wall on this table.</div>
+    </div>
+    <div class="note red"><b>Three directions in one setup</b> The break is counted one way, the deal runs the other way, and turns run back the first way. Keep them straight and the rest of setup is easy.</div>
+    <div class="diagram">
+      <svg viewBox="0 0 460 150" width="460" height="150">
+        <g font-family="sans-serif">
+          <rect x="20" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.5"/>
+          <text x="80" y="56" text-anchor="middle" font-size="12" fill="#c0341f" font-weight="bold">1. Break point</text>
+          <text x="80" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="80" y="100" text-anchor="middle" font-size="10" fill="#5b554a">count seats from East</text>
+          <rect x="170" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#cbb98a" stroke-width="1.5"/>
+          <text x="230" y="56" text-anchor="middle" font-size="12" fill="#cbb98a" font-weight="bold">2. Deal</text>
+          <text x="230" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">clockwise</text>
+          <text x="230" y="100" text-anchor="middle" font-size="10" fill="#5b554a">tiles leave the wall</text>
+          <rect x="320" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#1f7a4d" stroke-width="1.5"/>
+          <text x="380" y="56" text-anchor="middle" font-size="12" fill="#1f7a4d" font-weight="bold">3. Play</text>
+          <text x="380" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="380" y="100" text-anchor="middle" font-size="10" fill="#5b554a">turns pass round</text>
+          <text x="155" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+          <text x="305" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+        </g>
+      </svg>
+      <div class="cap"><b>The three directions.</b> Counting the break runs counterclockwise from East; dealing then runs clockwise from the break point; turns during play run counterclockwise again, matching the swept arrow in the seating diagram above. The deal and the play sweep opposite ways &#8211; this is the setup step beginners get wrong most often.</div>
     </div>
     <div class="rows">
       <div class="r"><b>Wall</b><span>Each of the three players builds a wall 14 stacks &#215; 2 tiles (28 per side). The fourth, North side stays open.</span></div>
@@ -714,23 +808,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="codebar">Dealer = 14 tiles &#183; South &amp; West = 13 tiles each</div>
     <div class="rows">
-      <div class="r"><b>Exchange</b><span>East draws first, then South, then West: reveal bonus tiles, draw replacements from the tail of the live wall in that order. If a player draws another bonus tile as their replacement, it is set aside rather than immediately re-replaced &#8211; that player waits for West to finish their first replacement pass. Only once West's first pass is complete does East begin a second round of replacement, followed by South, then West again if needed. This continues, alternating full passes, until no one is holding an unreplaced bonus tile.</span></div>
+      <div class="r"><b>Exchange</b><span>East draws first, then South, then West: reveal bonus tiles, draw replacements from the tail of the live wall (the stacks on the right side of the break point) in that order. If a player draws another bonus tile as their replacement, it is set aside rather than immediately re-replaced &#8211; that player waits for West to finish their first replacement pass. Only once West's first pass is complete does East begin a second round of replacement, followed by South, then West again if needed. This continues, alternating full passes, until no one is holding an unreplaced bonus tile.</span></div>
     </div>
     <div class="note gold"><b>Clean hand (邋遢 / 門清)</b> A player who never draws or holds any bonus tile across the entire hand qualifies for a maximum-scoring "clean" win.</div>
-    <div class="note green"><b>Trap</b> Turn order runs East &#8594; South &#8594; West, but tiles are drawn moving away from the break point in the wall. The two directions are not the same.</div>
   </div>
 </section>
 
 <!-- 06 TURN & CALLS -->
-<section class="band on-ivory">
+<section id="s06" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
-    <h2>Draw, act, discard, react</h2>
+    <div class="sect-kicker">06 &#183; Playing a Turn</div>
+    <h2>Your turn, and claiming other players' discards</h2>
     <h3 style="margin-top:0;">Your turn</h3>
     <div class="rows">
       <div class="r"><b>1 &#183; Draw</b><span>One tile from the live wall.</span></div>
       <div class="r"><b>Mandatory</b><span>If the tile is a bonus tile, set it aside face-up and draw a replacement immediately. Keep drawing replacements until you hold a regular tile.</span></div>
-      <div class="r"><b>2 &#183; Act (optional)</b><span>Declare a kong (draw a replacement) &#183; reclaim an exposed fei by swapping in the real tile (a self-draw if already tenpai) &#183; declare a fei as a bonus tile, irreversible &#183; declare a win by self-draw.</span></div>
+      <div class="r"><b>2 &#183; Act (optional)</b><span>Declare a kong (draw a replacement) &#183; reclaim an exposed fei by swapping in the real tile (a self-draw if you're already ready to win) &#183; declare a fei as a bonus tile, irreversible &#183; declare a win by self-draw.</span></div>
       <div class="r"><b>3 &#183; Discard</b><span>One tile face-up into your own pool.</span></div>
     </div>
     <h3>Reactions to a discard</h3>
@@ -738,15 +831,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="r"><b>Pong</b><span>Any player, matching pair &#8594; triplet. A fei may stand in; two fei may pong together, three may not.</span></div>
       <div class="r"><b>Kong</b><span>Claim a discard to complete a kong from an exposed pong. Draw a replacement.</span></div>
       <div class="r"><b>Chow</b><span>Next player only, dots only. One fei may complete it. Honours never form sequences.</span></div>
-      <div class="r"><b>Win</b><span>Structurally complete and clears the 5-fan gate.</span></div>
+      <div class="r"><b>Win</b><span>Your hand is complete and worth at least 5 fan.</span></div>
     </div>
     <div class="codebar">Priority: <b>WIN</b> &gt; <b>PONG / KONG</b> &gt; <b>CHOW</b> &nbsp;&#183;&nbsp; tied wins: nearer in turn order after the discarder &nbsp;&#183;&nbsp; pong/kong always beats a competing chow</div>
     <p>After any claim, the claimed tile joins the exposed group, the claimer discards, and play resumes from the claimer. The skipped player loses their turn that round.</p>
     <h3>Declaring a win: the checks</h3>
     <div class="rows">
       <div class="r"><b>&#9312; Shape</b><span>Four sets + one pair.</span></div>
-      <div class="r"><b>&#9313; Gate</b><span>Hand fan + flower fan reach at least 5. If not, you cannot call mahjong yet.</span></div>
-      <div class="r"><b>&#9314; Blocked?</b><span>No. Malaysian has no furiten rule, no missed-win restriction, and no dead-hand rule.</span></div>
+      <div class="r"><b>&#9313; Gate</b><span>Your hand's Value clears the win gate: hand fan + flower fan reach at least 5. If not, you cannot declare a win yet.</span></div>
+      <div class="r"><b>&#9314; Blocked?</b><span>No. Malaysian has no missed-win restriction and no dead-hand rule. If your hand is complete and worth 5 fan, nothing stops you from calling it.</span></div>
       <div class="r"><b>&#9315; Declare</b><span>Self-draw: announce, reveal, keep the winning tile visibly separate. Discard win: announce, reveal, leave the winning tile in the discarder's pool.</span></div>
       <div class="r"><b>&#9316; False win (詐胡)</b><span>Declaring with fewer than 5 fan: the false-declaring player pays both opponents the maximum (爆) amount.</span></div>
     </div>
@@ -754,50 +847,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 07 SCORING -->
-<section class="band on-paper">
+<!-- 07 FEI -->
+<section id="s07" class="band on-paper">
   <div class="band-inner">
-    <div class="sect-kicker">07 &#183; Scoring</div>
-    <h2>Fan in, payments out</h2>
-    <p>Direct payout: no starting point pool, no running bank. Each hand settles immediately as a direct payment between players. A minimum of 5 fan to win at all; a maximum of 10 fan, beyond which any hand scores as a doubled maximum (爆番) regardless of true count.</p>
-    <div class="codebar">base = <b>fan &#215; 100</b> &nbsp;&#183;&nbsp; floor 5 fan (500) &nbsp;&#183;&nbsp; cap 10+ fan &#8594; doubled max (2,000)</div>
-    <h3>Settlement</h3>
+    <div class="sect-kicker">07 &#183; Fei</div>
+    <h2>How the wildcard works</h2>
+    <p>Section 03 introduces the fei as Malaysian's wildcard: a joker that can stand in for almost any tile. Every situation it comes up in, from claiming a discard to redeeming it back for the real tile, is here.</p>
     <div class="rows">
-      <div class="r"><b>Self-draw</b><span>Both opponents settle the same: 2&#215; base each.</span></div>
-      <div class="r"><b>Discard win</b><span>Discarder settles 2&#215; base. The other opponent settles 1&#215; base.</span></div>
-      <div class="r"><b>Fei add-on</b><span>Every fei the winner holds adds +200 to each settlement listed above.</span></div>
-      <div class="r"><b>Liability (pao)</b><span>A single discard that feeds a maximum hand makes the discarder liable for both shares: their own discard-win share is doubled again to cover both. Fei add-on applies once, on top. The other opponent settles nothing.</span></div>
+      <div class="r"><b>Pong</b><span>One fei can complete a pong. Two fei can pong a discard together. Three fei cannot: that combination only counts toward the Four Flying instant win.</span></div>
+      <div class="r"><b>Chow</b><span>One fei can complete a chow claimed from a discard. Two fei claimed together always count as a pong, never a chow. Inside your own concealed hand (tiles you drew yourself and kept hidden), though, two fei may sit in a chow.</span></div>
+      <div class="r"><b>Pair</b><span>Two fei can serve as the pair in an ordinary hand.</span></div>
+      <div class="r"><b>Kong</b><span>Never. A kong must be four real tiles, no exceptions.</span></div>
+      <div class="r"><b>As a bonus tile</b><span>If your hand falls short of the 5-fan minimum, you may declare one fei as a bonus tile instead of a wild. It scores +1 fan like a flower, and you draw a replacement from the live wall. This cannot be undone: once declared, that fei is permanently a bonus tile for the rest of the hand and can never be reclaimed as a wild or swapped back.</span></div>
+      <div class="r"><b>Redeeming a fei</b><span>If you used a fei to stand in for a tile in an exposed set, and you later draw that real tile yourself, you may swap the real tile in. The fei returns to your hand as a free wild. If you were ready to win (one tile from a complete hand) and the returned fei completes it, this counts as a self-drawn win.</span></div>
     </div>
-    <div class="codebar">6 fan, self-draw: base 600 &#183; each opponent settles <b>1,200</b> &#183; winner receives <b>2,400</b></div>
-    <div class="codebar">7 fan, discard win: base 700 &#183; discarder settles <b>1,400</b>, other opponent settles <b>700</b> &#183; winner receives <b>2,100</b></div>
-    <div class="codebar">5 fan, self-draw, 3 fei: base 500 + fei add-on 600 &#183; each opponent settles (1,000+600) = <b>1,600</b> &#183; winner receives <b>3,200</b></div>
-    <div class="codebar">Maximum hand, discard win, 2 fei: base 2,000 + fei add-on 400 &#183; discarder settles (4,000+400) = <b>4,400</b>, other settles (2,000+400) = <b>2,400</b> &#183; winner receives <b>6,800</b></div>
-    <div class="codebar">Same hand, pao applies: discarder's already-doubled share (4,000) doubles again to <b>8,000</b>, plus the 400 fei add-on once &#183; other opponent settles <b>0</b> &#183; winner receives <b>8,400</b></div>
-    <h3>Kong bonus settlements</h3>
-    <p>Every kong triggers an instant bonus settlement, separate from the hand's main settlement:</p>
-    <div class="rows">
-      <div class="r"><b>Concealed kong</b><span>All four tiles drawn and held. Each of the other two players settles 1,000 to the declarer (2,000 total).</span></div>
-      <div class="r"><b>Called kong</b><span>Fourth tile claimed from a discard. Only the discarder settles 1,000 to the caller.</span></div>
-      <div class="r"><b>Melded kong</b><span>Self-drawn fourth tile added to an exposed pong. Each of the other two players settles 500 to the declarer (1,000 total).</span></div>
-      <div class="r"><b>Timing</b><span>Settle instantly on declaration, or hold and settle together at session end. Agree before play starts.</span></div>
-    </div>
-    <h3>Loser-vs-loser settlement &#183; optional</h3>
-    <p>After the winner is settled, the two losers may compare hands and settle the difference between themselves, never involving the winner:</p>
-    <div class="rows">
-      <div class="r"><b>Fan difference</b><span>&#215; 100 per fan, lower to higher. A loser below the 5-fan floor counts as 0 fan for this comparison only.</span></div>
-      <div class="r"><b>Fei difference</b><span>&#215; 200 per fei, fewer to more.</span></div>
-      <div class="r"><b>Net</b><span>The two comparisons combine into one net transfer.</span></div>
-    </div>
-    <div class="codebar">B has 7 fan, C has 2 fan (1 fei): fan diff 700 (C&#8594;B) &#183; fei diff 200 (B&#8594;C) &#183; net: C settles B <b>500</b></div>
-    <div class="codebar">B has 7 fan (1 fei), C has 5 fan (2 fei): fan diff 200 (C&#8594;B) &#183; fei diff 200 (B&#8594;C) &#183; net: <b>0</b>, the two differences cancel out</div>
   </div>
 </section>
 
-<!-- 08 FAN CATALOG -->
-<section class="band on-ivory">
+<!-- 08 SCORING PATTERN CATALOG -->
+<section id="s08" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">08 &#183; The Fan Catalog</div>
-    <h2>Every scoring pattern, complete</h2>
+    <div class="sect-kicker">08 &#183; The Scoring Pattern Catalog</div>
+    <h2>Every scoring pattern in standard play</h2>
+    <p>This catalog is your hand's <b>Value</b>, itemized. Every pattern below adds fan, and building toward the 5-fan win gate means building toward these: keep this section open while you decide what your hand is trying to become.</p>
+    <div class="rows" style="margin-bottom:16px;">
+      <div class="r"><b>Concealed</b><span>A set built entirely from your own draws, never shown until you win. Several of the biggest-scoring patterns below require staying fully concealed.</span></div>
+      <div class="r"><b>Exposed</b><span>The moment you claim a discard, that set is placed face-up and becomes exposed. Faster to build, but it closes off the concealed-only patterns.</span></div>
+    </div>
     <div class="legend">Fan stacks: a hand scores every pattern it satisfies, plus bonus-tile fan.</div>
     <h3 style="margin-top:0;">Honor Based</h3>
     <div class="cat">
@@ -814,7 +890,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <h3>Sequence Based</h3>
     <div class="cat">
-      <div class="y"><span class="nm">All sequences<span class="jp">平糊</span></span><span class="ds">Four chows plus a pair.</span><span class="pill f4">4</span></div>
+      <div class="y"><span class="nm">All sequences<span class="jp">平糊</span></span><span class="ds">Four chows plus a non-honor pair.</span><span class="pill f4">4</span></div>
     </div>
     <h3>Triplet Based</h3>
     <div class="cat">
@@ -861,19 +937,85 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 09 THE FULL GAME -->
-<section class="band on-paper">
+<!-- 09 SETTLEMENT -->
+<section id="s09" class="band on-paper">
   <div class="band-inner">
-    <div class="sect-kicker">09 &#183; The Full Game</div>
+    <div class="sect-kicker">09 &#183; Settlement</div>
+    <h2>After a win: who pays what</h2>
+    <p>A hand ends the moment someone declares a win. Settlement is what happens next: the two losing players pay the winner, in points, before the tiles are shuffled for the next hand. &#8220;Settles&#8221; means those points transfer from that player to the winner. You may hear this called &#8220;paying&#8221; at the table: same thing, different word.</p>
+    <p>Malaysian keeps this simple. There is no starting point pool and no running bank: every hand settles immediately as direct payments between players. How much moves depends on three things: the winner's fan count (from the patterns in Section 08), how they won (self-draw or off a discard), and how many fei they hold. Two boundaries frame it all: 5 fan is the minimum to win at all, and 10 fan is the ceiling, beyond which any hand scores as a doubled maximum (爆番) regardless of its true count.</p>
+    <div class="codebar">base = <b>fan &#215; 100</b> &nbsp;&#183;&nbsp; floor 5 fan (500) &nbsp;&#183;&nbsp; cap 10+ fan &#8594; doubled max (爆番, 2,000)</div>
+    <h3>The settlement rules</h3>
+    <div class="rows">
+      <div class="r"><b>Self-draw</b><span>Both opponents settle the same: 2&#215; base each.</span></div>
+      <div class="r"><b>Discard win</b><span>Discarder settles 2&#215; base. The other opponent settles 1&#215; base.</span></div>
+      <div class="r"><b>Fei add-on</b><span>Every fei the winner holds adds +200 to each settlement listed above.</span></div>
+      <div class="r"><b>Liability (pao)</b><span>A single discard that feeds a maximum hand makes the discarder liable for both shares: their own discard-win share is doubled again to cover both. Fei add-on applies once, on top. The other opponent settles nothing.</span></div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; 6 fan, self-draw</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Base</b><span>6 fan &#215; 100 = 600</span></div>
+        <div class="r"><b>Each opponent settles</b><span>2&#215; base = 1,200</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span><b>2,400</b></span></div>
+      </div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; 7 fan, discard win</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Base</b><span>7 fan &#215; 100 = 700</span></div>
+        <div class="r"><b>Discarder settles</b><span>2&#215; base = 1,400</span></div>
+        <div class="r"><b>Other opponent settles</b><span>1&#215; base = 700</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span><b>2,100</b></span></div>
+      </div>
+    </div>
+    <h3>Kong bonus settlements</h3>
+    <p>Every kong triggers an instant bonus settlement, separate from the hand's main settlement:</p>
+    <div class="rows">
+      <div class="r"><b>Concealed kong</b><span>All four tiles drawn and held. Each of the other two players settles 1,000 to the declarer (2,000 total).</span></div>
+      <div class="r"><b>Called kong</b><span>Fourth tile claimed from a discard. Only the discarder settles 1,000 to the caller.</span></div>
+      <div class="r"><b>Melded kong</b><span>Self-drawn fourth tile added to an exposed pong. Each of the other two players settles 500 to the declarer (1,000 total).</span></div>
+      <div class="r"><b>Timing</b><span>Settle instantly on declaration, or hold and settle together at session end. Agree before play starts.</span></div>
+    </div>
+    <h3>Loser-vs-loser settlement &#183; optional</h3>
+    <p>After the winner is settled, the two losers may compare hands and settle the difference between themselves, never involving the winner:</p>
+    <div class="rows">
+      <div class="r"><b>Fan difference</b><span>&#215; 100 per fan, lower to higher. A loser below the 5-fan floor counts as 0 fan for this comparison only.</span></div>
+      <div class="r"><b>Fei difference</b><span>&#215; 200 per fei, fewer to more.</span></div>
+      <div class="r"><b>Net</b><span>The two comparisons combine into one net transfer.</span></div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; B has 7 fan, C has 2 fan (1 fei)</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Fan difference</b><span>700, C &#8594; B</span></div>
+        <div class="r"><b>Fei difference</b><span>200, B &#8594; C</span></div>
+        <div class="r" style="border-bottom:none;"><b>Net</b><span>C settles B <b>500</b></span></div>
+      </div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; B has 7 fan (1 fei), C has 5 fan (2 fei)</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Fan difference</b><span>200, C &#8594; B</span></div>
+        <div class="r"><b>Fei difference</b><span>200, B &#8594; C</span></div>
+        <div class="r" style="border-bottom:none;"><b>Net</b><span><b>0</b> &#8211; the two differences cancel out</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 THE FULL GAME -->
+<section id="s10" class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">10 &#183; The Full Game</div>
     <h2>Sessions, rounds, and endings</h2>
-    <div class="note gold"><b>Not Riichi-style renchan</b> Malaysian's dealer rule is a genuine outlier among the variants in this book. It is not "East repeats on a win, otherwise rotates" &#8211; it is "whoever wins becomes the next East," regardless of which seat they were just sitting in. Think of it closer to a winner-stays-on mechanic than a fixed rotation.</div>
+    <div class="note gold"><b>A dealer rule unlike any other variant</b> Malaysian's dealer rule is a genuine outlier among the variants in this book. It is not "the dealer repeats on a win, otherwise the seat rotates." Instead, whoever wins any hand becomes the next dealer, regardless of which seat they were sitting in. Think winner-stays-on, not a fixed rotation.</div>
     <div class="rows">
       <div class="r"><b>Dealer rule</b><span>Whoever wins any hand &#8211; dealer or not &#8211; becomes the dealer for the next hand. On a drawn hand the dealer simply stays in their seat, rather than the seat rotating or passing to whoever drew the final tile.</span></div>
       <div class="r"><b>Round structure</b><span>None fixed. No East/South round, and no source states how many hands make "a complete game." This is treated as genuinely open &#8211; most likely a table-agreed stopping point rather than a fixed standard.</span></div>
       <div class="r"><b>Session end</b><span>Ends whenever the table agrees to stop: an agreed number of hands, a time limit, or by consensus. Hands run 5&#8211;15 minutes, so this is rarely a long wait.</span></div>
       <div class="r"><b>Winner</b><span>Most points at session end. Because Malaysian has no formal round count, there is no built-in tiebreaker beyond table agreement &#8211; settle ties however the group prefers before starting, if it matters to them.</span></div>
       <div class="r"><b>Aborts</b><span>None. No nine-terminals, four-winds, or equivalent abortive draw. A hand only ends without a winner when the wall is exhausted.</span></div>
-      <div class="r"><b>Exhaustive draw</b><span>Wall runs out with no winner: the hand ends in a draw. The dealer remains the same person for the next hand &#8211; a drawn game does not rotate the seat. No tenpai/noten reveal or payment.</span></div>
+      <div class="r"><b>Exhaustive draw</b><span>Wall runs out with no winner: the hand ends in a draw. The dealer remains the same person for the next hand &#8211; a drawn game does not rotate the seat. Unlike some variants, there is no check or payment for players who were close to winning: everyone simply moves on.</span></div>
     </div>
   </div>
 </section>
@@ -895,7 +1037,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
     <details class="faq-item">
       <summary>Can I rob a concealed kong the way I can rob an exposed one?</summary>
-      <p>No &#8211; Robbing the Kong is defined as winning the tile someone adds to an exposed kong, meaning an already-exposed pung being promoted. A concealed kong is placed all at once from your own hand, so there's no equivalent moment to rob.</p>
+      <p>No &#8211; Robbing the Kong is defined as winning the tile someone adds to an exposed kong, meaning an already-exposed pong being promoted. A concealed kong is placed all at once from your own hand, so there's no equivalent moment to rob.</p>
     </details>
     <details class="faq-item">
       <summary>Does the dealer keep their seat after winning, or does it always rotate?</summary>
@@ -903,11 +1045,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
     <details class="faq-item">
       <summary>What happens if the hand ends in a draw?</summary>
-      <p>The dealer simply stays in their seat for the next hand &#8211; a drawn game doesn't rotate the seat, and it doesn't pass to whoever happened to draw the final tile either. There's no tenpai/noten reveal-and-payment step.</p>
+      <p>The dealer simply stays in their seat for the next hand &#8211; a drawn game doesn't rotate the seat, and it doesn't pass to whoever happened to draw the final tile either. There's no check or payment for players who were close to winning: everyone simply moves on.</p>
     </details>
     <details class="faq-item">
       <summary>Does Malaysian have a matched-pair bonus for animal tiles, like Singaporean's Bite?</summary>
-      <p>No. Malaysian has the same four animal tiles (Cat, Rat, Rooster, Centipede), but each just scores 1 fan on its own, individually &#8211; there's no bonus for holding two specific matching animals together the way Singaporean rewards Rooster+Centipede or Cat+Mouse. Malaysian does have its own quartet bonus, though: completing all four tiles in any one bonus sub-group (all four flowers, all four seasons, and so on) adds 1 extra fan, and holding the complete set of all sixteen bonus tiles is one of the maximum-cap hands.</p>
+      <p>No. Malaysian has the same four animal tiles (Cat, Mouse, Rooster, Centipede), but each just scores 1 fan on its own, individually &#8211; there's no bonus for holding two specific matching animals together the way Singaporean rewards Rooster+Centipede or Cat+Mouse. Malaysian does have its own quartet bonus, though: completing all four tiles in any one bonus sub-group (all four flowers, all four seasons, and so on) adds 1 extra fan, and holding the complete set of all sixteen bonus tiles is one of the maximum-cap hands.</p>
     </details>
     <details class="faq-item">
       <summary>Does holding zero bonus tiles all hand actually score big in Malaysian?</summary>
@@ -934,8 +1076,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Yes, as a fallback &#8211; if your hand is just short of the 5-fan minimum, a fei may instead be counted as a flower, worth +1 fan, to help you clear the gate.</p>
     </details>
     <details class="faq-item">
-      <summary>What happens if I redeem a fei while I'm already tenpai?</summary>
-      <p>If you'd exposed a fei standing in for a real tile, and you then draw that real tile yourself, you can swap it into your hand and take the fei back. If you're already tenpai when that swap-in draw happens, it counts as a self-draw.</p>
+      <summary>What happens if I redeem a fei while I'm ready to win?</summary>
+      <p>If you'd exposed a fei standing in for a real tile, and you then draw that real tile yourself, you can swap it into your hand. The fei returns to you as a free wild. If you were already ready to win, and that returned fei is what completes your hand, it counts as a self-draw.</p>
     </details>
     <details class="faq-item">
       <summary>If two players both want to pong the same discard using different fei combinations, who gets priority?</summary>
@@ -970,7 +1112,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "Can I rob a concealed kong the way I can rob an exposed one?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No - Robbing the Kong is defined as winning the tile someone adds to an exposed kong, meaning an already-exposed pung being promoted. A concealed kong is placed all at once from your own hand, so there's no equivalent moment to rob."
+        "text": "No - Robbing the Kong is defined as winning the tile someone adds to an exposed kong, meaning an already-exposed pong being promoted. A concealed kong is placed all at once from your own hand, so there's no equivalent moment to rob."
       }
     },
     {
@@ -986,7 +1128,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "What happens if the hand ends in a draw?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The dealer simply stays in their seat for the next hand - a drawn game doesn't rotate the seat, and it doesn't pass to whoever happened to draw the final tile either. There's no tenpai/noten reveal-and-payment step."
+        "text": "The dealer simply stays in their seat for the next hand - a drawn game doesn't rotate the seat, and it doesn't pass to whoever happened to draw the final tile either. There's no check or payment for players who were close to winning: everyone simply moves on."
       }
     },
     {
@@ -994,7 +1136,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "Does Malaysian have a matched-pair bonus for animal tiles, like Singaporean's Bite?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Malaysian has the same four animal tiles (Cat, Rat, Rooster, Centipede), but each just scores 1 fan on its own, individually - there's no bonus for holding two specific matching animals together the way Singaporean rewards Rooster+Centipede or Cat+Mouse. Malaysian does have its own quartet bonus, though: completing all four tiles in any one bonus sub-group (all four flowers, all four seasons, and so on) adds 1 extra fan, and holding the complete set of all sixteen bonus tiles is one of the maximum-cap hands."
+        "text": "No. Malaysian has the same four animal tiles (Cat, Mouse, Rooster, Centipede), but each just scores 1 fan on its own, individually - there's no bonus for holding two specific matching animals together the way Singaporean rewards Rooster+Centipede or Cat+Mouse. Malaysian does have its own quartet bonus, though: completing all four tiles in any one bonus sub-group (all four flowers, all four seasons, and so on) adds 1 extra fan, and holding the complete set of all sixteen bonus tiles is one of the maximum-cap hands."
       }
     },
     {
@@ -1047,10 +1189,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     },
     {
       "@type": "Question",
-      "name": "What happens if I redeem a fei while I'm already tenpai?",
+      "name": "What happens if I redeem a fei while I'm ready to win?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If you'd exposed a fei standing in for a real tile, and you then draw that real tile yourself, you can swap it into your hand and take the fei back. If you're already tenpai when that swap-in draw happens, it counts as a self-draw."
+        "text": "If you'd exposed a fei standing in for a real tile, and you then draw that real tile yourself, you can swap it into your hand. The fei returns to you as a free wild. If you were already ready to win, and that returned fei is what completes your hand, it counts as a self-draw."
       }
     },
     {
@@ -1066,7 +1208,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <section class="srcband">
-  <p>This is the full chapter version, built from <i>How_to_setup_Malaysian_3P_Mahjong.pdf</i>, with rulings on unresourced points made by Edward, the author.</p>
+  <p>This is a guide to Malaysian Mahjong, built from <i>How_to_setup_Malaysian_3P_Mahjong.pdf</i>, with rulings on unresourced points made by Edward, the author.</p>
 </section>
 
 <section class="fbband">
@@ -1102,6 +1244,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="book.html">Book</a></li>
       <li><a href="tiles.html">Tiles</a></li>
       <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://buymeacoffee.com/mahjongarchive" target="_blank" rel="noopener">Support</a></li>
     </ul>
   </div>
   <p>MALAYSIAN &#183; FULL CHAPTER</p>

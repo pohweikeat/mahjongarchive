@@ -19,10 +19,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     3. .hero ghost kanji + kicker + h1 + sub + chips
     4. The "on" class in the nav dropdown (marks the current variant)
     5. Content inside each numbered section (structure stays identical)
-  Section order (fixed for all nine variants):
-    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
-    05 Setup - 06 The turn & the calls - 07 Scoring
-    08 Fan/yaku catalog - 09 The full game
+  Section order (base template, nine sections):
+    01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a hand
+    05 Setup - 06 Playing a Turn - 07 The Scoring Pattern Catalog
+    08 Settlement - 09 The full game
+  A variant with its own signature mechanic (a wildcard, a bonus-tile
+  family, etc.) gets an extra numbered section for it, positioned where
+  a reader needs the mechanic explained before it recurs elsewhere,
+  not folded into a fine-print aside. This is a per-variant decision,
+  confirmed with Edward before building, not a default.
+  (Sanma, 2026-07-17: ported to the new format. 02 was "Play Now," 06 was
+   "The Turn & the Calls," 07 was "The North Pull (Kita)," 08 was "Dora,"
+   09 was "Scoring," and the Yaku Catalog sat at the end before The Full
+   Game. Sanma carries two signature-mechanic sections, not one: Kita
+   (its own turn-action mechanic) and Dora (inherited from Riichi).
+   Edward's ruling: both sit together, after the Catalog and before
+   Settlement &#8211; grouping "everything that adds han" (Catalog, then its
+   two bonus-value mechanics) before "how han becomes points" (Settlement).
+   This differs from Riichi's Catalog-then-Dora-then-Settlement placement
+   only in that Sanma has two bonus mechanics grouped together rather
+   than one; the underlying logic (patterns before modifiers, modifiers
+   before payment) is the same. Sanma's actual order is now:
+     01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a Hand
+     05 Setup - 06 Playing a Turn - 07 The Scoring Pattern Catalog
+     08 The North Pull (Kita) - 09 Dora - 10 Settlement - 11 The Full Game
+   See WEBSITE_DESIGN_SYSTEM.md for the ruling.)
   Components available anywhere:
     .snap (key/value grid) - .rail (numbered quick-start)
     .rows/.r (definition rows) - .codebar (felt formula strip)
@@ -67,6 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* ========================================================== */
   }
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{ scroll-behavior:smooth; }
   body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
 
   /* ---- NAV (shared with site) ---- */
@@ -155,10 +177,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
     text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
   .rail ol{ list-style:none; counter-reset:pn; }
-  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li{ counter-increment:pn; display:grid; grid-template-columns:26px 150px 1fr; gap:14px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
   .rail li b{ color:var(--ink); }
   .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
-    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+    font-weight:600; font-size:11px; color:var(--vp); }
+  @media (max-width:560px){ .rail li{ grid-template-columns:1fr; row-gap:2px; } }
+
+  /* ---- TABLE OF CONTENTS ---- */
+  .toc{ position:static; display:block; justify-content:normal; align-items:normal; background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:14px 20px; margin:28px auto 0; max-width:960px; }
+  .toc-label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--ink); margin-bottom:6px; }
+  .toc-grid{ display:grid; grid-template-columns:1fr; gap:0 8px; }
+  @media (min-width:640px){ .toc-grid{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:960px){ .toc-grid{ grid-template-columns:1fr 1fr 1fr; } }
+  .toc-item{ display:flex; align-items:baseline; gap:9px; padding:3px 8px; text-decoration:none;
+    border-radius:6px; transition:background 0.15s; }
+  .toc-item:hover{ background:rgba(29,26,21,0.05); }
+  .toc-num{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; font-weight:600; color:var(--vp); min-width:18px; flex-shrink:0; }
+  .toc-title{ font-size:13px; color:var(--ink); line-height:1.25; }
 
   /* ---- DEFINITION ROWS ---- */
   .rows{ border-top:1px solid var(--line-strong); }
@@ -182,6 +218,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
     font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
   .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.wnd{ color:var(--pin); }
+  .tile.wht .frm{ display:inline-block; width:14px; height:14px; border:2px solid var(--pin); border-radius:2px; box-sizing:border-box; }
   .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
   .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
   .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
@@ -285,6 +323,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-links{ display:none; }
     .nav-toggle{ display:block; }
     .band{ padding:56px 20px; }
+    .toc{ margin:20px 18px 0; }
     .snap{ grid-template-columns:112px 1fr; }
     .rows .r{ grid-template-columns:1fr; gap:3px; }
     .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
@@ -402,7 +441,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="hero">
   <div class="ghost">三</div>
-  <div class="kicker">How to Setup and Play</div>
+  <div class="kicker">How to Set Up and Play</div>
   <h1>Japanese Sanma</h1>
   <div class="sub">3-Player &#183; Delta of Riichi &#183; High-Tempo, High-Variance</div>
   <div class="chips">
@@ -414,14 +453,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc-label">In This Chapter</div>
+  <div class="toc-grid">
+    <a href="#s01" class="toc-item"><span class="toc-num">01</span><span class="toc-title">Snapshot</span></a>
+    <a href="#s02" class="toc-item"><span class="toc-num">02</span><span class="toc-title">The Walkthrough</span></a>
+    <a href="#s03" class="toc-item"><span class="toc-num">03</span><span class="toc-title">Tiles</span></a>
+    <a href="#s04" class="toc-item"><span class="toc-num">04</span><span class="toc-title">Building a Hand</span></a>
+    <a href="#s05" class="toc-item"><span class="toc-num">05</span><span class="toc-title">Setup</span></a>
+    <a href="#s06" class="toc-item"><span class="toc-num">06</span><span class="toc-title">Playing a Turn</span></a>
+    <a href="#s07" class="toc-item"><span class="toc-num">07</span><span class="toc-title">The Scoring Pattern Catalog</span></a>
+    <a href="#s08" class="toc-item"><span class="toc-num">08</span><span class="toc-title">The North Pull (Kita)</span></a>
+    <a href="#s09" class="toc-item"><span class="toc-num">09</span><span class="toc-title">Dora</span></a>
+    <a href="#s10" class="toc-item"><span class="toc-num">10</span><span class="toc-title">Settlement</span></a>
+    <a href="#s11" class="toc-item"><span class="toc-num">11</span><span class="toc-title">The Full Game</span></a>
+  </div>
+</nav>
+
 <!-- 01 SNAPSHOT -->
-<section class="band on-paper">
+<section id="s01" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">01 &#183; Snapshot</div>
     <h2>The whole game at a glance</h2>
     <div class="snap">
       <div>Players</div><div>3 &#183; East / South / West &#183; no North seat &#183; play runs counterclockwise</div>
-      <div>Tiles</div><div>108: man keeps only 1 and 9, full pin and sou, all 7 honours. No flowers, seasons, or bonus tiles.</div>
+      <div>Tiles</div><div>108: characters trimmed to 1 and 9 only, full dots and bamboo, all 7 honours. No flowers, seasons, or bonus tiles.</div>
       <div>Hand</div><div>13 tiles (dealer 14 before discarding) &#183; 4 sets + 1 pair</div>
       <div>Win gate</div><div>At least 1 yaku. Dora alone does not count &#8211; including a North pull, which adds dora but no yaku.</div>
       <div>Calls</div><div>No chii. Pon and kan only, from any player.</div>
@@ -433,34 +489,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 02 PLAY NOW -->
-<section class="band on-ivory">
+<!-- 02 THE WALKTHROUGH -->
+<section id="s02" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">02 &#183; Play Now</div>
-    <h2>The 60-second on-ramp</h2>
-    <div class="note green"><b>Read this chapter as a delta</b> Sanma <i>is</i> Japanese Riichi with three players and a shrunken tile set. Everything not listed as different &#8211; riichi, furiten, fu and han counting, the yaku list, the dora-reading rules &#8211; is identical to the Riichi chapter. If your table already plays Riichi, the rail below is the whole game.</div>
+    <div class="sect-kicker">02 &#183; The Walkthrough</div>
+    <h2>Everything you need for your first hand</h2>
+    <div class="note green"><b>Read this chapter as a delta</b> Sanma <i>is</i> Japanese Riichi with three players and a shrunken tile set. Everything not called out as different here or elsewhere in this chapter is identical to the Riichi chapter. If your table already plays Riichi, skim the walkthrough below for what's changed and treat the rest as a refresher.</div>
     <div class="rail">
-      <div class="label">&#9654; If you already play Riichi, change only these things</div>
+      <div class="label">The Goal</div>
+      <div class="codebar" style="text-align:left;">Collect 14 tiles that form four sets of three plus one pair, worth at least 1 han from yaku alone, before anyone else does.</div>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px;">Requirements</div>
       <ol>
-        <li>Three players: East, South, West. There is no North seat; players just rotate through the three.</li>
-        <li>Remove 2 through 8 of man. Keep only 1-man and 9-man, plus the full pin and sou suits and all honours. 108 tiles total.</li>
-        <li>No chii. You cannot claim a discard for a sequence. Pon and kan are still allowed, from any player.</li>
-        <li>The North tile is a bonus dora. On your turn, set a North aside face-up ("kita"), score it as +1 dora, and draw a replacement from the dead wall.</li>
-        <li>Tsumo pays less than ron. With no fourth player to cover the missing share, a self-draw collects less than the same hand won on a discard.</li>
-        <li>Everything else &#8211; riichi, ippatsu, ura-dora, fu, the scoring table, the win gate &#8211; is your Riichi game unchanged.</li>
+        <li><b>Three players.</b> Seats are East, South, and West; there is no North seat, and both seating and play run counterclockwise. Draw lots for seats; whoever draws East is the first dealer.</li>
+        <li><b>108 tiles.</b> Full dots and bamboo suits (1&#8211;9, four copies each) and all seven honours, but characters keep only their two terminals, 1 and 9. No flowers or bonus tiles &#8211; this is Riichi's tile set with the characters suit trimmed down.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Setup</div>
+      <ol style="counter-reset:pn 2;">
+        <li><b>Deal.</b> The dealer takes 14 tiles; the other two players take 13 each. One dora indicator is flipped from the dead wall before play starts. The wall-building and dealing procedure is in Section 05.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Gameplay</div>
+      <ol style="counter-reset:pn 3;">
+        <li><b>Take turns: draw one, discard one.</b> East goes first, then South, then West, counterclockwise. On your turn, draw one tile from the wall, then discard one face-up. Exception: East (with 14 tiles) discards on the first turn.</li>
+        <li><b>Claim discards (optional).</b> Claiming (pon or kan &#8211; no chii in Sanma) skips your draw, not your discard: take the tile, then discard one from your hand. Full rules in Section 06.</li>
+        <li><b>Win.</b><span>Your hand must pass two checks: <b>Shape</b> (four sets plus a pair, or a special shape) and <b>Value</b> (at least 1 han, from yaku only; the patterns are in Section 07). Pass both, declare your win.</span></li>
       </ol>
     </div>
   </div>
 </section>
 
 <!-- 03 TILES -->
-<section class="band on-paper">
+<section id="s03" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">03 &#183; Tiles</div>
     <h2>What's on the table</h2>
-    <p>Sanma trims the four-player set in one place: the man (character) suit is cut down to its two terminals. Everything else &#8211; the full pin and sou suits, all four winds, all three dragons &#8211; is the standard Riichi set, four of each kind. There are still no flowers, seasons, or bonus tiles. The total drops from 136 to 108.</p>
+    <p>Sanma trims the four-player set in one place: the characters suit is cut down to its two terminals. Everything else &#8211; the full dots and bamboo suits, all four winds, all three dragons &#8211; is the standard Riichi set, four of each kind. There are still no flowers, seasons, or bonus tiles. The total drops from 136 to 108.</p>
     <div class="rows">
-      <div class="r"><b>Man &#183; 8</b><span>2-man through 8-man are removed. Only the 1 and the 9 stay in, four copies each. Keeping the terminals is what lets Thirteen Orphans and All Terminals still be built.</span></div>
+      <div class="r"><b>Characters &#183; 8</b><span>2 through 8 of characters are removed. Only the 1 and the 9 stay in, four copies each. Keeping the terminals is what lets Thirteen Orphans and All Terminals still be built.</span></div>
     </div>
     <div class="suitblock">
       <div class="suitrow">
@@ -473,11 +537,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="rows">
-      <div class="r"><b>Pin &amp; Sou &#183; 72</b><span>Full suits, 1&#8211;9, four copies each, untouched from four-player Riichi. The 1 of bamboo still commonly shows a bird rather than a single stick.</span></div>
+      <div class="r"><b>Dots &amp; Bamboo &#183; 72</b><span>Full suits, 1&#8211;9, four copies each, untouched from four-player Riichi. The 1 of bamboo still commonly shows a bird rather than a single stick.</span></div>
     </div>
     <div class="suitblock">
       <div class="suitrow">
-        <div class="suitlabel"><b>Circles</b><br><span class="cjk">筒</span> &#183; pinzu</div>
+        <div class="suitlabel"><b>Dots</b><br><span class="cjk">筒</span> &#183; pinzu</div>
         <div class="suitstrip">
           <span class="tile dot stacked"><span class="rk">1</span><span class="sym">&#9679;</span></span>
           <span class="tile dot stacked"><span class="rk">2</span><span class="sym">&#9679;</span></span>
@@ -507,22 +571,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
     </div>
-    <div class="note green"><b>Why the man cut matters</b> Because man has no middle tiles, no man sequence can ever form. A man tile is always a terminal &#8211; part of a triplet, a kan, a pair, or a Thirteen Orphans set. This quietly kills one yaku and reshapes a few others (Section 10), and it makes half flush far more common, since each hand is fighting over one fewer full suit.</div>
+    <div class="note green"><b>Why the characters cut matters</b> Because characters have no middle tiles, no character sequence can ever form. A character tile is always a terminal &#8211; part of a triplet, a kan, a pair, or a Thirteen Orphans set. This quietly kills one yaku and reshapes a few others (Section 07), and it makes half flush far more common, since each hand is fighting over one fewer full suit.</div>
     <div class="rows">
       <div class="r"><b>Winds &amp; Dragons &#183; 28</b><span>Four each of the winds and dragons. Dragons and the active winds still score as value honours (yakuhai): a triplet of dragons, of your seat wind, or of the round wind is itself a yaku. With only three seats, the seat winds in play are East, South, West; the round wind is East (and South, if you play the South round).</span></div>
     </div>
     <div class="tilegrid">
-      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
-      <div class="tcell" style="border-color:var(--pin); background:var(--pin-bg, rgba(31,92,140,0.07));"><span class="tile cjk" style="border-color:var(--pin);">北</span><div class="lbl"><b style="color:var(--pin);">North &#215;4</b><br>the kita tile</div></div>
+      <div class="tcell"><span class="tile cjk wnd">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell" style="border-color:var(--pin); background:var(--pin-bg, rgba(31,92,140,0.07));"><span class="tile cjk wnd" style="border-color:var(--pin);">北</span><div class="lbl"><b style="color:var(--pin);">North &#215;4</b><br>the kita tile</div></div>
       <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red Dragon &#215;4</div></div>
       <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green Dragon &#215;4</div></div>
-      <div class="tcell"><span class="tile wht">白</span><div class="lbl">White Dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile wht"><span class="frm"></span></span><div class="lbl">White Dragon &#215;4</div></div>
     </div>
-    <div class="note gold"><b>North is special in Sanma</b> With no North seat, the North tile is never a seat wind and is never the round wind, so a North triplet is not a value honour. Instead North becomes the kita bonus-dora tile: you pull it aside one at a time for +1 dora each (Section 07). A North left sitting in your hand scores nothing until you pull it.</div>
+    <div class="note gold"><b>North is special in Sanma</b> With no North seat, the North tile is never a seat wind and is never the round wind, so a North triplet is not a value honour. Instead North becomes the kita bonus-dora tile: you pull it aside one at a time for +1 dora each (Section 08). A North left sitting in your hand scores nothing until you pull it.</div>
     <div class="rows">
-      <div class="r"><b>Red fives &#183; 2</b><span>Two, not three: one red 5-pin and one red 5-sou (Mahjong Soul). There's no 5-man to make red.</span></div>
+      <div class="r"><b>Red fives &#183; 2</b><span>Two, not three: one red 5-pin and one red 5-sou. There's no 5-man to make red.</span></div>
     </div>
     <div class="suitrow" style="border-color:rgba(31,92,140,0.34); background:var(--pin-bg, rgba(31,92,140,0.07));">
       <div class="suitlabel"><b>Red fives</b><br><span class="cjk">赤ドラ</span> &#183; aka dora</div>
@@ -531,24 +595,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="tile bam stacked aka"><span class="rk">5</span><span class="sym"><span class="bar"></span></span></span>
       </div>
     </div>
-    <div class="codebar">Total: <b>108 tiles</b> = 8 man + 36 pin + 36 sou + 16 winds + 12 dragons &#183; no bonus tiles</div>
+    <div class="codebar">Total: <b>108 tiles</b> = 8 characters + 36 dots + 36 bamboo + 16 winds + 12 dragons &#183; no bonus tiles</div>
   </div>
 </section>
 
 <!-- 04 BUILDING A HAND -->
-<section class="band on-ivory">
+<section id="s04" class="band on-ivory">
   <div class="band-inner">
     <div class="sect-kicker">04 &#183; Building a Hand</div>
-    <h2>Sequences, triplets, and quads</h2>
+    <h2>What a winning hand looks like</h2>
+    <p><b>The goal.</b> A winning hand is 14 tiles: four sets, plus one pair &#8211; or one of two special shapes. Between turns you hold 13; the 14th is the tile that completes your hand, whether you draw it yourself or claim it from a discard.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The sets &#183; you need four, any mix</div>
     <div class="rows">
-      <div class="r"><b>Sequence (run)</b><span>Three consecutive tiles in the same suit. Never wraps; no honours. Because man has only its terminals, sequences are possible in pin and sou only. Crucially, in Sanma you cannot claim a discard to make a sequence &#8211; a run must be completed from your own draws.</span></div>
-      <div class="r"><b>Triplet (pon)</b><span>Three identical tiles. Any player may claim a discard to complete one.</span></div>
-      <div class="r"><b>Quad (kan)</b><span>Four identical tiles, concealed or melded. Each kan draws a dead-wall replacement and flips a new kan-dora. At most four kans per hand.</span></div>
-      <div class="r"><b>Pair</b><span>The single "eye": two identical tiles &#8211; not a group. Claimable from a discard only when that tile also completes the entire winning hand.</span></div>
-      <div class="r"><b>Closed vs. melded</b><span>No melded groups = closed (a concealed kan still counts). Required by riichi, pinfu, and other CLOSED-only yaku. Pulling a kita does not open your hand &#8211; a concealed hand stays concealed.</span></div>
+      <div class="r"><b>Sequence (chii)</b><span>Three consecutive tiles, one suit. Never wraps, and honours never form one. Because characters keep only their terminals, sequences exist in dots and bamboo only &#8211; and in Sanma, a sequence can never be claimed from a discard; it must come from your own draws.</span></div>
+      <div class="r"><b>Triplet (pon)</b><span>Three identical tiles. Either other player may claim a discard to complete one.</span></div>
+      <div class="r"><b>Quad (kan)</b><span>Four identical tiles, concealed or melded, counting as a single set. Declaring one draws a replacement tile from the dead wall; how and when you can form one is in Section 06, and its dora consequences are in Section 09.</span></div>
     </div>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Any combination of these counts. Your hand does not need one of each.</p>
     <div class="note red"><b>No wild tiles</b> Japanese Sanma has no jokers and no substitutes &#8211; every set is built from genuine matching or consecutive tiles.</div>
-    <p style="margin-top:14px;"><b>Complete hand:</b> four sets + one pair (14 tiles with the winning tile), exactly as in four-player Riichi, remembering sequences live only in pin and sou. Two special shapes bypass this structure entirely: Seven Pairs and Thirteen Orphans, kept alive because the man terminals remain.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The pair &#183; exactly one</div>
+    <div class="rows">
+      <div class="r"><b>Pair</b><span>Two identical tiles, the hand's only non-set piece. Claimable from a discard solely as your winning tile, never mid-hand to build the pair itself.</span></div>
+    </div>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Two special shapes skip this four-sets-plus-pair structure entirely: Seven Pairs (seven different pairs, no sets at all) and Thirteen Orphans (one of every terminal and honour, plus a duplicate of any one) &#8211; both still buildable in Sanma, since the character terminals remain. Both are defined fully as scoring patterns in Section 07.</p>
     <div class="note example">
       <span class="ex-label">Example &#183; a legal winning hand</span>
       <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -568,16 +637,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span><span class="tile dot stacked"><span class="rk">5</span><span class="sym">&#9679;</span></span>
         </span>
         <span style="margin-left:6px; color:var(--ink-soft); font-size:12px;">+ North pulled aside &#8594;</span>
-        <span class="tile cjk" style="background:var(--pin-bg, rgba(31,92,140,0.07)); border-color:var(--pin);">北</span>
+        <span class="tile cjk wnd" style="background:var(--pin-bg, rgba(31,92,140,0.07)); border-color:var(--pin);">北</span>
       </div>
-      <div class="ex-note">Two sequences (2&#8211;3&#8211;4 pin, 6&#8211;7&#8211;8 sou), a Red Dragon triplet, a 9-man triplet, and a 5-pin pair &#8211; 14 tiles. The dragon triplet is a value honour, so the hand already carries a yaku. The North tile set aside to the right is a kita: +1 dora that rides along, scored separately. Notice the 9-man triplet &#8211; in Sanma, man tiles only ever appear as 1s and 9s, so they form triplets, pairs, or kokushi pieces, never sequences.</div>
+      <div class="ex-note">Two sequences (2&#8211;3&#8211;4 pin, 6&#8211;7&#8211;8 sou), a Red Dragon triplet, a 9-man triplet, and a 5-pin pair: one legal mix among many, with a North pulled aside as kita. Counting the han:</div>
+      <div class="rows" style="border-top:none; margin-top:8px;">
+        <div class="r"><b>Value Honour</b><span>1 han &#8211; the Red Dragon triplet.</span></div>
+        <div class="r" style="border-bottom:none;"><b>Total</b><span><b>1 han</b> &#8211; clears the win gate on its own. The pulled North adds its own +1 dora on top, once the hand already qualifies; dora never counts toward the gate itself.</span></div>
+      </div>
     </div>
-    <div class="note red"><b>Win gate: at least one yaku</b> Dora &#8211; including every North you pull &#8211; does not count toward this gate. The hand must hold a named scoring pattern on its own. A structurally complete hand with no yaku cannot be declared as a win, even one tile from ready.</div>
+    <p style="margin-top:14px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink);">To win, your hand must pass both checks</p>
+    <div class="rows">
+      <div class="r"><b>&#9312; Shape</b><span>Four sets + one pair, 14 tiles &#8211; or one of the two special shapes above.</span></div>
+      <div class="r"><b>&#9313; Value</b><span>Value is measured in <b>han</b>, this variant's scoring unit. Your hand needs at least 1 han, counting yaku only &#8211; dora, including every North you pull, never counts on its own. Every way to earn han is in Section 07.</span></div>
+    </div>
+    <p style="margin-top:10px; font-size:13px; line-height:1.55; color:var(--ink-soft);">A hand can pass Shape and still fail Value: a structurally complete hand with no yaku is not a legal win yet, even one tile from finishing. Keep improving it, or declare riichi and wait &#8211; full rules in Section 06.</p>
   </div>
 </section>
 
 <!-- 05 SETUP -->
-<section class="band on-paper">
+<section id="s05" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">05 &#183; Setup</div>
     <h2>Seats, wall, and the deal</h2>
@@ -587,6 +665,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="diagram">
       <svg viewBox="0 0 360 340" width="360" height="340"><rect x="20" y="20" width="320" height="300" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/><path d="M 274.1 156.8 A 95 95 0 0 0 88.0 158.0" fill="none" stroke="#cbb98a" stroke-width="2" stroke-linecap="round" marker-end="url(#sa)"/><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs><rect x="140" y="145" width="80" height="50" rx="6" fill="rgba(243,236,219,0.08)" stroke="#cbb98a" stroke-width="1"/><text x="180" y="174" text-anchor="middle" fill="#cbb98a" font-size="10" letter-spacing="1">TABLE</text><rect x="272" y="118" width="58" height="104" rx="6" fill="none" stroke="#c0341f" stroke-width="2.5"/><text x="301" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#26481;</text><text x="301" y="180" text-anchor="middle" fill="#cbb98a" font-size="10">EAST</text><text x="301" y="195" text-anchor="middle" fill="#ffb4a3" font-size="9">DEALER</text><circle cx="275" cy="170" r="4.5" fill="#c0341f"/><rect x="128" y="34" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="64" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21335;</text><text x="180" y="80" text-anchor="middle" fill="#cbb98a" font-size="10">SOUTH</text><rect x="30" y="118" width="58" height="104" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="59" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#35199;</text><text x="59" y="178" text-anchor="middle" fill="#cbb98a" font-size="10">WEST</text><rect x="128" y="252" width="104" height="58" rx="6" fill="none" stroke="#54635b" stroke-width="1.2" stroke-dasharray="4 4"/><text x="180" y="278" text-anchor="middle" fill="#6f7d75" font-size="10">NORTH</text><text x="180" y="293" text-anchor="middle" fill="#6f7d75" font-size="8.5">(no seat &#183; 3 players)</text><g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle"><circle cx="318" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="318" y="134" fill="#0c3b2e">1</text><circle cx="220" cy="46" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="50" fill="#0c3b2e">2</text><circle cx="76" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="76" y="134" fill="#0c3b2e">3</text></g></svg>
       <div class="cap"><b>Three-seat layout &amp; turn direction.</b> East's panel is outlined in red with the starting dot. Only three seats are filled; the North position is empty. The swept arrows run counterclockwise, East &#8594; South &#8594; West, before returning to East.</div>
+    </div>
+    <div class="note red"><b>Three directions in one setup</b> The break is counted one way, the deal runs the other way, and turns run back the first way. Keep them straight and the rest of setup is easy.</div>
+    <div class="diagram">
+      <svg viewBox="0 0 460 150" width="460" height="150">
+        <g font-family="sans-serif">
+          <rect x="20" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.5"/>
+          <text x="80" y="56" text-anchor="middle" font-size="12" fill="#c0341f" font-weight="bold">1. Break point</text>
+          <text x="80" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="80" y="100" text-anchor="middle" font-size="10" fill="#5b554a">count seats from East</text>
+          <rect x="170" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#cbb98a" stroke-width="1.5"/>
+          <text x="230" y="56" text-anchor="middle" font-size="12" fill="#cbb98a" font-weight="bold">2. Deal</text>
+          <text x="230" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">clockwise</text>
+          <text x="230" y="100" text-anchor="middle" font-size="10" fill="#5b554a">tiles leave the wall</text>
+          <rect x="320" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#1f7a4d" stroke-width="1.5"/>
+          <text x="380" y="56" text-anchor="middle" font-size="12" fill="#1f7a4d" font-weight="bold">3. Play</text>
+          <text x="380" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="380" y="100" text-anchor="middle" font-size="10" fill="#5b554a">turns pass round</text>
+          <text x="155" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+          <text x="305" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+        </g>
+      </svg>
+      <div class="cap"><b>The three directions.</b> Counting the break runs counterclockwise from East; dealing then runs clockwise from the break point; turns during play run counterclockwise again, matching the swept arrow in the seating diagram above. The deal and the play sweep opposite ways &#8211; this is the setup step beginners get wrong most often.</div>
     </div>
     <div class="rows">
       <div class="r"><b>Wall</b><span>All 108 tiles are shuffled face down. Each of the three players builds a wall section 18 stacks long, 2 tiles high &#8211; 36 tiles per side. The three sections form an open-sided square: South across the top, West on the left, East on the right. The North side stays empty &#8211; there is no fourth wall on a Sanma table.</span></div>
@@ -628,6 +728,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="rows">
       <div class="r"><b>Dead wall</b><span>Counting back from the break, the last 14 tiles form the dead wall (seven stacks), same as Riichi. Two things change. First, the dead wall has to feed eight replacement draws, not four &#8211; because both kans and kita pulls draw a replacement. Second, to leave room for those eight slots, the initial dora indicator is flipped on the top tile of the fifth stack from the break end, rather than the third.</span></div>
+      <div class="r"><b>Dora</b><span>A bonus indicator, flipped face-up from the dead wall at the start of the hand. Whatever tile comes next in sequence after it is the dora &#8211; hold a copy in your finished hand and it adds +1 han each, on top of your yaku. Dora never counts toward the win gate by itself; full rules, including the kita and kan-dora that join it, are in Section 09.</span></div>
     </div>
     <div class="diagram">
       <svg viewBox="0 0 560 215" width="560" height="215">
@@ -773,168 +874,62 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="codebar">After the deal: <b>East holds 14, South &#183; West hold 13 each.</b></div>
     <div class="note red"><b>No pre-play exchange</b> Japanese Sanma has no flowers to reveal and replace, and no passing phase. Once the deal is complete and the initial dora indicator is flipped, play begins immediately with East's first discard.</div>
-    <div class="note green"><b>Trap</b> Turn order runs counterclockwise around the players, but tiles are drawn clockwise around the wall from the break. The two directions are opposite &#8211; don't let the wall's direction mislead you about whose turn comes next.</div>
   </div>
 </section>
 
-<!-- 06 TURN & CALLS -->
-<section class="band on-ivory">
+<!-- 06 PLAYING A TURN -->
+<section id="s06" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <div class="sect-kicker">06 &#183; Playing a Turn</div>
     <h2>Draw, act, discard, react</h2>
-    <div class="note green"><b>The classic trap</b> Turn order runs counterclockwise around the players, but tiles are drawn clockwise around the wall from the break. The two directions are opposite &#8211; don't let the wall's direction mislead you about whose turn comes next.</div>
     <h3>Your turn</h3>
     <div class="rows">
       <div class="r"><b>1 &#183; Draw</b><span>One tile from the live wall.</span></div>
-      <div class="r"><b>2 &#183; Act (optional)</b><span>Declare a kan (replacement tile + new kan-dora). Declare kita if you hold a North: set it aside for +1 dora and draw a replacement (Section 07). Declare riichi if your hand is closed and ready. Or win by self-draw (tsumo).</span></div>
+      <div class="r"><b>2 &#183; Act (optional)</b><span>Declare a kan (replacement tile + new kan-dora). Declare kita if you hold a North: set it aside for +1 dora and draw a replacement (Section 08). Declare riichi if your hand is closed and ready. Or win by self-draw (tsumo).</span></div>
       <div class="r"><b>3 &#183; Discard</b><span>One tile face-up in your row. The reaction window opens, and closes the moment the next player touches the wall.</span></div>
     </div>
     <h3>Declaring riichi</h3>
-    <p>Closed and tenpai (one tile from complete): say "riichi," discard the tile sideways, and stake a 1,000-point stick as your deposit &#8211; it goes to whoever wins the hand next. Your hand locks in; only a qualifying concealed kan may change it from there. Riichi is itself a yaku; winning within one uncalled go-around adds ippatsu, and a riichi win reveals the ura-dora.</p>
-    <div class="note gold"><b>Why dama can beat riichi here</b> Because tsumo pays less than ron in Sanma (Section 09), some players hold a closed ready hand dama (silent, no riichi) to ron an opponent for full value instead of self-drawing for less.</div>
+    <div class="rows">
+      <div class="r"><b>Requirements</b><span>Closed and tenpai: one tile from a complete hand, with no calls made.</span></div>
+      <div class="r"><b>Declare</b><span>Say "riichi," discard your chosen tile sideways, and stake a 1,000-point stick as your deposit. It goes to whoever wins the hand next.</span></div>
+      <div class="r"><b>Locked in</b><span>Your hand is fixed from this point on. Only a qualifying concealed kan may still change it.</span></div>
+      <div class="r"><b>Rewards</b><span>Riichi is itself a yaku, worth 1 han on its own. Win within one uncalled go-around and you also gain ippatsu; winning at all reveals the ura-dora.</span></div>
+    </div>
+    <div class="note gold"><b>Why dama can beat riichi here</b> Because tsumo pays less than ron in Sanma (Section 10), some players hold a closed ready hand dama (silent, no riichi) to ron an opponent for full value instead of self-drawing for less.</div>
     <h3>Reactions to a discard</h3>
     <p>A reaction window opens on each discard and closes the moment the next player draws. Only the most recently discarded tile can be claimed, and you cannot claim your own discard.</p>
     <div class="rows">
       <div class="r"><b>Pon</b><span>Either other player holding a matching pair claims the discard for a triplet. Reveal, discard; a player skipped in between loses their turn.</span></div>
       <div class="r"><b>Kan</b><span>Either other player holding a matching triplet claims the discard for a quad. Draw a replacement, flip a new kan-dora.</span></div>
-      <div class="r"><b>Ron</b><span>Win on the discard. Hand must be complete, hold at least one yaku, and not be furiten.</span></div>
+      <div class="r"><b>Ron</b><span>Win on the discard. Hand must be complete, hold at least one yaku, and not be furiten (a temporary block on ron wins, explained below).</span></div>
     </div>
     <div class="note red"><b>No chii in Sanma</b> You cannot claim a discard to build a sequence &#8211; Tenhou states it plainly: &#12481;&#12540;&#12399;&#12391;&#12365;&#12394;&#12356; ("you cannot call chii"). Sequences must be completed from your own draws. Pon and kan on discards are unaffected.</div>
     <div class="codebar">Priority: <b>RON</b> &gt; <b>PON / KAN</b> &nbsp;&#183;&nbsp; tied rons: nearer counterclockwise after the discarder wins it (head-bump) &nbsp;&#183;&nbsp; one winner per hand</div>
     <div class="note red"><b>Swap-calling (kuikae) is forbidden</b> You may not claim a tile and immediately discard the same tile. With no chii, the sequence-end form of swap-calling can't arise.</div>
     <h3>Declaring a win: the checks</h3>
     <div class="rows">
-      <div class="r"><b>&#9312; Shape</b><span>Four sets + one pair, or Seven Pairs, or Thirteen Orphans. The winning tile may complete a sequence (pin or sou only), a triplet, a pair, or the Thirteen Orphans shape. Any pulled Norths sit off to the side and are not part of the 14.</span></div>
+      <div class="r"><b>&#9312; Shape</b><span>Four sets + one pair, or Seven Pairs, or Thirteen Orphans. The winning tile may complete a sequence (dots or bamboo only), a triplet, a pair, or the Thirteen Orphans shape. Any pulled Norths sit off to the side and are not part of the 14.</span></div>
       <div class="r"><b>&#9313; Gate</b><span>At least one yaku. Dora &#8211; including every kita &#8211; does not satisfy this on its own. If the only thing your hand has going for it is dora, you cannot declare &#8211; keep playing.</span></div>
       <div class="r"><b>&#9314; Blocked?</b><span>Furiten blocks a ron win only; self-draw is always still allowed. Discard furiten: any of your own discards would complete your hand, blocking ron on every wait for as long as it sits in your pool. (Pulled Norths are not discards and never cause this.) Temporary furiten: you passed up a winning discard this go-around, clearing on your next draw or call. Riichi furiten: passed after declaring riichi, lasting the rest of the hand.</span></div>
       <div class="r"><b>Special wins</b><span>Chankan: ron the tile an opponent adds to a melded kan. Rinshan: win on the replacement drawn after your own kan or kita, counting as a self-draw. A concealed kan can never be robbed, and a robbed kita awards no chankan han.</span></div>
-      <div class="r"><b>&#9315; Declare</b><span>Tsumo: say "tsumo," reveal, keep the winning tile visibly apart so its fu and yaku can be read &#8211; remember tsumo pays less than ron here (Section 09). Ron: say "ron," reveal, leave the tile in the discarder's pool.</span></div>
+      <div class="r"><b>&#9315; Declare</b><span>Tsumo: say "tsumo," reveal, keep the winning tile visibly apart so its fu and yaku can be read &#8211; remember tsumo pays less than ron here (Section 10). Ron: say "ron," reveal, leave the tile in the discarder's pool.</span></div>
       <div class="r"><b>False win (chonbo)</b><span>Declaring with no yaku, the wrong shape, or on a tile you're furiten on: the hand resets and the offender pays a penalty to the other two players (a common value is mangan-sized). Being tenpai with no yaku at an exhaustive draw is completely fine on its own &#8211; it only becomes a chonbo if you actually declare a win without one.</span></div>
     </div>
   </div>
 </section>
 
-<!-- 07 THE NORTH PULL (KITA) -->
-<section class="band on-paper">
+<!-- 07 YAKU CATALOG -->
+<section id="s07" class="band on-paper">
   <div class="band-inner">
-    <div class="sect-kicker">07 &#183; The North Pull (Kita)</div>
-    <h2>The signature mechanic</h2>
-    <p>This is the one genuinely new system in Sanma. The North tile is no longer a seat wind &#8211; it is a bonus dora you harvest. On English clients it shows as kita; the Japanese term is pei nuki (北抜き).</p>
-    <h3 style="margin-top:0;">How to pull a kita</h3>
-    <p>On your turn, after drawing, if you hold a North tile you may declare "kita," lay it face-up beside your hand like a small open meld, and immediately draw a replacement tile from the dead wall. The North you set aside is worth +1 dora. Then continue your turn and discard as normal. You may pull as many Norths as you draw, one per declaration.</p>
-    <div class="codebar">Pull North &#8594; <b>+1 dora</b> &#8594; draw a replacement &#8594; carry on. A North left in hand scores nothing.</div>
-    <h3>The rules that matter</h3>
-    <div class="rows">
-      <div class="r"><b>Doesn't open your hand</b><span>A concealed hand stays concealed after a kita: riichi, pinfu, and the fully concealed yaku are all still available.</span></div>
-      <div class="r"><b>Doesn't satisfy the yaku gate</b><span>Kita is dora, not a yaku. A hand whose only value is pulled Norths still cannot win.</span></div>
-      <div class="r"><b>Winning on the replacement is a self-draw win</b><span>Rinshan kaihou ("after a quad"), exactly as if you had drawn it normally.</span></div>
-      <div class="r"><b>Allowed after riichi</b><span>You may pull a North you draw after declaring riichi. A locked riichi hand can still set aside a North &#8211; it never changes your wait.</span></div>
-      <div class="r"><b>Breaks ippatsu</b><span>It counts as a call. Declaring kita ends your own ippatsu window, and a kita pulled between another player's riichi and their next draw breaks their ippatsu too &#8211; the same as any call.</span></div>
-      <div class="r"><b>Can't follow a pon</b><span>You cannot pull a kita immediately after calling pon.</span></div>
-      <div class="r"><b>Ignores furiten</b><span>A North you set aside is not a discard, so it never puts you in furiten.</span></div>
+    <div class="sect-kicker">07 &#183; The Scoring Pattern Catalog</div>
+    <h2>Every scoring pattern in standard play</h2>
+    <p>This catalog is your hand's <b>Value</b>, itemized. Every pattern below is a yaku: a named hand pattern worth a set number of han. Clearing the win gate means qualifying for at least one yaku on this list &#8211; keep this section open while you decide what your hand is trying to become.</p>
+    <div class="rows" style="margin-bottom:16px;">
+      <div class="r"><b>Closed</b><span>No melded groups anywhere in your hand &#8211; a concealed kan still counts as closed. Required for riichi, pinfu, and every other CLOSED-marked yaku below.</span></div>
+      <div class="r"><b>Open</b><span>The moment you claim a pon or kan from a discard, your hand becomes open. CLOSED-only yaku are unavailable for the rest of the hand; yaku marked &#8595; still score, just for one han less.</span></div>
     </div>
-    <div class="note gold"><b>When North is also the dora</b> Watch the dora indicator. The wind order is E &#8594; S &#8594; W &#8594; N, so a West indicator makes North the round's dora. When that happens, every North you have pulled is worth its kita dora plus a normal dora &#8211; 2 han each instead of 1. A West indicator turns a pile of pulled Norths into a serious payday.</div>
-    <div class="note green"><b>Can a kita be claimed for a win?</b> Yes &#8211; if a player is waiting on North, they may declare ron on a kita as it is pulled. The winning hand still needs its own yaku, and no robbing-a-quad han is awarded (it is not a kan). This is a rare edge case, not an everyday event.</div>
-  </div>
-</section>
-
-<!-- 08 DORA -->
-<section class="band on-ivory">
-  <div class="band-inner">
-    <div class="sect-kicker">08 &#183; Dora</div>
-    <h2>Bonus tiles, not a set type</h2>
-    <p>At the deal, one tile on the dead wall is flipped face-up as the dora indicator. The indicator does not score itself &#8211; it points to the tile that does: the next tile in sequence after it. Every dora tile in your final hand is worth +1 han, on top of anything else the hand already earns.</p>
-    <h3 style="margin-top:0;">Reading an indicator</h3>
-    <div class="rows">
-      <div class="r"><b>Suit tile (pin/sou)</b><span>The next number up, wrapping 9 back to 1. An indicator of 4-pin points to 5-pin as the dora.</span></div>
-      <div class="r"><b>Man</b><span>Wraps between its two terminals only. An indicator of 1-man points to 9-man as the dora, and an indicator of 9-man points to 1-man &#8211; there is nothing between them.</span></div>
-      <div class="r"><b>Wind</b><span>East &#8594; South &#8594; West &#8594; North &#8594; East. An indicator of East points to South.</span></div>
-      <div class="r"><b>Dragon</b><span>Green &#8594; Red &#8594; White &#8594; Green. An indicator of Green points to Red.</span></div>
-    </div>
-    <div class="note gold"><b>The West indicator trick</b> The wind dora order is E &#8594; S &#8594; W &#8594; N, so a West indicator points to North as the dora. When that happens, every kita you've pulled scores its own dora on top of its kita han &#8211; 2 han each instead of 1. See Section 07 for the full mechanic. Watch the indicator before you commit to pulling.</div>
-    <h3>Four more dora families</h3>
-    <div class="rows">
-      <div class="r"><b>Kan-dora</b><span>One extra indicator flips for every kan made during the hand, by anyone.</span></div>
-      <div class="r"><b>Ura-dora</b><span>Hidden indicators sitting beneath the face-up ones, revealed only if you declared riichi and won.</span></div>
-      <div class="r"><b>Kita</b><span>Each North you pulled aside is +1 dora, doubling to +2 if the indicator is West. See Section 07.</span></div>
-      <div class="r"><b>Red fives (aka dora)</b><span>If your table plays with them, each red 5 in hand is +1 han, on top of normal dora. Sanma carries two: one red 5-pin and one red 5-sou (Mahjong Soul).</span></div>
-    </div>
-    <div class="note red"><b>Dora cannot open the gate</b> A hand whose only value is dora &#8211; ordinary dora, red fives, or pulled Norths &#8211; is not a legal win. You still need at least one real yaku first. Dora only inflates a hand that already qualifies.</div>
-  </div>
-</section>
-
-<!-- 09 SCORING -->
-<section class="band on-paper">
-  <div class="band-inner">
-    <div class="sect-kicker">09 &#183; Scoring</div>
-    <h2>Han, fu, and the payments they set</h2>
-    <p>Sanma uses a running bank, the same as Riichi. Each player starts with 35,000 points (higher than four-player Riichi's 30,000, since there's one fewer player to take from). The valuation engine is identical to four-player Riichi &#8211; same han, same fu, same base-value formula and limit names. The only twist is in who pays and how much on a self-draw.</p>
-    <div class="codebar">base = <b>fu &#215; 2^(2+han)</b>, capped at 2,000 &nbsp;&#183;&nbsp; &#215; seat &amp; win type &nbsp;&#183;&nbsp; round up to 100</div>
-    <h3>Counting han first</h3>
-    <p>Han is a running tally: every yaku your hand qualifies for (Section 10), at its listed value, plus +1 for every dora tile (Section 08). An open hand loses a han on any yaku marked &#8595;. Once you have the total: 1&#8211;4 han needs a fu count below; 5+ han skips fu entirely and reads straight off the limit tiers.</p>
-    <h3>Counting fu (only for 1&#8211;4 han hands)</h3>
-    <div class="rows">
-      <div class="r"><b>Base &#8211; 20</b><span>Every hand starts here, with two shortcut shapes that skip everything else: Seven Pairs is always 25 fu, flat. Pinfu is 20 fu on a self-draw, 30 fu on ron &#8211; if either applies, you're done.</span></div>
-      <div class="r"><b>How you won</b><span>+10 for ron on a closed hand (menzen kafu). +2 for self-draw (tsumo) &#8211; unless the hand is pinfu, which never takes this 2.</span></div>
-      <div class="r"><b>Triplets &amp; kans</b><span>Sequences score 0. For each triplet or kan, start at 2 and double for each condition: &#215;2 concealed, &#215;2 terminal or honour, &#215;4 if it's a kan. A concealed terminal triplet is 2&#215;2&#215;2 = 8; a concealed honour kan is 32.</span></div>
-      <div class="r"><b>The pair</b><span>+2 if the pair is a dragon, your seat wind, or the round wind. +4 if it's a double wind (both seat and round). Any other pair is 0.</span></div>
-      <div class="r"><b>The wait</b><span>+2 for a single-sided wait: an edge wait (the 3 of a 1-2, or the 7 of an 8-9), a closed/middle wait (the gap inside a sequence), or a pair wait. A plain two-sided wait is 0 &#8211; that's what lets pinfu reach zero.</span></div>
-      <div class="r"><b>Round up</b><span>Round the total up to the next 10: 22 &#8594; 30, 32 &#8594; 40, 40 stays 40.</span></div>
-    </div>
-    <div class="note green"><b>The shortcut most players actually use</b> After a few games you recognize the common results on sight: 20 fu is pinfu + self-draw &#183; 25 fu is seven pairs, always &#183; 30 fu is most open or simple hands, and pinfu by ron &#183; 40 fu is a concealed triplet or a closed-ron hand &#183; 50&#8211;110 is rare, mostly honour triplets and kans &#8211; count those out by hand.</div>
-    <h3>Limits (5+ han: fu is ignored)</h3>
-    <div class="rows">
-      <div class="r"><b>5 han</b><span>Mangan (満貫) &#183; base 2,000</span></div>
-      <div class="r"><b>6&#8211;7 han</b><span>Haneman (跳満) &#183; base 3,000</span></div>
-      <div class="r"><b>8&#8211;10 han</b><span>Baiman (倍満) &#183; base 4,000</span></div>
-      <div class="r"><b>11&#8211;12 han</b><span>Sanbaiman (三倍満) &#183; base 6,000</span></div>
-      <div class="r"><b>13+ han</b><span>Counted yakuman (yonbaiman) &#183; base 8,000</span></div>
-      <div class="r"><b>Yakuman</b><span>Base 8,000 per yakuman.</span></div>
-    </div>
-    <div class="note gold"><b>Same limit ladder as Riichi</b> Kiriage mangan (rounding 4 han 30 fu and 3 han 60 fu up to mangan) is a table toggle, same as in four-player Riichi. Because hands run faster and kita inflates dora, you will reach the limit ladder far more often than in four-player.</div>
-    <h3>Two worked examples</h3>
-    <div class="codebar">
-      Example A &#8211; closed, won by ron, riichi + 1 dora<br>
-      Han: Riichi (1) + All Simples (1) + 1 dora (1) = <b>3 han</b><br>
-      Fu: base 20 + closed ron 10 + one concealed simple triplet 4 + closed wait 2 = 36 &#8594; round up to <b>40 fu</b><br>
-      Result: <b>3 han 40 fu</b>
-    </div>
-    <div class="codebar">
-      Example B &#8211; a Sanma-flavoured hand: pinfu self-draw with riichi, plus two Norths pulled while the indicator is West<br>
-      Han: Riichi + Pinfu + Fully Concealed (tsumo) = 3, plus 2 kita doubled by the West indicator (2 &#215; 2) = 4<br>
-      Total: <b>7 han &#8594; haneman</b><br>
-      Fu: pinfu self-draw is fixed, but ignored at 5+ han<br>
-      Result: <b>haneman</b> (read the limit tiers above)
-    </div>
-    <h3>Settlement &#8211; tsumo-loss</h3>
-    <p>Han, fu, and base value are all identical to four-player Riichi. What changes is the self-draw: with only two opponents, a tsumo settles for less than the same hand won on a discard. This is the tsumo-loss convention, the default on Tenhou and in Mahjong Soul ranked play.</p>
-    <div class="rows">
-      <div class="r"><b>Ron</b><span>Only the discarder settles, in full: 4&#215; base on a non-dealer win, 6&#215; base on a dealer win &#8211; exactly as in four-player Riichi.</span></div>
-      <div class="r"><b>Tsumo</b><span>The two present opponents each settle their normal share, and that's all that is collected. Non-dealer win: dealer settles 2&#215; base, the other non-dealer settles 1&#215;. Dealer win: each of the two settles 2&#215; base. The absent fourth share is simply never collected.</span></div>
-      <div class="r"><b>Honba</b><span>+300 per continuance counter, added on top: +100 from each opponent on self-draw, +300 from the discarder alone on ron.</span></div>
-      <div class="r"><b>Liability (pao)</b><span>Feeding the final piece of Big Dragons, Big Winds, or Four Quads: the liable player settles in full on a self-draw, or splits it with the discarder on ron.</span></div>
-    </div>
-    <h3>The tsumo-loss gap, in one example</h3>
-    <p>Take a non-dealer mangan (base 2,000). The ron and tsumo totals are no longer equal:</p>
-    <div class="rows">
-      <div class="r"><b>Ron</b><span>Discarder settles in full: <b>8,000</b>.</span></div>
-      <div class="r"><b>Tsumo (tsumo-loss)</b><span>Dealer settles 4,000 + non-dealer settles 2,000 = <b>6,000</b> total.</span></div>
-    </div>
-    <p class="muted">Same hand, same 8,000 ron value as four-player &#8211; but the self-draw brings in 6,000 because the fourth player's 2,000 share doesn't exist to collect. In four-player Riichi this same mangan tsumo would total 8,000 (2,000 + 2,000 + 4,000).</p>
-    <div class="codebar">Non-dealer, 3 han 40 fu, ron: base 1,280 &#215; 4 &#8594; discarder settles <b>5,200</b></div>
-    <div class="codebar">Same hand by tsumo: dealer settles 2,600 + other non-dealer settles 1,300 &#8594; winner receives <b>3,900</b>, not 5,200</div>
-    <div class="note gold"><b>Why tsumo matters less here</b> With only two opponents, a self-draw settles less than a ron because the missing fourth player's share is simply not collected. A closed ready hand is often worth more held dama (silent) to ron an opponent for full value than declared as riichi and self-drawn for less. This single rule is the biggest strategic difference between Sanma and four-player Riichi.</div>
-    <div class="note green"><b>A North-Bisection alternative exists</b> Some friendly tables (a Mahjong Soul option) instead split the missing fourth share between the two payers, so a self-draw totals about the same as a ron. This chapter teaches tsumo-loss as the default because it's the Tenhou and Mahjong Soul ranked standard; if your table prefers no tsumo penalty, agree on North-Bisection before the first hand.</div>
-  </div>
-</section>
-
-<!-- 09 YAKU CATALOG -->
-<section class="band on-ivory">
-  <div class="band-inner">
-    <div class="sect-kicker">10 &#183; The Yaku Catalog</div>
-    <h2>Every scoring pattern, complete</h2>
     <div class="legend">CLOSED = closed hands only &nbsp;&#183;&nbsp; &#8595; = one han less when open</div>
-    <div class="note green"><b>What the shrunken set does to the yaku list</b> This is the four-player Riichi list, inherited intact, with three consequences of the man cut: Mixed Sequences (sanshoku doujun) is impossible and removed, since there's no man run to match a pin and a sou run. Full Straight (ittsuu) can only be built in pin or sou. And Mixed Triplets (sanshoku doukou) survives only on 1s or 9s, since those are the only man tiles left. Everything else &#8211; including kokushi and the terminal yakuman &#8211; carries over unchanged.</div>
+    <div class="note green"><b>What the shrunken set does to the yaku list</b> This is the four-player Riichi list, inherited intact, with three consequences of the characters cut: Mixed Sequences (sanshoku doujun) is impossible and removed, since there's no characters run to match a dots and a bamboo run. Full Straight (ittsuu) can only be built in dots or bamboo. And Mixed Triplets (sanshoku doukou) survives only on 1s or 9s, since those are the only characters tiles left. Everything else &#8211; including Thirteen Orphans and the terminal yakuman &#8211; carries over unchanged.</div>
     <h3>Honor Based</h3>
     <div class="cat">
       <div class="y"><span class="nm">Value Honour<span class="jp">役牌</span></span><span class="ds">A triplet/quad of dragons, your seat wind, or the round wind. Each one scores; a double wind scores twice.</span><span class="pill f1">1</span></div>
@@ -949,9 +944,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="y"><span class="nm">Pinfu<span class="jp">平和</span></span><span class="ds">Four sequences plus a valueless pair, won on a two-sided wait. Zero fu by design. Closed hands only.</span><span class="pill f1">1</span></div>
       <div class="y"><span class="nm">Twin Sequences<span class="jp">一盃口</span></span><span class="ds">Two identical sequences: same numbers, same suit. Closed hands only.</span><span class="pill f1">1</span></div>
       <div class="y"><span class="nm">Double Twin Sequences<span class="jp">二盃口</span></span><span class="ds">Two independent pairs of twin sequences. Closed hands only.</span><span class="pill f3">3</span></div>
-      <div class="y"><span class="nm">Full Straight &#8595;<span class="jp">一気通貫</span></span><span class="ds">1-2-3, 4-5-6, 7-8-9 sequences in one suit &#8211; pin or sou only in Sanma. (1 han open.)</span><span class="pill f2">2</span></div>
+      <div class="y"><span class="nm">Full Straight &#8595;<span class="jp">一気通貫</span></span><span class="ds">1-2-3, 4-5-6, 7-8-9 sequences in one suit &#8211; dots or bamboo only in Sanma. (1 han open.)</span><span class="pill f2">2</span></div>
     </div>
-    <div class="note red"><b>Mixed Sequences (sanshoku doujun) is impossible in Sanma.</b> It needs the same run in all three suits, and man has no sequences left to match.</div>
+    <div class="note red"><b>Mixed Sequences (sanshoku doujun) is impossible in Sanma.</b> It needs the same run in all three suits, and characters have no sequences left to match.</div>
     <h3>Triplet Based</h3>
     <div class="cat">
       <div class="y"><span class="nm">All Triplets<span class="jp">対々和</span></span><span class="ds">Four triplets/quads and a pair; no sequences.</span><span class="pill f2">2</span></div>
@@ -1006,13 +1001,134 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 10 THE FULL GAME -->
-<section class="band on-paper">
+
+<!-- 08 THE NORTH PULL (KITA) -->
+<section id="s08" class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">08 &#183; The North Pull (Kita)</div>
+    <h2>The signature mechanic</h2>
+    <p>This is the one genuinely new system in Sanma. The North tile is no longer a seat wind &#8211; it is a bonus dora you harvest. On English clients it shows as kita; the Japanese term is pei nuki (北抜き).</p>
+    <h3 style="margin-top:0;">How to pull a kita</h3>
+    <p>On your turn, after drawing, if you hold a North tile you may declare "kita," lay it face-up beside your hand like a small open meld, and immediately draw a replacement tile from the dead wall. The North you set aside is worth +1 dora. Then continue your turn and discard as normal. You may pull as many Norths as you draw, one per declaration.</p>
+    <div class="codebar">Pull North &#8594; <b>+1 dora</b> &#8594; draw a replacement &#8594; carry on. A North left in hand scores nothing.</div>
+    <h3>The rules that matter</h3>
+    <div class="rows">
+      <div class="r"><b>Doesn't open your hand</b><span>A concealed hand stays concealed after a kita: riichi, pinfu, and the fully concealed yaku are all still available.</span></div>
+      <div class="r"><b>Doesn't satisfy the yaku gate</b><span>Kita is dora, not a yaku. A hand whose only value is pulled Norths still cannot win.</span></div>
+      <div class="r"><b>Winning on the replacement is a self-draw win</b><span>Rinshan kaihou ("after a quad"), exactly as if you had drawn it normally.</span></div>
+      <div class="r"><b>Allowed after riichi</b><span>You may pull a North you draw after declaring riichi. A locked riichi hand can still set aside a North &#8211; it never changes your wait.</span></div>
+      <div class="r"><b>Breaks ippatsu</b><span>It counts as a call. Declaring kita ends your own ippatsu window, and a kita pulled between another player's riichi and their next draw breaks their ippatsu too &#8211; the same as any call.</span></div>
+      <div class="r"><b>Can't follow a pon</b><span>You cannot pull a kita immediately after calling pon.</span></div>
+      <div class="r"><b>Ignores furiten</b><span>A North you set aside is not a discard, so it never puts you in furiten.</span></div>
+    </div>
+    <div class="note gold"><b>When North is also the dora</b> Watch the dora indicator. The wind order is E &#8594; S &#8594; W &#8594; N, so a West indicator makes North the round's dora. When that happens, every North you have pulled is worth its kita dora plus a normal dora &#8211; 2 han each instead of 1. A West indicator turns a pile of pulled Norths into a serious payday.</div>
+    <div class="note green"><b>Can a kita be claimed for a win?</b> Yes &#8211; if a player is waiting on North, they may declare ron on a kita as it is pulled. The winning hand still needs its own yaku, and no robbing-a-quad han is awarded (it is not a kan). This is a rare edge case, not an everyday event.</div>
+  </div>
+</section>
+
+<!-- 09 DORA -->
+<section id="s09" class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">09 &#183; Dora</div>
+    <h2>Bonus tiles, not a set type</h2>
+    <p>At the deal, one tile on the dead wall is flipped face-up as the dora indicator. The indicator does not score itself &#8211; it points to the tile that does: the next tile in sequence after it. Every dora tile in your final hand is worth +1 han, on top of anything else the hand already earns.</p>
+    <h3 style="margin-top:0;">Reading an indicator</h3>
+    <div class="rows">
+      <div class="r"><b>Suit tile (dots/bamboo)</b><span>The next number up, wrapping 9 back to 1. An indicator of 4-pin points to 5-pin as the dora.</span></div>
+      <div class="r"><b>Characters</b><span>Wraps between its two terminals only. An indicator of 1-man points to 9-man as the dora, and an indicator of 9-man points to 1-man &#8211; there is nothing between them.</span></div>
+      <div class="r"><b>Wind</b><span>East &#8594; South &#8594; West &#8594; North &#8594; East. An indicator of East points to South.</span></div>
+      <div class="r"><b>Dragon</b><span>Green &#8594; Red &#8594; White &#8594; Green. An indicator of Green points to Red.</span></div>
+    </div>
+    <div class="note gold"><b>The West indicator trick</b> The wind dora order is E &#8594; S &#8594; W &#8594; N, so a West indicator points to North as the dora. When that happens, every kita you've pulled scores its own dora on top of its kita han &#8211; 2 han each instead of 1. See Section 08 for the full mechanic. Watch the indicator before you commit to pulling.</div>
+    <h3>Four more dora families</h3>
+    <div class="rows">
+      <div class="r"><b>Kan-dora</b><span>One extra indicator flips for every kan made during the hand, by anyone.</span></div>
+      <div class="r"><b>Ura-dora</b><span>Hidden indicators sitting beneath the face-up ones, revealed only if you declared riichi and won.</span></div>
+      <div class="r"><b>Kita</b><span>Each North you pulled aside is +1 dora, doubling to +2 if the indicator is West. See Section 08.</span></div>
+      <div class="r"><b>Red fives (aka dora)</b><span>If your table plays with them, each red 5 in hand is +1 han, on top of normal dora. Sanma carries two: one red 5-pin and one red 5-sou.</span></div>
+    </div>
+    <div class="note red"><b>Dora cannot open the gate</b> A hand whose only value is dora &#8211; ordinary dora, red fives, or pulled Norths &#8211; is not a legal win. You still need at least one real yaku first. Dora only inflates a hand that already qualifies.</div>
+  </div>
+</section>
+
+<!-- 10 SETTLEMENT -->
+<section id="s10" class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">10 &#183; Settlement</div>
+    <h2>Han, fu, and the payments they set</h2>
+    <p>Sanma uses a running bank, the same as Riichi. Each player starts with 35,000 points (higher than four-player Riichi's 30,000, since there's one fewer player to take from). The valuation engine is identical to four-player Riichi &#8211; same han, same fu, same base-value formula and limit names. The only twist is in who pays and how much on a self-draw.</p>
+    <div class="codebar">base = <b>fu &#215; 2^(2+han)</b>, capped at 2,000 &nbsp;&#183;&nbsp; &#215; seat &amp; win type &nbsp;&#183;&nbsp; round up to 100</div>
+    <h3>Counting han first</h3>
+    <p>Han is a running tally: every yaku your hand qualifies for (Section 07), at its listed value, plus +1 for every dora tile (Section 09). An open hand loses a han on any yaku marked &#8595;. Once you have the total: 1&#8211;4 han needs a fu count below; 5+ han skips fu entirely and reads straight off the limit tiers.</p>
+    <h3>Counting fu (only for 1&#8211;4 han hands)</h3>
+    <div class="rows">
+      <div class="r"><b>Base &#8211; 20</b><span>Every hand starts here, with two shortcut shapes that skip everything else: Seven Pairs is always 25 fu, flat. Pinfu is 20 fu on a self-draw, 30 fu on ron &#8211; if either applies, you're done.</span></div>
+      <div class="r"><b>How you won</b><span>+10 for ron on a closed hand (menzen kafu). +2 for self-draw (tsumo) &#8211; unless the hand is pinfu, which never takes this 2.</span></div>
+      <div class="r"><b>Triplets &amp; kans</b><span>Sequences score 0. For each triplet or kan, start at 2 and double for each condition: &#215;2 concealed, &#215;2 terminal or honour, &#215;4 if it's a kan. A concealed terminal triplet is 2&#215;2&#215;2 = 8; a concealed honour kan is 32.</span></div>
+      <div class="r"><b>The pair</b><span>+2 if the pair is a dragon, your seat wind, or the round wind. +4 if it's a double wind (both seat and round). Any other pair is 0.</span></div>
+      <div class="r"><b>The wait</b><span>+2 for a single-sided wait: an edge wait (the 3 of a 1-2, or the 7 of an 8-9), a closed/middle wait (the gap inside a sequence), or a pair wait. A plain two-sided wait is 0 &#8211; that's what lets pinfu reach zero.</span></div>
+      <div class="r"><b>Round up</b><span>Round the total up to the next 10: 22 &#8594; 30, 32 &#8594; 40, 40 stays 40.</span></div>
+    </div>
+    <div class="note green"><b>The shortcut most players actually use</b> After a few games you recognize the common results on sight: 20 fu is pinfu + self-draw &#183; 25 fu is seven pairs, always &#183; 30 fu is most open or simple hands, and pinfu by ron &#183; 40 fu is a concealed triplet or a closed-ron hand &#183; 50&#8211;110 is rare, mostly honour triplets and kans &#8211; count those out by hand.</div>
+    <h3>Limits (5+ han: fu is ignored)</h3>
+    <div class="rows">
+      <div class="r"><b>5 han</b><span>Mangan (満貫) &#183; base 2,000</span></div>
+      <div class="r"><b>6&#8211;7 han</b><span>Haneman (跳満) &#183; base 3,000</span></div>
+      <div class="r"><b>8&#8211;10 han</b><span>Baiman (倍満) &#183; base 4,000</span></div>
+      <div class="r"><b>11&#8211;12 han</b><span>Sanbaiman (三倍満) &#183; base 6,000</span></div>
+      <div class="r"><b>13+ han</b><span>Counted yakuman (yonbaiman) &#183; base 8,000</span></div>
+      <div class="r"><b>Yakuman</b><span>Base 8,000 per yakuman.</span></div>
+    </div>
+    <div class="note gold"><b>Same limit ladder as Riichi</b> Kiriage mangan (rounding 4 han 30 fu and 3 han 60 fu up to mangan) is a table toggle, same as in four-player Riichi. Because hands run faster and kita inflates dora, you will reach the limit ladder far more often than in four-player.</div>
+    <h3>Two worked examples</h3>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; closed, ron, riichi + 1 dora (non-dealer)</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Han</b><span>Riichi (1) + All Simples (1) + 1 dora (1) = 3 han</span></div>
+        <div class="r"><b>Fu</b><span>base 20 + closed ron 10 + one concealed simple triplet 4 + closed wait 2 = 36 &#8594; round up to 40 fu</span></div>
+        <div class="r"><b>Base</b><span>40 fu &#215; 2^(2+3) = 1,280</span></div>
+        <div class="r"><b>Settlement</b><span>discarder pays 4&#215; base = 5,120 &#8594; round up to 5,200</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span><b>5,200</b></span></div>
+      </div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; a Sanma-flavoured hand &#8211; pinfu self-draw with riichi, plus two Norths pulled while the indicator is West (non-dealer)</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Han</b><span>Riichi + Pinfu + Fully Concealed (tsumo) = 3, plus 2 kita doubled by the West indicator (2 &#215; 2) = 4. Total: 7 han &#8594; haneman.</span></div>
+        <div class="r"><b>Fu</b><span>pinfu self-draw is fixed, but ignored at 5+ han</span></div>
+        <div class="r"><b>Base</b><span>haneman &#8594; 3,000, fu ignored</span></div>
+        <div class="r"><b>Settlement (tsumo-loss)</b><span>dealer settles 2&#215; base = 6,000; the other non-dealer settles 1&#215; base = 3,000</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span>6,000 + 3,000 = <b>9,000</b></span></div>
+      </div>
+    </div>
+    <h3>Settlement &#8211; tsumo-loss</h3>
+    <p>Han, fu, and base value are all identical to four-player Riichi. What changes is the self-draw: with only two opponents, a tsumo settles for less than the same hand won on a discard. This is the tsumo-loss convention, the default on Tenhou.</p>
+    <div class="rows">
+      <div class="r"><b>Ron</b><span>Only the discarder settles, in full: 4&#215; base on a non-dealer win, 6&#215; base on a dealer win &#8211; exactly as in four-player Riichi.</span></div>
+      <div class="r"><b>Tsumo</b><span>The two present opponents each settle their normal share, and that's all that is collected. Non-dealer win: dealer settles 2&#215; base, the other non-dealer settles 1&#215;. Dealer win: each of the two settles 2&#215; base. The absent fourth share is simply never collected.</span></div>
+      <div class="r"><b>Honba</b><span>+300 per continuance counter, added on top: +100 from each opponent on self-draw, +300 from the discarder alone on ron.</span></div>
+      <div class="r"><b>Liability (pao)</b><span>Feeding the final piece of Big Dragons, Big Winds, or Four Quads: the liable player settles in full on a self-draw, or splits it with the discarder on ron.</span></div>
+    </div>
+    <h3>The tsumo-loss gap, in one example</h3>
+    <p>Take a non-dealer mangan (base 2,000). The ron and tsumo totals are no longer equal:</p>
+    <div class="rows">
+      <div class="r"><b>Ron</b><span>Discarder settles in full: <b>8,000</b>.</span></div>
+      <div class="r"><b>Tsumo (tsumo-loss)</b><span>Dealer settles 4,000 + non-dealer settles 2,000 = <b>6,000</b> total.</span></div>
+    </div>
+    <p class="muted">Same hand, same 8,000 ron value as four-player &#8211; but the self-draw brings in 6,000 because the fourth player's 2,000 share doesn't exist to collect. In four-player Riichi this same mangan tsumo would total 8,000 (2,000 + 2,000 + 4,000).</p>
+    <div class="codebar">Non-dealer, 3 han 40 fu, ron: base 1,280 &#215; 4 &#8594; discarder settles <b>5,200</b></div>
+    <div class="codebar">Same hand by tsumo: dealer settles 2,600 + other non-dealer settles 1,300 &#8594; winner receives <b>3,900</b>, not 5,200</div>
+    <div class="note gold"><b>Why tsumo matters less here</b> With only two opponents, a self-draw settles less than a ron because the missing fourth player's share is simply not collected. A closed ready hand is often worth more held dama (silent) to ron an opponent for full value than declared as riichi and self-drawn for less. This single rule is the biggest strategic difference between Sanma and four-player Riichi.</div>
+    <div class="note green"><b>A North-Bisection alternative exists</b> Some friendly tables instead split the missing fourth share between the two payers, so a self-draw totals about the same as a ron. This chapter teaches tsumo-loss as the default because it's the Tenhou ranked standard; if your table prefers no tsumo penalty, agree on North-Bisection before the first hand.</div>
+  </div>
+</section>
+<!-- 11 THE FULL GAME -->
+<section id="s11" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">11 &#183; The Full Game</div>
     <h2>Rounds, ranking, and the finish</h2>
     <div class="rows">
-      <div class="r"><b>Dealer rotation</b><span>When the deal rotates (a non-dealer wins, or a draw with East noten), the South player becomes East and the three seats shift one place counterclockwise &#8211; East &#8594; South &#8594; West &#8594; back to East. When East wins, or draws while tenpai, the deal repeats with a honba added. With only three seats, the dealer button comes back around faster than in four-player.</span></div>
+      <div class="r"><b>Dealer rotation</b><span>When the deal rotates (a non-dealer wins, or a draw with East noten, not ready), the South player becomes East and the three seats shift one place counterclockwise &#8211; East &#8594; South &#8594; West &#8594; back to East. When East wins, or draws while tenpai, the deal repeats with a honba added. With only three seats, the dealer button comes back around faster than in four-player.</span></div>
       <div class="r"><b>Dealer bonus &amp; repeat</b><span>The dealer scores and pays 1.5&#215; a non-dealer and can repeat the deal. Sanma uses tenpai renchan, inherited from Riichi: East stays dealer with a win, or with tenpai at an exhaustive draw, adding a honba each time. Otherwise the deal rotates and honba reset.</span></div>
     </div>
     <div class="note gold"><b>Round structure &#8211; a genuine table decision</b> Sanma has no single tournament-fixed game length the way four-player Riichi does. This book defaults to hanchan (East + South) to match the four-player parent game, but tonpuusen (East round only) is the more common online setting &#8211; agree it before the first hand. Either way the West round is never played: the round wind only ever advances from East to South.</div>
@@ -1028,7 +1144,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="rows">
       <div class="r"><b>When it ends</b><span>The game ends when the chosen final round's last hand resolves (the end of the East round for a tonpuusen, or the South round for a hanchan), or when a time limit is reached.</span></div>
       <div class="r"><b>Agari-yame</b><span>Some tables allow it as an option: the dealer ending the game by winning or holding tenpai on the last hand while in the lead. Confirm it before starting.</span></div>
-      <div class="r"><b>Aborts</b><span>Two four-player aborts cannot happen in Sanma: no four-riichi abort, no four-winds abort &#8211; both need a fourth player. A hand ends only with a win or an exhaustive draw. Treat a fourth kong as simply continuing play (no fifth kong), with no nagashi mangan and no bankruptcy unless your table adds them.</span></div>
+      <div class="r"><b>Aborts</b><span>Two four-player aborts cannot happen in Sanma: no four-riichi abort, no four-winds abort &#8211; both need a fourth player. A hand ends only with a win or an exhaustive draw. Treat a fourth kan as simply continuing play (no fifth kan), with no nagashi mangan and no bankruptcy unless your table adds them.</span></div>
     </div>
     <h3>Determining the winner</h3>
     <p>Players rank by final points. The break-even point is the 35,000 each player started with. Most Sanma applies a placement bonus (uma) to the three finishers, but the exact figures vary by platform and table &#8211; a common online spread is roughly +15 / 0 / &#8722;15 for first, second, and third, sometimes with a starting-to-target points adjustment (oka).</p>
@@ -1052,20 +1168,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>No &#8211; only one. The win goes to whichever eligible player sits nearest counterclockwise after the discarder (the &#8220;head-bump&#8221;); how fast anyone calls doesn't matter. There's only ever one winner per hand. Same rule as Riichi.</p>
     </details>
     <details class="faq-item">
-      <summary>Since Sanma has no chi, does the swap-calling ban still apply?</summary>
-      <p>Partly. Swap-calling (kuikae) still bans claiming a tile and then immediately discarding that exact same tile back. But the other half of the Riichi rule &#8211; claiming a tile for a sequence and then discarding the tile from the other end of that run &#8211; can't come up at all in Sanma, since chi doesn't exist here in the first place.</p>
+      <summary>Since Sanma has no chii, does the swap-calling ban still apply?</summary>
+      <p>Partly. Swap-calling (kuikae) still bans claiming a tile and then immediately discarding that exact same tile back. But the other half of the Riichi rule &#8211; claiming a tile for a sequence and then discarding the tile from the other end of that run &#8211; can't come up at all in Sanma, since chii doesn't exist here in the first place.</p>
     </details>
     <details class="faq-item">
-      <summary>Can I rob a concealed kong (ankan) the way I can rob an open one?</summary>
-      <p>No. Robbing the kong (chankan) only applies to a kong made by adding a tile to an already-exposed pung. A concealed kong is placed all at once, straight from your hand, so there's no equivalent moment to rob &#8211; an ankan is always safe from chankan.</p>
+      <summary>Can I rob a concealed kan (ankan) the way I can rob an open one?</summary>
+      <p>No. Robbing the kan (chankan) only applies to a kan made by adding a tile to an already-exposed pon. A concealed kan is placed all at once, straight from your hand, so there's no equivalent moment to rob &#8211; an ankan is always safe from chankan.</p>
     </details>
     <details class="faq-item">
       <summary>Does this ruleset use red fives (aka dora)?</summary>
-      <p>Not by default, same as Riichi &#8211; it's an optional house addition, not part of the standard ruleset. If your table adds them, Sanma only carries two, not three: one red 5-pin and one red 5-sou, since the man suit has no 5 left to make red.</p>
+      <p>Not by default, same as Riichi &#8211; it's an optional house addition, not part of the standard ruleset. If your table adds them, Sanma only carries two, not three: one red 5-pin and one red 5-sou, since the characters suit has no 5 left to make red.</p>
     </details>
     <details class="faq-item">
       <summary>Does kita count as dora if the dora indicator is West?</summary>
-      <p>Yes, and it doubles. The wind dora order runs East → South → West → North → East, so a West indicator points to North as that hand's regular dora. When that happens, every North tile you've pulled aside for kita is worth its usual +1 kita han <i>plus</i> +1 more as an ordinary dora hit &#8211; 2 han per kita instead of 1. Any other indicator, and kita stays a flat +1. Watch the indicator before you commit to pulling North.</p>
+      <p>Yes, and it doubles. The wind dora order runs East &#8594; South &#8594; West &#8594; North &#8594; East, so a West indicator points to North as that hand's regular dora. When that happens, every North tile you've pulled aside for kita is worth its usual +1 kita han <i>plus</i> +1 more as an ordinary dora hit &#8211; 2 han per kita instead of 1. Any other indicator, and kita stays a flat +1. Watch the indicator before you commit to pulling North.</p>
     </details>
     <details class="faq-item">
       <summary>Does the dealer keep their seat after winning, or does it always rotate?</summary>
@@ -1101,18 +1217,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     },
     {
       "@type": "Question",
-      "name": "Since Sanma has no chi, does the swap-calling ban still apply?",
+      "name": "Since Sanma has no chii, does the swap-calling ban still apply?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Partly. Swap-calling (kuikae) still bans claiming a tile and then immediately discarding that exact same tile back. But the other half of the Riichi rule - claiming a tile for a sequence and then discarding the tile from the other end of that run - can't come up at all in Sanma, since chi doesn't exist here in the first place."
+        "text": "Partly. Swap-calling (kuikae) still bans claiming a tile and then immediately discarding that exact same tile back. But the other half of the Riichi rule - claiming a tile for a sequence and then discarding the tile from the other end of that run - can't come up at all in Sanma, since chii doesn't exist here in the first place."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I rob a concealed kong (ankan) the way I can rob an open one?",
+      "name": "Can I rob a concealed kan (ankan) the way I can rob an open one?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Robbing the kong (chankan) only applies to a kong made by adding a tile to an already-exposed pung. A concealed kong is placed all at once, straight from your hand, so there's no equivalent moment to rob - an ankan is always safe from chankan."
+        "text": "No. Robbing the kan (chankan) only applies to a kan made by adding a tile to an already-exposed pon. A concealed kan is placed all at once, straight from your hand, so there's no equivalent moment to rob - an ankan is always safe from chankan."
       }
     },
     {
@@ -1120,7 +1236,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "Does this ruleset use red fives (aka dora)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not by default, same as Riichi - it's an optional house addition, not part of the standard ruleset. If your table adds them, Sanma only carries two, not three: one red 5-pin and one red 5-sou, since the man suit has no 5 left to make red."
+        "text": "Not by default, same as Riichi - it's an optional house addition, not part of the standard ruleset. If your table adds them, Sanma only carries two, not three: one red 5-pin and one red 5-sou, since the characters suit has no 5 left to make red."
       }
     },
     {
@@ -1152,7 +1268,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <section class="srcband">
-  <p>This is the full chapter version, built from community-sourced Sanma reference documents (Sanma_Reference.md, Sanma_Difference.docx), read as a delta against the WRC 2025 Riichi rules.</p>
+  <p>This is a guide to Japanese Sanma Mahjong, built from community-sourced Sanma reference documents (Sanma_Reference.md, Sanma_Difference.docx), read as a delta against the WRC 2025 Riichi rules.</p>
 </section>
 
 <section class="fbband">
@@ -1188,6 +1304,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="book.html">Book</a></li>
       <li><a href="tiles.html">Tiles</a></li>
       <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://buymeacoffee.com/mahjongarchive" target="_blank" rel="noopener">Support</a></li>
     </ul>
   </div>
   <p>JAPANESE SANMA &#183; FULL CHAPTER</p>

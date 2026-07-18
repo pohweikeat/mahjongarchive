@@ -164,9 +164,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .manifesto h2 .one{ color:var(--gold); }
   .manifesto-copy p{ font-size:14.5px; line-height:1.7; color:var(--cream-soft); margin-bottom:16px; }
   .manifesto-copy p b{ color:var(--cream); }
-  .mini-facts{ display:flex; gap:34px; margin-top:26px; font-family:"Spline Sans Mono", monospace; }
-  .mini-facts b{ display:block; font-size:22px; color:var(--cream); }
-  .mini-facts span{ font-size:9.5px; color:var(--cream-kicker); text-transform:uppercase; letter-spacing:0.07em; }
+  .manifesto-cta{ margin-top:26px; font-family:"Bricolage Grotesque"; font-weight:800; font-size:17px; line-height:1.5; color:var(--cream); }
+  .manifesto-cta .cta-gold{ color:var(--gold); }
+
+  /* ---- SUPPORT CALLOUT ---- */
+  .support-callout{ background:var(--ivory); padding:48px 46px; text-align:center; border-top:1px solid rgba(29,26,21,0.12); }
+  .support-callout p{ max-width:560px; margin:0 auto; font-size:13.5px; line-height:1.7; color:var(--ink-soft); }
+  .support-callout a{ color:var(--hatsu); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+  .support-callout a:hover{ color:var(--felt); }
 
   /* ================= THE BOOK ================= */
   .book-band{ background:var(--ivory); padding:110px 46px; }
@@ -432,7 +437,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="step">
       <div class="snum" style="--acc:#1f7a4d;">01</div>
       <h4>Learn Free</h4>
-      <p>Every variant's Play Now rail is open &#8211; enough to legally start a game with friends.</p>
+      <p>Every variant's Play Now rail is open: enough to legally start a game with friends.</p>
       <a href="#variants" class="btn btn-out">Pick a Table</a>
     </div>
     <div class="step">
@@ -444,7 +449,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="step">
       <div class="snum" style="--acc:#bd8e2a;">03</div>
       <h4>Own the Tiles</h4>
-      <p>Learn on the set designed to match the book &#8211; 67 custom-crafted designs, one consistent system.</p>
+      <p>Learn on the set designed to match the book: 67 custom-crafted designs, one consistent system.</p>
       <a href="tiles.html" class="btn btn-out">Explore the Set</a>
     </div>
   </div>
@@ -455,13 +460,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="manifesto-inner">
     <h2>MAHJONG<br>IS NOT <span class="one">ONE</span><br>GAME.</h2>
     <div class="manifesto-copy">
-      <p><b>It is nine and more.</b> A hand that wins in Hong Kong is worthless in Tokyo. A dealer who keeps their seat in Taiwan loses it every hand under MCR rules. Most tutorials teach "mahjong" as one generic game &#8211; and leave you with rules that only work at one table.</p>
-      <p>The Archive teaches each tradition as its own complete game. Every rule traces to a named authority &#8211; a tournament rulebook, a national federation, or an explicit editorial ruling where the sources are silent.</p>
-      <div class="mini-facts">
-        <div><b>9</b><span>Traditions</span></div>
-        <div><b>100%</b><span>Source-Traced</span></div>
-        <div><b>&lt;10 Min</b><span>To First Hand</span></div>
-      </div>
+      <p><b>It is nine and more.</b> Four friends from different countries decide to learn mahjong together. They search online and run into conflicting guides right away: one site says a hand wins, another says it doesn't; one teaches Riichi, another teaches Hong Kong; a third leaves them wondering where the jokers even are.</p>
+      <p><b>Nobody knows which guide is correct.</b></p>
+      <p><b>The truth is, they all can be.</b></p>
+      <p>The Mahjong Archive helps you start with the right variant. Each of the nine featured traditions is taught as its own complete game, with every rule traced to an official rulebook, a tournament standard, or a clearly flagged editorial ruling where the sources are silent.</p>
+      <p class="manifesto-cta">Stop searching for "mahjong rules."<br><span class="cta-gold">Start with the right variant.</span></p>
     </div>
   </div>
 </section>
@@ -470,7 +473,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="variants-band" id="variants">
   <div class="vb-head">
     <div class="band-kicker">Step 01 &#183; The Nine Tables</div>
-    <h2>Meet the nine &#8211; one table at a time</h2>
+    <h2>Meet the nine: one table at a time</h2>
     <p>A short introduction to how each tradition actually plays, then all nine side by side. Every value below comes from that variant's own chapter and its named source.</p>
   </div>
 
@@ -480,7 +483,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="vinfo">
         <div class="vindex">JAPAN</div>
         <h3 style="--vpri:#1E110D;">Japanese Riichi</h3>
-        <p>Concealed hands and the riichi declaration &#8211; a bet that locks your hand and raises the stakes for everyone. Defence is half the game: reading discards to dodge dealing in matters as much as building your own winning shape.</p>
+        <p>Concealed hands and the riichi declaration: a bet that locks your hand and raises the stakes for everyone. Defence is half the game: reading discards to dodge dealing in matters as much as building your own winning shape.</p>
         <div class="vfacts">4 Players &#183; 136 Tiles &#183; 1 Yaku Min. &#183; Difficulty <span class="vdots" style="--vpri:#D80006;">&#9679;&#9679;&#9679;&#9679;&#9675;</span></div>
         <a class="vbtn" href="variant-riichi.html" style="--vpri:#1E110D;">Learn Japanese Riichi</a>
       </div>
@@ -493,7 +496,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="vinfo">
         <div class="vindex">JAPAN</div>
         <h3 style="--vpri:#004EEF;">Japanese Sanma</h3>
-        <p>Riichi with one seat removed and the 2&#8211;8 of characters stripped from the set. Everything runs hotter &#8211; bonuses stack faster, hands complete sooner, and drawn North tiles are set aside for extra value.</p>
+        <p>Riichi with one seat removed and the 2&#8211;8 of characters stripped from the set. Everything runs hotter: bonuses stack faster, hands complete sooner, and drawn North tiles are set aside for extra value.</p>
         <div class="vfacts">3 Players &#183; 108 Tiles &#183; 1 Yaku Min. &#183; Difficulty <span class="vdots" style="--vpri:#004EEF;">&#9679;&#9679;&#9679;&#9675;&#9675;</span></div>
         <a class="vbtn" href="variant-sanma.html" style="--vpri:#004EEF;">Learn Japanese Sanma</a>
       </div>
@@ -506,7 +509,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="vinfo">
         <div class="vindex">HONG KONG</div>
         <h3 style="--vpri:#E02B20;">Hong Kong Mahjong</h3>
-        <p>The social baseline of the family: draw, discard, call your triplets openly, and race to four sets and a pair. The 3-faan gate keeps it honest &#8211; a structurally complete hand that scores under the gate is not yet a legal win.</p>
+        <p>The social baseline of the family: draw, discard, call your triplets openly, and race to four sets and a pair. The 3-faan gate keeps it honest: a structurally complete hand that scores under the gate is not yet a legal win.</p>
         <div class="vfacts">4 Players &#183; 144 Tiles &#183; 3 Faan Min. &#183; Difficulty <span class="vdots" style="--vpri:#E02B20;">&#9679;&#9675;&#9675;&#9675;&#9675;</span></div>
         <a class="vbtn" href="variant-hongkong.html" style="--vpri:#E02B20;">Learn Hong Kong Mahjong</a>
       </div>
@@ -519,7 +522,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="vinfo">
         <div class="vindex">TAIWAN</div>
         <h3 style="--vpri:#00008F;">Taiwanese Mahjong</h3>
-        <p>The biggest hands in the family &#8211; sixteen tiles, five sets and a pair, not the usual fourteen. There is no minimum gate at all, so a hand closes the moment it is complete and the game moves fast. The dealer also keeps the seat on every win, extending winning streaks.</p>
+        <p>The biggest hands in the family: sixteen tiles, five sets and a pair, not the usual fourteen. There is no minimum gate at all, so a hand closes the moment it is complete and the game moves fast. The dealer also keeps the seat on every win, extending winning streaks.</p>
         <div class="vfacts">4 Players &#183; 144 Tiles &#183; No Minimum &#183; Difficulty <span class="vdots" style="--vpri:#00008F;">&#9679;&#9679;&#9679;&#9675;&#9675;</span></div>
         <a class="vbtn" href="variant-taiwanese.html" style="--vpri:#00008F;">Learn Taiwanese Mahjong</a>
       </div>
@@ -532,7 +535,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="vinfo">
         <div class="vindex">INTERNATIONAL / CHINA</div>
         <h3 style="--vpri:#680002;">MCR / Chinese Official</h3>
-        <p>The internationally governed standard: 81 named patterns and an 8-point minimum that forces real hand-building, not just completion. Built for variety &#8211; the scoring rewards a different shape every hand.</p>
+        <p>The internationally governed standard: 81 named patterns and an 8-point minimum that forces real hand-building, not just completion. Built for variety: the scoring rewards a different shape every hand.</p>
         <div class="vfacts">4 Players &#183; 144 Tiles &#183; 8 Points Min. &#183; Difficulty <span class="vdots" style="--vpri:#680002;">&#9679;&#9679;&#9679;&#9679;&#9679;</span></div>
         <a class="vbtn" href="variant-mcr.html" style="--vpri:#680002;">Learn MCR</a>
       </div>
@@ -545,7 +548,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="vinfo">
         <div class="vindex">SINGAPORE</div>
         <h3 style="--vpri:#C41E3A;">Singaporean Mahjong</h3>
-        <p>The Hong Kong frame with a livelier bonus layer &#8211; flowers, seasons, and four animal tiles whose pairings pay out on the spot. One tai clears the gate; the bonus tiles carry the rest.</p>
+        <p>The Hong Kong frame with a livelier bonus layer: flowers, seasons, and four animal tiles whose pairings pay out on the spot. One tai clears the gate; the bonus tiles carry the rest.</p>
         <div class="vfacts">4 Players &#183; 148 Tiles &#183; 1 Tai Min. &#183; Difficulty <span class="vdots" style="--vpri:#C41E3A;">&#9679;&#9679;&#9675;&#9675;&#9675;</span></div>
         <a class="vbtn" href="variant-singaporean.html" style="--vpri:#C41E3A;">Learn Singaporean Mahjong</a>
       </div>
@@ -558,7 +561,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="vinfo">
         <div class="vindex">MALAYSIA</div>
         <h3 style="--vpri:#1A4D8F;">Malaysian Mahjong</h3>
-        <p>A three-player original on a stripped set &#8211; only the dots suit survives, joined by winds, dragons, and a flower-and-animal bonus group. The narrow suit keeps every hand fast, and the fei, a true wild, keeps it simple to learn.</p>
+        <p>A three-player original on a stripped set: only the dots suit survives, joined by winds, dragons, and a flower-and-animal bonus group. The narrow suit keeps every hand fast, and the fei, a true wild, keeps it simple to learn.</p>
         <div class="vfacts">3 Players &#183; 84 Tiles &#183; 5 Fan Min. &#183; Difficulty <span class="vdots" style="--vpri:#1A4D8F;">&#9679;&#9675;&#9675;&#9675;&#9675;</span></div>
         <a class="vbtn" href="variant-malaysian.html" style="--vpri:#1A4D8F;">Learn Malaysian Mahjong</a>
       </div>
@@ -571,7 +574,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="vinfo">
         <div class="vindex">VIETNAM</div>
         <h3 style="--vpri:#F7A101;">Vietnamese Mahjong</h3>
-        <p>Emperors, empresses, and eight jokers join the set, and any complete hand is a legal win. The jokers are where this variant finds its own personality &#8211; their flexible, unique use adds flavour and depth beyond a standard hand.</p>
+        <p>Emperors, empresses, and eight jokers join the set, and any complete hand is a legal win. The jokers are where this variant finds its own personality: their flexible, unique use adds flavour and depth beyond a standard hand.</p>
         <div class="vfacts">4 Players &#183; 160 Tiles &#183; No Minimum &#183; Difficulty <span class="vdots" style="--vpri:#F7A101;">&#9679;&#9679;&#9679;&#9679;&#9679;</span></div>
         <a class="vbtn" href="variant-vietnamese.html" style="--vpri:#F7A101;">Learn Vietnamese Mahjong</a>
       </div>
@@ -584,7 +587,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="vinfo">
         <div class="vindex">UNITED STATES</div>
         <h3 style="--vpri:#0A2F5E;">American Mah Jongg</h3>
-        <p>A race to match a printed card, not to build free-form sets &#8211; every legal hand is one of the patterns on the year's NMJL card, with jokers filling the gaps. Each hand opens with the Charleston, structured rounds of passing tiles before the first draw.</p>
+        <p>A race to match a printed card, not to build free-form sets: every legal hand is one of the patterns on the year's NMJL card, with jokers filling the gaps. Each hand opens with the Charleston, structured rounds of passing tiles before the first draw.</p>
         <div class="vfacts">4 Players &#183; 152 Tiles &#183; Match the Card &#183; Difficulty <span class="vdots" style="--vpri:#0A2F5E;">&#9679;&#9679;&#9679;&#9679;&#9675;</span></div>
         <a class="vbtn" href="variant-american.html" style="--vpri:#0A2F5E;">Learn American Mah Jongg</a>
       </div>
@@ -639,9 +642,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>Graduate from the rails.</h2>
       <p>Written like a boardgame rulebook, not a wiki. Every variant gets the same six-part structure, so once you have learned one chapter, you know your way around all nine.</p>
       <div class="book-feats">
-        <div class="bfeat"><span><b>Play Now rails</b> in every chapter &#8211; the same quick-starts you used here, in print.</span></div>
-        <div class="bfeat"><span><b>Full rules behind the rail</b> &#8211; setup, flow, calls, scoring, and the edge cases that end table arguments.</span></div>
-        <div class="bfeat"><span><b>Sourced throughout</b> &#8211; WRC 2025, HKMA 2022, ZC 2021, NMJL, and named community authorities.</span></div>
+        <div class="bfeat"><span><b>Play Now rails</b> in every chapter: the same quick-starts you used here, in print.</span></div>
+        <div class="bfeat"><span><b>Full rules behind the rail</b>: setup, flow, calls, scoring, and the edge cases that end table arguments.</span></div>
+        <div class="bfeat"><span><b>Sourced throughout</b>: WRC 2025, HKMA 2022, ZC 2021, NMJL, and named community authorities.</span></div>
       </div>
       <div class="book-ctas">
         <a href="https://b70e4b53.sibforms.com/v2/serve/MUIFACL0tsG7v3LgqDnRYNxy6J0ksK23i9Bw_91UPZECp8ww14HSBr-0LFH6PmboFGTA3Q1UPJoeCSyph9JN_0EBCNGOKFdAzG1Tb75NwlavV9pVoBfCd3xvl0WkjV0ynPKCUxfzhSMptZIphE8HhRS856ta6aWHufd_9M5_1M5s91kDoKRHXpwOQaGSFEuKtIYUG2w-74shd6NL4g==" class="btn btn-fill" target="_blank" rel="noopener">Join the Waitlist</a>
@@ -656,7 +659,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="tiles-head">
     <div class="band-kicker">Step 03 &#183; The Tile Set &#183; Coming Soon</div>
     <h2>67 custom-crafted designs, one complete system</h2>
-    <p>Dots, bamboo, characters, winds, dragons &#8211; plus every regional bonus tile the nine traditions call for, from Malaysian animals to Vietnamese jokers. Color is rule, not decoration: each face follows the same fundamentals the curriculum teaches.</p>
+    <p>Dots, bamboo, characters, winds, dragons, plus every regional bonus tile the nine traditions call for, from Malaysian animals to Vietnamese jokers. Color is rule, not decoration: each face follows the same fundamentals the curriculum teaches.</p>
   </div>
 
   <div class="tilewall">
@@ -671,7 +674,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="wtile" style="--wpri:#0A2F5E; --wacc:#AD1840;"><div class="wchar">美</div><div class="wname">American</div></div>
   </div>
 
-  <p class="tiles-note">Every diagram in the book uses these exact faces &#8211; what you learn on the page is what you will hold at the table.</p>
+  <p class="tiles-note">Every diagram in the book uses these exact faces: what you learn on the page is what you will hold at the table.</p>
   <div class="tiles-cta"><a href="https://b70e4b53.sibforms.com/v2/serve/MUIFACL0tsG7v3LgqDnRYNxy6J0ksK23i9Bw_91UPZECp8ww14HSBr-0LFH6PmboFGTA3Q1UPJoeCSyph9JN_0EBCNGOKFdAzG1Tb75NwlavV9pVoBfCd3xvl0WkjV0ynPKCUxfzhSMptZIphE8HhRS856ta6aWHufd_9M5_1M5s91kDoKRHXpwOQaGSFEuKtIYUG2w-74shd6NL4g==" class="btn btn-out" target="_blank" rel="noopener">Join the Waitlist</a></div>
 </section>
 
@@ -786,6 +789,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 }
 </script>
 
+<!-- ================= SUPPORT CALLOUT ================= -->
+<section class="support-callout">
+  <p>This site is free, and it always will be. If the sourcing and research here have helped your game night, <a href="https://buymeacoffee.com/mahjongarchive" target="_blank" rel="noopener">Support the Archive</a> to help keep it that way.</p>
+</section>
+
 <footer>
   <div class="ftop">
     <div class="fmark">THE MAHJONG ARCHIVE</div>
@@ -795,6 +803,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="book.html">Book</a></li>
       <li><a href="tiles.html">Tiles</a></li>
       <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://buymeacoffee.com/mahjongarchive" target="_blank" rel="noopener">Support</a></li>
     </ul>
   </div>
   <p>LEARN &#183; PLAY &#183; OWN THE TABLE</p>

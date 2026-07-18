@@ -19,10 +19,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     3. .hero ghost kanji + kicker + h1 + sub + chips
     4. The "on" class in the nav dropdown (marks the current variant)
     5. Content inside each numbered section (structure stays identical)
-  Section order (fixed for all nine variants):
-    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
-    05 Setup - 06 The turn & the calls - 07 Scoring
-    08 Fan/yaku catalog - 09 The full game
+  Section order (base template, nine sections):
+    01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a hand
+    05 Setup - 06 Playing a Turn - 07 The Scoring Pattern Catalog
+    08 Settlement - 09 The full game
+  A variant with its own signature mechanic (a wildcard, a bonus-tile
+  family, etc.) gets an extra numbered section for it. This is a
+  per-variant decision, confirmed with Edward before building, not a
+  default. Hong Kong has no such mechanic &#8211; no wildcard, no dora, no
+  declarations &#8211; so it uses the plain nine-section base template
+  exactly as-is, unlike Malaysian (fei), Riichi (dora), or Sanma (dora
+  and kita).
+  (Hong Kong, 2026-07-17: ported to the new format. 02 was "Play Now,"
+   06 was "The Turn & the Calls," 07 was "Scoring," 08 was "The Faan
+   Catalog," in that order. Catalog and Settlement swapped, same
+   reasoning as every other port: pattern values a reader needs to
+   check a faan count now come before the payment math that depends
+   on them. See WEBSITE_DESIGN_SYSTEM.md for the ruling.)
   Components available anywhere:
     .snap (key/value grid) - .rail (numbered quick-start)
     .rows/.r (definition rows) - .codebar (felt formula strip)
@@ -67,6 +80,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* ========================================================== */
   }
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{ scroll-behavior:smooth; }
   body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
 
   /* ---- NAV (shared with site) ---- */
@@ -155,10 +169,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
     text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
   .rail ol{ list-style:none; counter-reset:pn; }
-  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li{ counter-increment:pn; display:grid; grid-template-columns:26px 150px 1fr; gap:14px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
   .rail li b{ color:var(--ink); }
   .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
-    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+    font-weight:600; font-size:11px; color:var(--vp); }
+  @media (max-width:560px){ .rail li{ grid-template-columns:1fr; row-gap:2px; } }
+
+  /* ---- TABLE OF CONTENTS ---- */
+  .toc{ position:static; display:block; justify-content:normal; align-items:normal; background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:14px 20px; margin:28px auto 0; max-width:960px; }
+  .toc-label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--ink); margin-bottom:6px; }
+  .toc-grid{ display:grid; grid-template-columns:1fr; gap:0 8px; }
+  @media (min-width:640px){ .toc-grid{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:960px){ .toc-grid{ grid-template-columns:1fr 1fr 1fr; } }
+  .toc-item{ display:flex; align-items:baseline; gap:9px; padding:3px 8px; text-decoration:none;
+    border-radius:6px; transition:background 0.15s; }
+  .toc-item:hover{ background:rgba(29,26,21,0.05); }
+  .toc-num{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; font-weight:600; color:var(--vp); min-width:18px; flex-shrink:0; }
+  .toc-title{ font-size:13px; color:var(--ink); line-height:1.25; }
 
   /* ---- DEFINITION ROWS ---- */
   .rows{ border-top:1px solid var(--line-strong); }
@@ -182,6 +210,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
     font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
   .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.wnd{ color:var(--pin); }
+  .tile.wht .frm{ display:inline-block; width:14px; height:14px; border:2px solid var(--pin); border-radius:2px; box-sizing:border-box; }
   .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
   .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
   .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
@@ -285,6 +315,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-links{ display:none; }
     .nav-toggle{ display:block; }
     .band{ padding:56px 20px; }
+    .toc{ margin:20px 18px 0; }
     .snap{ grid-template-columns:112px 1fr; }
     .rows .r{ grid-template-columns:1fr; gap:3px; }
     .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
@@ -402,7 +433,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="hero">
   <div class="ghost">港</div>
-  <div class="kicker">How to Setup and Play</div>
+  <div class="kicker">How to Set Up and Play</div>
   <h1>Hong Kong Mahjong</h1>
   <div class="sub">4-Player &#183; Easiest Variant to Pick Up &#183; The Classic</div>
   <div class="chips">
@@ -414,8 +445,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc-label">In This Chapter</div>
+  <div class="toc-grid">
+    <a href="#s01" class="toc-item"><span class="toc-num">01</span><span class="toc-title">Snapshot</span></a>
+    <a href="#s02" class="toc-item"><span class="toc-num">02</span><span class="toc-title">The Walkthrough</span></a>
+    <a href="#s03" class="toc-item"><span class="toc-num">03</span><span class="toc-title">Tiles</span></a>
+    <a href="#s04" class="toc-item"><span class="toc-num">04</span><span class="toc-title">Building a Hand</span></a>
+    <a href="#s05" class="toc-item"><span class="toc-num">05</span><span class="toc-title">Setup</span></a>
+    <a href="#s06" class="toc-item"><span class="toc-num">06</span><span class="toc-title">Playing a Turn</span></a>
+    <a href="#s07" class="toc-item"><span class="toc-num">07</span><span class="toc-title">The Scoring Pattern Catalog</span></a>
+    <a href="#s08" class="toc-item"><span class="toc-num">08</span><span class="toc-title">Settlement</span></a>
+    <a href="#s09" class="toc-item"><span class="toc-num">09</span><span class="toc-title">The Full Game</span></a>
+  </div>
+</nav>
+
 <!-- 01 SNAPSHOT -->
-<section class="band on-paper">
+<section id="s01" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">01 &#183; Snapshot</div>
     <h2>The whole game at a glance</h2>
@@ -433,27 +479,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 02 PLAY NOW -->
-<section class="band on-ivory">
+<!-- 02 THE WALKTHROUGH -->
+<section id="s02" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">02 &#183; Play Now</div>
-    <h2>The 60-second on-ramp</h2>
+    <div class="sect-kicker">02 &#183; The Walkthrough</div>
+    <h2>Everything you need for your first hand</h2>
     <div class="rail">
-      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <div class="label">The Goal</div>
+      <div class="codebar" style="text-align:left;">Collect 14 tiles that form four sets of three plus one pair, worth at least 3 faan, before anyone else does.</div>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px;">Requirements</div>
       <ol>
-        <li>Four players: East, South, West, North. East is the first dealer and plays first.</li>
-        <li>Use the full 144-tile set: three suits 1&#8211;9 (characters, dots, bamboo), four winds, three dragons, and the eight flower/season bonus tiles.</li>
-        <li>Each player builds a wall 18 stacks long, 2 high. East throws three dice to pick where the wall is broken.</li>
-        <li>Deal: dealer takes 14 tiles, the other three take 13 each. Reveal any flowers or seasons and draw replacements before play starts.</li>
-        <li>East &#8594; South &#8594; West &#8594; North: draw, then discard. Claim a discard to chow (only from the player just before you), pung, or kong.</li>
-        <li>Win with four sets + a pair worth at least 3 faan. If East wins, East deals the next hand too.</li>
+        <li><b>Four players.</b> Seats are East, South, West, North; both seating and play run counterclockwise. Draw lots for seats; whoever draws East is the first dealer.</li>
+        <li><b>144 tiles.</b> Three suits 1&#8211;9 (four copies each), four winds and three dragons (four copies each), plus eight flower and season bonus tiles. Full rules for the bonus tiles are in Section 03.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Setup</div>
+      <ol style="counter-reset:pn 2;">
+        <li><b>Deal.</b> The dealer takes 14 tiles; the other three players take 13 each. The wall-building and dealing procedure is in Section 05.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Pre-Game</div>
+      <ol style="counter-reset:pn 3;">
+        <li><b>Set bonus tiles aside.</b> Reveal any flowers or seasons dealt to you and draw replacements immediately, continuing until you hold none. East goes first, then South, West, North.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Gameplay</div>
+      <ol style="counter-reset:pn 4;">
+        <li><b>Take turns: draw one, discard one.</b> East goes first, then South, West, North, counterclockwise. On your turn, draw one tile from the wall, then discard one face-up. Exception: East (with 14 tiles) discards on the first turn.</li>
+        <li><b>Claim discards (optional).</b> Claiming (chow, pung, or kong) skips your draw, not your discard: take the tile, then discard one from your hand. Chow is restricted to your upstream seat only. Full rules in Section 06.</li>
+        <li><b>Win.</b><span>Your hand must pass two checks: <b>Shape</b> (four sets plus a pair, or Thirteen Orphans) and <b>Value</b> (at least 3 faan; the patterns are in Section 07). Pass both, declare your win.</span></li>
       </ol>
     </div>
   </div>
 </section>
 
 <!-- 03 TILES -->
-<section class="band on-paper">
+<section id="s03" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">03 &#183; Tiles</div>
     <h2>What's on the table</h2>
@@ -513,13 +571,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. A pung or kong of a dragon, your seat wind, or the round wind scores.</span></div>
     </div>
     <div class="tilegrid">
-      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">北</span><div class="lbl">North &#215;4</div></div>
       <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red dragon &#215;4</div></div>
       <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green dragon &#215;4</div></div>
-      <div class="tcell"><span class="tile wht">白</span><div class="lbl">White dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile wht"><span class="frm"></span></span><div class="lbl">White dragon &#215;4</div></div>
     </div>
     <div class="rows">
       <div class="r"><b>Flowers &amp; seasons &#183; 8</b><span>Four flowers, four seasons, each numbered 1&#8211;4 and tied to a wind (1=East, 2=South, 3=West, 4=North). Take no part in building sets: set aside on draw, replaced immediately, scored separately at the end.</span></div>
@@ -539,19 +597,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- 04 BUILDING A HAND -->
-<section class="band on-ivory">
+<section id="s04" class="band on-ivory">
   <div class="band-inner">
     <div class="sect-kicker">04 &#183; Building a Hand</div>
-    <h2>Sets, the pair, and staying concealed</h2>
+    <h2>What a winning hand looks like</h2>
+    <p><b>The goal.</b> A winning hand is 14 tiles: four sets, plus one pair &#8211; or Thirteen Orphans, the one structural alternative. Between turns you hold 13; the 14th is the tile that completes your hand, whether you draw it yourself or claim it from a discard.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The sets &#183; you need four, any mix</div>
     <div class="rows">
-      <div class="r"><b>Sequence (chow)</b><span>Three consecutive tiles, same suit. Honours never form sequences. Claimable from a discard only by the next player to act, and only from the seat just before them in turn order &#8211; your upstream seat. You may always form a chow from your own draws.</span></div>
+      <div class="r"><b>Sequence (chow)</b><span>Three consecutive tiles, same suit. Honours never form sequences. Claimable from a discard only by the next player to act, and only from the seat just before them &#8211; your upstream seat. You may always form one from your own draws.</span></div>
       <div class="r"><b>Triplet (pung)</b><span>Three identical tiles, any suit or honour. Any player may claim a discard to complete one.</span></div>
-      <div class="r"><b>Quad (kong)</b><span>Four identical tiles: concealed (all four drawn), exposed (claimed from a discard), or added (a fourth tile placed onto a pung you already exposed). Draw one replacement after declaring, then discard.</span></div>
-      <div class="r"><b>Pair (the eye)</b><span>Two identical tiles, the hand's single non-set component. Claimable from a discard only as the tile that wins the hand.</span></div>
-      <div class="r"><b>Concealed vs. exposed</b><span>Built entirely from your own draws, never claimed = concealed. Claiming pung, kong, or chow makes that set exposed. A fully concealed self-drawn hand is a limit hand; staying concealed protects several other patterns.</span></div>
+      <div class="r"><b>Quad (kong)</b><span>Four identical tiles: concealed (all four drawn), exposed (claimed from a discard), or added (a fourth tile placed onto a pung you already exposed, drawn yourself &#8211; never claimed from a discard). Draw one replacement after declaring, then discard. Full rules in Section 06.</span></div>
     </div>
-    <div class="note red"><b>Two kong limits</b> You may not claim a discard to turn an already-exposed pung into a kong &#8211; the fourth tile for that upgrade must come from your own draw. And a fourth tile that completes an added kong can be stolen by an opponent to win (robbing the kong, Section 08).</div>
-    <p style="margin-top:14px;"><b>Complete hand:</b> four sets + one pair (14 tiles with the winning tile). The one structural alternative is Thirteen Orphans, a special hand of all the terminals and honours.</p>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Any combination of these counts. Your hand does not need one of each.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The pair &#183; exactly one</div>
+    <div class="rows">
+      <div class="r"><b>Pair (the eye)</b><span>Two identical tiles, the hand's only non-set piece. Claimable from a discard solely as your winning tile, never mid-hand to build the pair itself.</span></div>
+    </div>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">One special shape skips this four-sets-plus-pair structure entirely: Thirteen Orphans, one of every terminal and honour with one of them paired. Defined fully as a scoring pattern in Section 07.</p>
     <div class="note example">
       <span class="ex-label">Example &#183; a legal winning hand</span>
       <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -571,14 +633,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="tile cjk red">中</span><span class="tile cjk red">中</span>
         </span>
       </div>
-      <div class="ex-note">Three sequences (1&#8211;2&#8211;3, 4&#8211;5&#8211;6, 7&#8211;8&#8211;9 dots), a green-dragon triplet, a red-dragon pair &#8211; 14 tiles. Every number tile is a dot, so this is <b>Mixed one suit</b>, 3 faan on its own, plus the green-dragon triplet's own faan &#8211; 4 faan total, comfortably over the gate.</div>
+      <div class="ex-note">Three sequences (1&#8211;2&#8211;3, 4&#8211;5&#8211;6, 7&#8211;8&#8211;9 dots), a green-dragon triplet, a red-dragon pair: one legal mix among many, using dots throughout. Counting the faan:</div>
+      <div class="rows" style="border-top:none; margin-top:8px;">
+        <div class="r"><b>Mixed One Suit</b><span>3 faan &#8211; every number tile is a dot.</span></div>
+        <div class="r"><b>Dragon Triplet</b><span>1 faan &#8211; the green-dragon triplet.</span></div>
+        <div class="r" style="border-bottom:none;"><b>Total</b><span><b>4 faan</b> &#8211; comfortably clears the 3-faan win gate.</span></div>
+      </div>
     </div>
-    <div class="note red"><b>Win gate: at least 3 faan</b> A structurally complete hand that scores under the gate is not yet a legal win. A hand of four random chows and a pair scoring nothing &#8211; a "chicken hand," 雞糊 &#8211; is not legal at the 3-faan gate.</div>
+    <p style="margin-top:14px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink);">To win, your hand must pass both checks</p>
+    <div class="rows">
+      <div class="r"><b>&#9312; Shape</b><span>Four sets + one pair, 14 tiles &#8211; or Thirteen Orphans.</span></div>
+      <div class="r"><b>&#9313; Value</b><span>Value is measured in <b>faan</b>, this variant's scoring unit. Your hand needs at least 3 faan. Every way to earn faan is in Section 07.</span></div>
+    </div>
+    <p style="margin-top:10px; font-size:13px; line-height:1.55; color:var(--ink-soft);">A hand can pass Shape and still fail Value: a structurally complete hand under the gate &#8211; four random chows and a pair scoring nothing, a "chicken hand" (雞糊) &#8211; is not a legal win. Keep improving it.</p>
   </div>
 </section>
 
 <!-- 05 SETUP -->
-<section class="band on-paper">
+<section id="s05" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">05 &#183; Setup</div>
     <h2>Seats, wall, and the deal</h2>
@@ -616,6 +688,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs>
 </svg>
       <div class="cap"><b>Seating &amp; turn order, four players.</b> East's panel is outlined in red with the starting dot; the swept arrow runs counterclockwise &#8211; East &#8594; South &#8594; West &#8594; North &#8211; before returning to East. This is the standard direction for Hong Kong, shared with Riichi, MCR, and Vietnamese.</div>
+    </div>
+    <div class="note red"><b>Three directions in one setup</b> The break is counted one way, the deal runs the other way, and turns run back the first way. Keep them straight and the rest of setup is easy.</div>
+    <div class="diagram">
+      <svg viewBox="0 0 460 150" width="460" height="150">
+        <g font-family="sans-serif">
+          <rect x="20" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.5"/>
+          <text x="80" y="56" text-anchor="middle" font-size="12" fill="#c0341f" font-weight="bold">1. Break point</text>
+          <text x="80" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="80" y="100" text-anchor="middle" font-size="10" fill="#5b554a">count seats from East</text>
+          <rect x="170" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#cbb98a" stroke-width="1.5"/>
+          <text x="230" y="56" text-anchor="middle" font-size="12" fill="#cbb98a" font-weight="bold">2. Deal</text>
+          <text x="230" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">clockwise</text>
+          <text x="230" y="100" text-anchor="middle" font-size="10" fill="#5b554a">tiles leave the wall</text>
+          <rect x="320" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#1f7a4d" stroke-width="1.5"/>
+          <text x="380" y="56" text-anchor="middle" font-size="12" fill="#1f7a4d" font-weight="bold">3. Play</text>
+          <text x="380" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="380" y="100" text-anchor="middle" font-size="10" fill="#5b554a">turns pass round</text>
+          <text x="155" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+          <text x="305" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+        </g>
+      </svg>
+      <div class="cap"><b>The three directions.</b> Counting the break runs counterclockwise from East; dealing then runs clockwise from the break point; turns during play run counterclockwise again, matching the swept arrow in the seating diagram above. The deal and the play sweep opposite ways &#8211; this is the setup step beginners get wrong most often.</div>
     </div>
     <div class="rows">
       <div class="r"><b>Wall</b><span>Each player builds a wall 18 stacks &#215; 2 tiles (36 per side), pushed into a hollow square: 144 tiles total. Playing without flowers and seasons drops each wall to 17 stacks, 136 tiles.</span></div>
@@ -838,14 +932,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="rows">
       <div class="r"><b>Exchange</b><span>East reveals and replaces flowers/seasons first, then South, West, North in turn. Replacement chains continue until no unrevealed bonus tiles remain, before passing to the next seat. A player who has a concealed kong in their dealt hand may declare it at the same time, drawing its replacement alongside the flower replacements.</span></div>
     </div>
-    <div class="note green"><b>Trap</b> Turn order runs counterclockwise around the players, but tiles leave the wall clockwise from the break point. The two directions are opposite.</div>
   </div>
 </section>
 
-<!-- 06 TURN & CALLS -->
-<section class="band on-ivory">
+<!-- 06 PLAYING A TURN -->
+<section id="s06" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <div class="sect-kicker">06 &#183; Playing a Turn</div>
     <h2>Draw, act, discard, react</h2>
     <h3 style="margin-top:0;">Your turn</h3>
     <div class="rows">
@@ -875,42 +968,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 07 SCORING -->
-<section class="band on-paper">
+<!-- 07 SCORING PATTERN CATALOG -->
+<section id="s07" class="band on-paper">
   <div class="band-inner">
-    <div class="sect-kicker">07 &#183; Scoring</div>
-    <h2>Faan in, payments out</h2>
-    <p>Direct settlement: no starting point pool, no running bank. Each hand closes the moment someone wins. Every win produces a faan (番) count from the patterns it satisfies; the faan-laak table converts that count into a base value, which sets the payout.</p>
-    <div class="note gold"><b>The volume-dial way to picture it</b> Think of faan as a volume dial. From 0 it turns up: 3, then 4&#8211;6, then 7&#8211;9, then 10+. Each step roughly doubles the value of the hand. But the dial only goes to 10 &#8211; past that point, extra faan are ignored, and the hand settles at the same top value no matter how spectacular it is. That top value is the laak.</div>
-    <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px;">
-      <thead><tr style="background:var(--th, rgba(0,0,0,0.04));"><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Faan</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Base</th></tr></thead>
-      <tbody>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">3</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">8</td></tr>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4&#8211;6</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">16</td></tr>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">7&#8211;9</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">32</td></tr>
-        <tr><td style="padding:7px 10px;"><b>10+ (laak)</b></td><td style="padding:7px 10px;"><b>64</b></td></tr>
-      </tbody>
-    </table>
-    <div class="note green"><b>First-game shortcut</b> For your very first session, ignore the faan count entirely. Play every hand to its lowest valid win (3 faan), use the first row of the table (base 8), and settle those numbers. The doubling structure will make sense naturally after a few hands.</div>
-    <h3>Settlement</h3>
-    <div class="rows">
-      <div class="r"><b>Discard win</b><span>Discarder settles 2&#215; base; each other player settles 1&#215; base. This is the common casual arrangement; the alternative, full responsibility (全銃), has the discarder settle everything alone. Agree which your table uses.</span></div>
-      <div class="r"><b>Self-draw</b><span>All three players settle 2&#215; base each.</span></div>
-      <div class="r"><b>Limit hands (laak)</b><span>A handful of named hands skip the faan count and settle straight at the top row, base 64, regardless of any other pattern.</span></div>
+    <div class="sect-kicker">07 &#183; The Scoring Pattern Catalog</div>
+    <h2>Every scoring pattern in standard play</h2>
+    <p>This catalog is your hand's <b>Value</b>, itemized. Every pattern below adds faan, and clearing the win gate means qualifying for at least 3 of them: keep this section open while you decide what your hand is trying to become.</p>
+    <div class="rows" style="margin-bottom:16px;">
+      <div class="r"><b>Concealed</b><span>Built entirely from your own draws, never claimed. A fully concealed self-drawn hand is itself a limit hand, and staying concealed protects several other patterns below.</span></div>
+      <div class="r"><b>Exposed</b><span>Claiming a pung, kong, or chow from a discard makes that set &#8211; and from then on, your hand &#8211; exposed.</span></div>
     </div>
-    <div class="codebar">4 faan, discard win: base 16 &#183; discarder pays <b>32</b>, others pay <b>16</b> each &#183; winner receives <b>64</b></div>
-    <div class="codebar">3 faan, self-draw: base 8 &#183; all three pay <b>16</b> each &#183; winner receives <b>48</b></div>
-    <div class="codebar">Big Three Dragons (laak), discard win: base 64 &#183; discarder pays <b>128</b>, others pay <b>64</b> each &#183; winner receives <b>256</b></div>
-    <div class="codebar">Big Three Dragons (laak), self-draw: base 64 &#183; all three pay <b>128</b> each &#183; winner receives <b>384</b></div>
-    <p class="muted">Below the 3-faan gate (for tables that drop it): 2 faan = base 4, 1 faan = base 2, 0 faan = base 1. A common table variant doubles the dealer's stake on every hand East sits as dealer; the casual rules on file do not include this by default.</p>
-  </div>
-</section>
-
-<!-- 08 FAN CATALOG -->
-<section class="band on-ivory">
-  <div class="band-inner">
-    <div class="sect-kicker">08 &#183; The Faan Catalog</div>
-    <h2>Every scoring pattern, complete</h2>
     <div class="legend">Faan stacks: identify every pattern the hand satisfies and add them up. When a hand can be read more than one way, read it the way that scores highest.</div>
     <h3 style="margin-top:0;">Honor Based</h3>
     <div class="cat">
@@ -972,8 +1039,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+
+<!-- 08 SETTLEMENT -->
+<section id="s08" class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">08 &#183; Settlement</div>
+    <h2>Faan in, payments out</h2>
+    <p>Direct settlement: no starting point pool, no running bank. Each hand closes the moment someone wins. Every win produces a faan (番) count from the patterns it satisfies; the faan-laak table converts that count into a base value, which sets the payout.</p>
+    <div class="note gold"><b>The volume-dial way to picture it</b> Think of faan as a volume dial. From 0 it turns up: 3, then 4&#8211;6, then 7&#8211;9, then 10+. Each step roughly doubles the value of the hand. But the dial only goes to 10 &#8211; past that point, extra faan are ignored, and the hand settles at the same top value no matter how spectacular it is. That top value is the laak.</div>
+    <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px;">
+      <thead><tr style="background:var(--th, rgba(0,0,0,0.04));"><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Faan</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Base</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">3</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">8</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4&#8211;6</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">16</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">7&#8211;9</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">32</td></tr>
+        <tr><td style="padding:7px 10px;"><b>10+ (laak)</b></td><td style="padding:7px 10px;"><b>64</b></td></tr>
+      </tbody>
+    </table>
+    <div class="note green"><b>First-game shortcut</b> For your very first session, ignore the faan count entirely. Play every hand to its lowest valid win (3 faan), use the first row of the table (base 8), and settle those numbers. The doubling structure will make sense naturally after a few hands.</div>
+    <h3>Settlement</h3>
+    <div class="rows">
+      <div class="r"><b>Discard win</b><span>Discarder settles 2&#215; base; each other player settles 1&#215; base. This is the common casual arrangement; the alternative, full responsibility (全銃), has the discarder settle everything alone. Agree which your table uses.</span></div>
+      <div class="r"><b>Self-draw</b><span>All three players settle 2&#215; base each.</span></div>
+      <div class="r"><b>Limit hands (laak)</b><span>A handful of named hands skip the faan count and settle straight at the top row, base 64, regardless of any other pattern.</span></div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; 4 faan, discard win</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Base</b><span>4 faan &#8594; base 16</span></div>
+        <div class="r"><b>Discarder settles</b><span>2&#215; base = 32</span></div>
+        <div class="r"><b>Each opponent settles</b><span>1&#215; base = 16</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span><b>64</b></span></div>
+      </div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; 3 faan, self-draw</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Base</b><span>3 faan &#8594; base 8</span></div>
+        <div class="r"><b>Each opponent settles</b><span>2&#215; base = 16</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span><b>48</b></span></div>
+      </div>
+    </div>
+    <p class="muted">Below the 3-faan gate (for tables that drop it): 2 faan = base 4, 1 faan = base 2, 0 faan = base 1. A common table variant doubles the dealer's stake on every hand East sits as dealer; the casual rules on file do not include this by default.</p>
+  </div>
+</section>
+
 <!-- 09 THE FULL GAME -->
-<section class="band on-paper">
+<section id="s09" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">09 &#183; The Full Game</div>
     <h2>Rounds, ranking, and the finish</h2>
@@ -983,7 +1095,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="note gold"><b>Why East repeating matters</b> Because East stays on a win, a strong dealer can string several hands together as East &#8211; which is exactly why a complete game runs "16 hands minimum" rather than exactly 16.</div>
     <div class="rows">
-      <div class="r"><b>Exhaustive draw</b><span>If the live wall runs down to its last tile with no winner, the hand is a dead draw: no winner, no payment. East keeps the deal. There is no tenpai/noten reveal-and-payment step in Hong Kong.</span></div>
+      <div class="r"><b>Exhaustive draw</b><span>If the live wall runs down to its last tile with no winner, the hand is a dead draw: no winner, no payment, no other reveal step. East keeps the deal.</span></div>
       <div class="r"><b>Aborts</b><span>Casual Hong Kong has no special abortive-draw conditions: no nine-terminals abort, no four-winds abort. A hand only ends without a winner on an exhaustive draw.</span></div>
       <div class="r"><b>Session end</b><span>The game ends when the last hand of the North round resolves. Casual groups often stop earlier by agreement &#8211; a fixed number of rounds, or a time limit.</span></div>
       <div class="r"><b>Dealer bonus</b><span>Dealer repeat here is a seat rule, not a scoring bonus: no per-repeat point bonus, and the faan-laak table pays the dealer no extra. Many tables layer on doubling the dealer's stake as a common variant, though it isn't in the casual rules by default.</span></div>
@@ -1017,11 +1129,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
     <details class="faq-item">
       <summary>Does the dealer keep their seat after winning, or does it always rotate?</summary>
-      <p>East keeps the deal on both a win and a dead draw &#8211; full stop, no exceptions based on hand status. Unlike Riichi, there's no honba-style bonus for repeating. A common (but non-default) table variant has the dealer pay and collect double on every hand they sit as dealer instead &#8211; the casual rules on file don't include it, so treat it as something to agree on, not assume.</p>
+      <p>East keeps the deal on both a win and a dead draw &#8211; full stop, no exceptions based on hand status. Unlike Riichi, where repeating as dealer adds a small per-hand bonus (honba), Hong Kong adds nothing extra for the repeat itself. A common (but non-default) table variant has the dealer pay and collect double on every hand they sit as dealer instead &#8211; the casual rules on file don't include it, so treat it as something to agree on, not assume.</p>
     </details>
     <details class="faq-item">
       <summary>What happens if the hand ends in a draw?</summary>
-      <p>No winner, no payment &#8211; a dead draw is simply a dead draw, with no tenpai/noten reveal-and-payment step. East keeps the deal and a fresh hand begins.</p>
+      <p>No winner, no payment &#8211; a dead draw is simply a dead draw, with no other reveal or settlement step. East keeps the deal and a fresh hand begins.</p>
     </details>
     <details class="faq-item">
       <summary>Who actually pays when I win on a discard &#8211; just the discarder, or everyone?</summary>
@@ -1084,7 +1196,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "Does the dealer keep their seat after winning, or does it always rotate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "East keeps the deal on both a win and a dead draw - full stop, no exceptions based on hand status. Unlike Riichi, there's no honba-style bonus for repeating. A common (but non-default) table variant has the dealer pay and collect double on every hand they sit as dealer instead - the casual rules on file don't include it, so treat it as something to agree on, not assume."
+        "text": "East keeps the deal on both a win and a dead draw - full stop, no exceptions based on hand status. Unlike Riichi, where repeating as dealer adds a small per-hand bonus (honba), Hong Kong adds nothing extra for the repeat itself. A common (but non-default) table variant has the dealer pay and collect double on every hand they sit as dealer instead - the casual rules on file don't include it, so treat it as something to agree on, not assume."
       }
     },
     {
@@ -1092,7 +1204,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "What happens if the hand ends in a draw?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No winner, no payment - a dead draw is simply a dead draw, with no tenpai/noten reveal-and-payment step. East keeps the deal and a fresh hand begins."
+        "text": "No winner, no payment - a dead draw is simply a dead draw, with no other reveal or settlement step. East keeps the deal and a fresh hand begins."
       }
     },
     {
@@ -1132,7 +1244,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <section class="srcband">
-  <p>This is the full chapter version, built from community-sourced Hong Kong mahjong references, cross-checked against the HKMA tournament rules where the two overlap.</p>
+  <p>This is a guide to Hong Kong Mahjong, built from community-sourced Hong Kong mahjong references, cross-checked against the HKMA tournament rules where the two overlap.</p>
 </section>
 
 <section class="fbband">
@@ -1168,6 +1280,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="book.html">Book</a></li>
       <li><a href="tiles.html">Tiles</a></li>
       <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://buymeacoffee.com/mahjongarchive" target="_blank" rel="noopener">Support</a></li>
     </ul>
   </div>
   <p>HONG KONG &#183; FULL CHAPTER</p>

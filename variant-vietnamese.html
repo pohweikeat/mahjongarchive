@@ -19,10 +19,47 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     3. .hero ghost kanji + kicker + h1 + sub + chips
     4. The "on" class in the nav dropdown (marks the current variant)
     5. Content inside each numbered section (structure stays identical)
-  Section order (fixed for all nine variants):
-    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
-    05 Setup - 06 The turn & the calls - 07 Scoring
-    08 Fan/yaku catalog - 09 The full game
+  Section order (base template, nine sections):
+    01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a hand
+    05 Setup - 06 Playing a Turn - 07 The Scoring Pattern Catalog
+    08 Settlement - 09 The full game
+  A variant with its own signature mechanic (a wildcard, a bonus-tile
+  family, etc.) gets an extra numbered section for it. This is a
+  per-variant decision, confirmed with Edward before building, not a
+  default.
+  (Vietnamese, 2026-07-17: ported to the new format. 02 was "Play
+   Now," 06 was "The Turn & the Calls," 07 was "Scoring," 08 was "The
+   Ph&#225;n Catalog," in that order. Vietnamese's signature mechanic is
+   the eight-joker split-function suite (Edward's naming) - richer
+   than Malaysian's fei (one universal wildcard) or the American
+   joker, since each of the eight covers a defined, limited slice of
+   the tile set rather than substituting for anything. Promoted to
+   its own Section 07, positioned before the Catalog, same reasoning
+   as every other signature-mechanic port: a reader needs the
+   substitution rules and the play-it-vs-bank-it trade-off explained
+   before the Catalog's per-joker phán values make sense. B&#225;o
+   (liability) stayed in Settlement, same reasoning as Hong Kong's
+   chankan and Singaporean's pay-for-all - it's about who pays, not
+   a tile mechanic.
+   Fixed the same Settlement/Settlement heading redundancy found in
+   MCR and Singaporean before it ever shipped this time, since the
+   pattern was already known: the section is titled "Settlement," so
+   its internal payment-table h3 is "Who pays" instead.
+   A genuine trap specific to this variant, not present anywhere else
+   in the book: turn order runs counterclockwise, but when the deal
+   itself passes to a new dealer between hands, it moves the *other*
+   direction - confirmed unambiguously by the 3-player variant note
+   ("West&#8594;South, East&#8594;West on deal change," which only makes sense
+   if the deal skips South entirely, i.e. moves clockwise). This is
+   unrelated to the standard three-directions setup diagram (break/
+   deal/turns within one hand), which Vietnamese follows normally -
+   the reversed direction only applies to dealer rotation between
+   hands, handled in Section 10, not Section 05.
+   Vietnamese's actual order is now:
+     01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a Hand
+     05 Setup - 06 Playing a Turn - 07 The Split-Function Jokers
+     08 The Scoring Pattern Catalog - 09 Settlement - 10 The Full Game
+   See WEBSITE_DESIGN_SYSTEM.md for the ruling.)
   Components available anywhere:
     .snap (key/value grid) - .rail (numbered quick-start)
     .rows/.r (definition rows) - .codebar (felt formula strip)
@@ -67,6 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* ========================================================== */
   }
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{ scroll-behavior:smooth; }
   body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
 
   /* ---- NAV (shared with site) ---- */
@@ -155,10 +193,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
     text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
   .rail ol{ list-style:none; counter-reset:pn; }
-  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li{ counter-increment:pn; display:grid; grid-template-columns:26px 150px 1fr; gap:14px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
   .rail li b{ color:var(--ink); }
   .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
-    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+    font-weight:600; font-size:11px; color:var(--vp); }
+  @media (max-width:560px){ .rail li{ grid-template-columns:1fr; row-gap:2px; } }
+
+  /* ---- TABLE OF CONTENTS ---- */
+  .toc{ position:static; display:block; justify-content:normal; align-items:normal; background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:14px 20px; margin:28px auto 0; max-width:960px; }
+  .toc-label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--ink); margin-bottom:6px; }
+  .toc-grid{ display:grid; grid-template-columns:1fr; gap:0 8px; }
+  @media (min-width:640px){ .toc-grid{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:960px){ .toc-grid{ grid-template-columns:1fr 1fr 1fr; } }
+  .toc-item{ display:flex; align-items:baseline; gap:9px; padding:3px 8px; text-decoration:none;
+    border-radius:6px; transition:background 0.15s; }
+  .toc-item:hover{ background:rgba(29,26,21,0.05); }
+  .toc-num{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; font-weight:600; color:var(--vp); min-width:18px; flex-shrink:0; }
+  .toc-title{ font-size:13px; color:var(--ink); line-height:1.25; }
 
   /* ---- DEFINITION ROWS ---- */
   .rows{ border-top:1px solid var(--line-strong); }
@@ -182,13 +234,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
     font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
   .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.wnd{ color:var(--pin); }
+  .tile.wht .frm{ display:inline-block; width:14px; height:14px; border:2px solid var(--pin); border-radius:2px; box-sizing:border-box; }
   .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
   .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
   .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
   .tile.aka{ color:var(--chun); background:linear-gradient(#fff,#fbe4df); border-color:var(--chun); }
   .tile.flw{ color:var(--gold); }
-  .tile.jkrb{ color:var(--pin); font-weight:800; font-size:10.5px; letter-spacing:-0.02em; }
-  .tile.jkrr{ color:var(--chun); font-weight:800; font-size:10.5px; letter-spacing:-0.02em; }
+  .tile.jkrb{ color:var(--pin); font-weight:800; }
+  .tile.jkrr{ color:var(--chun); font-weight:800; }
   .tile.king{ color:#8a6510; font-weight:800; font-size:14px; }
   .tile.side{ transform:rotate(-90deg); margin:0 7px; }
   .tile.stacked{ flex-direction:column; gap:0; min-width:28px; height:36px; padding:3px 4px; }
@@ -289,6 +343,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-links{ display:none; }
     .nav-toggle{ display:block; }
     .band{ padding:56px 20px; }
+    .toc{ margin:20px 18px 0; }
     .snap{ grid-template-columns:112px 1fr; }
     .rows .r{ grid-template-columns:1fr; gap:3px; }
     .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
@@ -406,7 +461,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="hero">
   <div class="ghost">越</div>
-  <div class="kicker">How to Setup and Play</div>
+  <div class="kicker">How to Set Up and Play</div>
   <h1>Vietnamese Mahjong</h1>
   <div class="sub">4-Player &#183; Split-Function Jokers &#183; Chaotic, High-Ceiling Hands</div>
   <div class="chips">
@@ -418,13 +473,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc-label">In This Chapter</div>
+  <div class="toc-grid">
+    <a href="#s01" class="toc-item"><span class="toc-num">01</span><span class="toc-title">Snapshot</span></a>
+    <a href="#s02" class="toc-item"><span class="toc-num">02</span><span class="toc-title">The Walkthrough</span></a>
+    <a href="#s03" class="toc-item"><span class="toc-num">03</span><span class="toc-title">Tiles</span></a>
+    <a href="#s04" class="toc-item"><span class="toc-num">04</span><span class="toc-title">Building a Hand</span></a>
+    <a href="#s05" class="toc-item"><span class="toc-num">05</span><span class="toc-title">Setup</span></a>
+    <a href="#s06" class="toc-item"><span class="toc-num">06</span><span class="toc-title">Playing a Turn</span></a>
+    <a href="#s07" class="toc-item"><span class="toc-num">07</span><span class="toc-title">The Split-Function Jokers</span></a>
+    <a href="#s08" class="toc-item"><span class="toc-num">08</span><span class="toc-title">The Scoring Pattern Catalog</span></a>
+    <a href="#s09" class="toc-item"><span class="toc-num">09</span><span class="toc-title">Settlement</span></a>
+    <a href="#s10" class="toc-item"><span class="toc-num">10</span><span class="toc-title">The Full Game</span></a>
+  </div>
+</nav>
+
 <!-- 01 SNAPSHOT -->
-<section class="band on-paper">
+<section id="s01" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">01 &#183; Snapshot</div>
     <h2>The whole game at a glance</h2>
     <div class="snap">
-      <div>Players</div><div>4 &#183; East / South / West / North &#183; play runs counterclockwise (3-, 5-, and 6-player variations exist &#8211; Section 09)</div>
+      <div>Players</div><div>4 &#183; East / South / West / North &#183; play runs counterclockwise (3-, 5-, and 6-player variations exist &#8211; Section 10)</div>
       <div>Tiles</div><div>160: 108 number + 28 honours + 16 flowers (seasons, flowers, emperors, empresses) + 8 jokers (4 blue + 4 red)</div>
       <div>Hand</div><div>13 tiles (dealer 14 before discarding) &#183; 4 groups + 1 pair, or seven pairs, or a special hand</div>
       <div>Win gate</div><div>None. Any complete hand wins. A hand with no scoring patterns (a Mosquito Hand) still wins for 1 point.</div>
@@ -436,27 +507,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 02 PLAY NOW -->
-<section class="band on-ivory">
+<!-- 02 THE WALKTHROUGH -->
+<section id="s02" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">02 &#183; Play Now</div>
-    <h2>The 60-second on-ramp</h2>
+    <div class="sect-kicker">02 &#183; The Walkthrough</div>
+    <h2>Everything you need for your first hand</h2>
     <div class="rail">
-      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <div class="label">The Goal</div>
+      <div class="codebar" style="text-align:left;">Collect 14 tiles that form four groups of three plus one pair, before anyone else does. There is no minimum score to clear &#8211; any complete hand is a legal win.</div>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px;">Requirements</div>
       <ol>
-        <li>Four players: East, South, West, North. East is dealer and goes first; play runs counterclockwise.</li>
-        <li>Use the full 160-tile classic set: three number suits (dots, bamboo, characters, 1&#8211;9), winds and dragons, 16 flowers, and 8 jokers. Set flowers aside as bonus tiles; jokers may be played inside your hand.</li>
-        <li>Each player builds a wall 20 stacks long, 2 high, pushed into a pinwheel. The dealer rolls three dice to break it.</li>
-        <li>Deal: dealer takes 14, everyone else 13. Reveal any flowers (and any jokers you like) and replace them from the back end of the wall before play.</li>
-        <li>On your turn, draw, then discard. Claim a discard to chow (from your left only), pung, or kong (any player). A joker can stand in for the tiles it covers.</li>
-        <li>Win with four groups + a pair (or seven pairs). There is no minimum: even a hand worth zero points wins. The winner is paid by all three opponents; if the dealer wins, the dealer stays on.</li>
+        <li><b>Four players.</b> Seats are East, South, West, North; both seating and play run counterclockwise. Seats are drawn randomly, then East rolls to choose the first dealer.</li>
+        <li><b>160 tiles.</b> Three number suits 1&#8211;9 (four copies each), winds and dragons (four copies each), 16 flower bonus tiles, plus 8 jokers. Full rules for the bonus tiles are in Section 03, and the jokers get their own section, Section 07.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Setup</div>
+      <ol style="counter-reset:pn 2;">
+        <li><b>Deal.</b> The dealer takes 14 tiles; the other three players take 13 each. The wall-building and dealing procedure is in Section 05.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Pre-Game</div>
+      <ol style="counter-reset:pn 3;">
+        <li><b>Set flowers aside.</b> Reveal any flowers dealt to you and draw replacements immediately, continuing until you hold none. Jokers may be kept and played, or set aside the same way if you'd rather not use them as wilds.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Gameplay</div>
+      <ol style="counter-reset:pn 4;">
+        <li><b>Take turns: draw one, discard one.</b> East goes first, then South, West, North, counterclockwise. On your turn, draw one tile from the wall, then discard one face-up. Exception: East (with 14 tiles) discards on the first turn.</li>
+        <li><b>Claim discards (optional).</b> Claiming (chow, pung, or kong) skips your draw, not your discard: take the tile, then discard one from your hand. Chow is restricted to the player on your left only. Full rules in Section 06.</li>
+        <li><b>Win.</b> Your hand must be four groups plus a pair, or seven pairs &#8211; that's the only check. There's no minimum score to clear; the ph&#225;n your hand earns (Section 08) decides how much it pays, not whether you may declare.</li>
       </ol>
     </div>
   </div>
 </section>
 
 <!-- 03 TILES -->
-<section class="band on-paper">
+<section id="s03" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">03 &#183; Tiles</div>
     <h2>What's on the table</h2>
@@ -517,51 +600,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. A set of a dragon, your seat wind, or the round wind scores.</span></div>
     </div>
     <div class="tilegrid">
-      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">北</span><div class="lbl">North &#215;4</div></div>
       <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red &#215;4</div></div>
       <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green &#215;4</div></div>
-      <div class="tcell"><span class="tile wht">白</span><div class="lbl">White &#215;4</div></div>
+      <div class="tcell"><span class="tile wht"><span class="frm"></span></span><div class="lbl">White &#215;4</div></div>
     </div>
     <div class="rows">
-      <div class="r"><b>Flowers &#183; 16</b><span>Four quartets, one copy each: seasons (春夏秋冬), flowers (梅蘭竹菊), Emperors (皇, Hoàng), Empresses (后, Hậu). Never held to build groups: set aside on draw, replaced immediately. A flower matching your seat wind is a seat flower and scores.</span></div>
+      <div class="r"><b>Flowers &amp; seasons &#183; 8</b><span>Four seasons, four flowers, each numbered 1&#8211;4 and tied to a wind (1=East, 2=South, 3=West, 4=North). Take no part in building sets: set aside on draw, replaced immediately, scored separately at the end.</span></div>
+    </div>
+    <!-- Edward's ruling: Chrysanthemum=3/West, Bamboo=4/North (supersedes this chapter's earlier 3/4 pairing) -->
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile flw cjk">春</span><div class="lbl">Season 1 (East)</div></div>
+      <div class="tcell"><span class="tile flw cjk">夏</span><div class="lbl">Season 2 (South)</div></div>
+      <div class="tcell"><span class="tile flw cjk">秋</span><div class="lbl">Season 3 (West)</div></div>
+      <div class="tcell"><span class="tile flw cjk">冬</span><div class="lbl">Season 4 (North)</div></div>
+      <div class="tcell"><span class="tile flw cjk">梅</span><div class="lbl">Flower 1 (East)</div></div>
+      <div class="tcell"><span class="tile flw cjk">蘭</span><div class="lbl">Flower 2 (South)</div></div>
+      <div class="tcell"><span class="tile flw cjk">菊</span><div class="lbl">Flower 3 (West)</div></div>
+      <div class="tcell"><span class="tile flw cjk">竹</span><div class="lbl">Flower 4 (North)</div></div>
+    </div>
+    <div class="rows">
+      <div class="r"><b>Emperors &amp; Empresses &#183; 8</b><span>Four Emperors (皇, Hoàng), four Empresses (后, Hậu) &#8211; Vietnamese's own bonus quartets, numbered and seat-tied exactly like the flowers above, and technically counted as flowers themselves. Take no part in building sets: set aside on draw, replaced immediately, scored separately at the end.</span></div>
     </div>
     <div class="tilegrid">
-      <div class="tcell"><span class="tile flw cjk">春</span><div class="lbl">Season 1</div></div>
-      <div class="tcell"><span class="tile flw cjk">夏</span><div class="lbl">Season 2</div></div>
-      <div class="tcell"><span class="tile flw cjk">秋</span><div class="lbl">Season 3</div></div>
-      <div class="tcell"><span class="tile flw cjk">冬</span><div class="lbl">Season 4</div></div>
-      <div class="tcell"><span class="tile flw cjk">梅</span><div class="lbl">Flower 1</div></div>
-      <div class="tcell"><span class="tile flw cjk">蘭</span><div class="lbl">Flower 2</div></div>
-      <div class="tcell"><span class="tile flw cjk">竹</span><div class="lbl">Flower 3</div></div>
-      <div class="tcell"><span class="tile flw cjk">菊</span><div class="lbl">Flower 4</div></div>
-      <div class="tcell"><span class="tile king">皇1</span><div class="lbl">Emperor 1 (Hoàng)</div></div>
-      <div class="tcell"><span class="tile king">皇2</span><div class="lbl">Emperor 2</div></div>
-      <div class="tcell"><span class="tile king">皇3</span><div class="lbl">Emperor 3</div></div>
-      <div class="tcell"><span class="tile king">皇4</span><div class="lbl">Emperor 4</div></div>
-      <div class="tcell"><span class="tile king">后1</span><div class="lbl">Empress 1 (Hậu)</div></div>
-      <div class="tcell"><span class="tile king">后2</span><div class="lbl">Empress 2</div></div>
-      <div class="tcell"><span class="tile king">后3</span><div class="lbl">Empress 3</div></div>
-      <div class="tcell"><span class="tile king">后4</span><div class="lbl">Empress 4</div></div>
+      <div class="tcell"><span class="tile king">皇1</span><div class="lbl">Emperor 1 (East)</div></div>
+      <div class="tcell"><span class="tile king">皇2</span><div class="lbl">Emperor 2 (South)</div></div>
+      <div class="tcell"><span class="tile king">皇3</span><div class="lbl">Emperor 3 (West)</div></div>
+      <div class="tcell"><span class="tile king">皇4</span><div class="lbl">Emperor 4 (North)</div></div>
+      <div class="tcell"><span class="tile king">后1</span><div class="lbl">Empress 1 (East)</div></div>
+      <div class="tcell"><span class="tile king">后2</span><div class="lbl">Empress 2 (South)</div></div>
+      <div class="tcell"><span class="tile king">后3</span><div class="lbl">Empress 3 (West)</div></div>
+      <div class="tcell"><span class="tile king">后4</span><div class="lbl">Empress 4 (North)</div></div>
     </div>
     <div class="rows">
       <div class="r"><b>Jokers (Khung) &#183; 8</b><span>Eight unique jokers in two colors. Each covers a defined subset of tiles &#8211; played inside your hand in place of any tile it covers, or (in some cases) set aside as a bonus tile for phán. A different mechanic from the Malaysian fei and the American joker; do not assume the rules transfer.</span></div>
     </div>
     <h4 style="margin:10px 0 4px; font-family:'Bricolage Grotesque'; font-size:14px;">Blue jokers (Khung Xanh)</h4>
-    <div class="tilegrid" style="grid-template-columns:repeat(4,minmax(64px,1fr)); max-width:300px;">
-      <div class="tcell"><span class="tile jkrb">ANY</span><div class="lbl">Anything &#183; Tổng<br>(any number/honour)</div></div>
-      <div class="tcell"><span class="tile jkrb">DOT</span><div class="lbl">Dot &#183; Thùng<br>(any dot)</div></div>
-      <div class="tcell"><span class="tile jkrb">BAM</span><div class="lbl">Bamboo &#183; Soọc<br>(any bamboo)</div></div>
-      <div class="tcell"><span class="tile jkrb">CHR</span><div class="lbl">Character &#183; Màn<br>(any character)</div></div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile jkrb">總</span><div class="lbl">Anything &#183; Tổng<br>(any number/honour)</div></div>
+      <div class="tcell"><span class="tile jkrb">筒</span><div class="lbl">Dot &#183; Thùng<br>(any dot)</div></div>
+      <div class="tcell"><span class="tile jkrb">索</span><div class="lbl">Bamboo &#183; Soọc<br>(any bamboo)</div></div>
+      <div class="tcell"><span class="tile jkrb">萬</span><div class="lbl">Character &#183; Màn<br>(any character)</div></div>
     </div>
     <h4 style="margin:10px 0 4px; font-family:'Bricolage Grotesque'; font-size:14px;">Red jokers (Khung Đỏ)</h4>
-    <div class="tilegrid" style="grid-template-columns:repeat(4,minmax(64px,1fr)); max-width:300px;">
-      <div class="tcell"><span class="tile jkrr">FLR</span><div class="lbl">Flower Joker &#183; Đại Hoa<br>(a richer flower, no substitution)</div></div>
-      <div class="tcell"><span class="tile jkrr">WND</span><div class="lbl">Wind &#183; Hỉ<br>(any wind)</div></div>
-      <div class="tcell"><span class="tile jkrr">DRG</span><div class="lbl">Dragon &#183; Nguyên<br>(any dragon)</div></div>
-      <div class="tcell"><span class="tile jkrr">NUM</span><div class="lbl">Number &#183; Hợp<br>(any number tile)</div></div>
+    <div class="tilegrid">
+      <div class="tcell"><span class="tile jkrr">花</span><div class="lbl">Flower Joker &#183; Đại Hoa<br>(a richer flower, no substitution)</div></div>
+      <div class="tcell"><span class="tile jkrr">喜</span><div class="lbl">Wind &#183; Hỉ<br>(any wind)</div></div>
+      <div class="tcell"><span class="tile jkrr">元</span><div class="lbl">Dragon &#183; Nguyên<br>(any dragon)</div></div>
+      <div class="tcell"><span class="tile jkrr">合</span><div class="lbl">Number &#183; Hợp<br>(any number tile)</div></div>
     </div>
     <div class="note gold"><b>The Flower Joker is the odd one out</b> Despite sitting with the jokers, the Flower Joker (Đại Hoa) cannot replace any tile. It behaves as a more valuable flower &#8211; a bonus tile only.</div>
     <div class="codebar">Total: <b>160 tiles</b> = 108 number + 28 honours + 16 flowers + 8 jokers</div>
@@ -570,25 +659,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- 04 BUILDING A HAND -->
-<section class="band on-ivory">
+<section id="s04" class="band on-ivory">
   <div class="band-inner">
     <div class="sect-kicker">04 &#183; Building a Hand</div>
-    <h2>Runs, sets, the pair, and the jokers</h2>
+    <h2>What a winning hand looks like</h2>
+    <p><b>The goal.</b> A winning hand is 14 tiles: four groups, plus one pair &#8211; or one of three special shapes: Seven Pairs, Thirteen Orphans, or Nine Gates. Between turns you hold 13; the 14th is the tile that completes your hand, whether you draw it yourself or claim it from a discard.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The groups &#183; you need four, any mix</div>
     <div class="rows">
-      <div class="r"><b>Run (phu dọc)</b><span>Three consecutive number tiles, same suit. Always exactly three tiles. Honour tiles never form runs.</span></div>
+      <div class="r"><b>Run (phu d&#7885;c)</b><span>Three consecutive number tiles, same suit. Always exactly three tiles. Honour tiles never form runs.</span></div>
       <div class="r"><b>Set (phu ngang)</b><span>A triplet (three identical number or honour tiles) or a quad (four identical). A quad has one extra tile, so completing one always triggers a replacement draw.</span></div>
-      <div class="r"><b>Pair (cặp mắt)</b><span>Two identical number or honour tiles &#8211; the hand's fifth, non-group component.</span></div>
-      <div class="r"><b>Seven pairs</b><span>Instead of four groups and a pair, a hand may be built as seven pairs. Some tables restrict or drop this, especially with many joker sets.</span></div>
-      <div class="r"><b>Open vs. closed</b><span>A group formed by calling a discard is open: laid face-up and locked. A group built only from your own draws is closed and stays hidden. Several scoring patterns, and all three Blessing hands, require staying closed.</span></div>
     </div>
-    <h3>Jokers as substitutes</h3>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Any combination of these counts. Your hand does not need one of each. Jokers can substitute inside a run or triplet, but never a quad &#8211; full rules are in Section 07.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The pair &#183; exactly one</div>
     <div class="rows">
-      <div class="r"><b>Runs, triplets, pairs</b><span>Any number of jokers may be used, as long as each joker covers the tile it stands for &#8211; a Dot Joker only inside a dot group, and so on.</span></div>
-      <div class="r"><b>Quads</b><span>Must be four natural copies of a tile. No jokers, ever. A <b>promoted quad</b> adds a natural fourth tile to a no-joker open triplet, drawing a replacement; a <b>closed quad</b> lays all four tiles at once, one face-down in the middle, also drawing a replacement.</span></div>
-      <div class="r"><b>Bouncing a joker back out</b><span>Drawing the real tile for a joker played in an open triplet lets you bounce that joker out, turning it into a bonus tile &#8211; runs can't be bounced this way. The Anything and Number Jokers may also be freely replaced on a later turn.</span></div>
-      <div class="r"><b>The Flower Joker</b><span>Never substitutes for anything. It's a bonus tile only, despite sitting with the other jokers.</span></div>
+      <div class="r"><b>Pair (c&#7863;p m&#7855;t)</b><span>Two identical number or honour tiles, the hand's only non-group piece.</span></div>
     </div>
-    <p style="margin-top:14px;"><b>Complete hand:</b> four groups + one pair (14 tiles with the winning tile). Seven Pairs, Thirteen Orphans, and Nine Gates all win without that structure.</p>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Three special shapes skip this four-groups-plus-pair structure entirely: Seven Pairs (some tables restrict or drop this, especially with many joker sets), Thirteen Orphans, and Nine Gates &#8211; all defined fully as scoring patterns in Section 08.</p>
     <div class="note example">
       <span class="ex-label">Example &#183; a legal winning hand</span>
       <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -602,20 +688,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="tile cjk red">中</span><span class="tile cjk red">中</span><span class="tile cjk red">中</span>
         </span>
         <span class="grp" style="display:inline-flex; gap:1px;">
-          <span class="tile cjk">東</span><span class="tile cjk">東</span><span class="tile jkrb">ANY</span>
+          <span class="tile cjk wnd">東</span><span class="tile cjk wnd">東</span><span class="tile jkrb">總</span>
         </span>
         <span class="grp" style="display:inline-flex; gap:1px;">
           <span class="tile cjk grn">發</span><span class="tile cjk grn">發</span>
         </span>
       </div>
-      <div class="ex-note">Two runs, two sets, one pair &#8211; 14 tiles. The Anything Joker stands in for the third East wind, completing that set. Played inside the hand like this it just finishes the group; set aside instead, that same joker would have scored bonus phán. That trade-off is the heart of the variant.</div>
+      <div class="ex-note">Two runs, two sets, one pair: one legal mix among many. The Anything Joker stands in for the third East wind, completing that set. Counting the ph&#225;n:</div>
+      <div class="rows" style="border-top:none; margin-top:8px;">
+        <div class="r"><b>Dragon Set</b><span>1 ph&#225;n &#8211; the Red Dragon triplet, always worth this regardless of seat.</span></div>
+        <div class="r" style="border-bottom:none;"><b>Seat or round wind?</b><span>The East set adds 1 more ph&#225;n if East is your seat wind, another 1 if it's the round wind &#8211; 2 if both. Depends on where you're sitting, not shown here.</span></div>
+      </div>
+      <p style="margin-top:10px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Played inside the hand like this, the joker just finishes the group. Set aside instead, that same joker would have scored bonus ph&#225;n on its own &#8211; that trade-off, play it or bank it, is the heart of the variant.</p>
     </div>
-    <div class="note red"><b>Win gate: none</b> Any complete hand is a legal win. A hand that scores zero patterns is a Mosquito Hand (Muỗi), still a win, worth exactly 1 point from each opponent. This is the opposite of MCR or Malaysian, which refuse a win below a points floor: in Vietnamese you can always declare a complete hand, the only question is how much it scores.</div>
+    <div class="note red"><b>No win gate</b> Any complete hand is a legal win. A hand that scores zero patterns is a Mosquito Hand (Mu&#7895;i), still a win, worth exactly 1 point from each opponent. This is the opposite of MCR or Malaysian, which refuse a win below a points floor: in Vietnamese you can always declare a complete hand, the only question is how much it scores.</div>
+    <p style="margin-top:14px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink);">To win, your hand needs just one check</p>
+    <div class="rows">
+      <div class="r"><b>Shape</b><span>Four groups + one pair, 14 tiles &#8211; or one of the three special shapes above. That's the only requirement.</span></div>
+    </div>
   </div>
 </section>
 
 <!-- 05 SETUP -->
-<section class="band on-paper">
+<section id="s05" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">05 &#183; Setup</div>
     <h2>Seats, wall, and the deal</h2>
@@ -625,6 +720,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="diagram">
       <svg viewBox="0 0 360 340" width="360" height="340"><rect x="20" y="20" width="320" height="300" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/><path d="M 274.1 156.8 A 95 95 0 0 0 85.0 170.0 A 95 95 0 0 0 155.4 261.8" fill="none" stroke="#cbb98a" stroke-width="2" stroke-linecap="round" marker-end="url(#sa)"/><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs><rect x="140" y="145" width="80" height="50" rx="6" fill="rgba(243,236,219,0.08)" stroke="#cbb98a" stroke-width="1"/><text x="180" y="174" text-anchor="middle" fill="#cbb98a" font-size="10" letter-spacing="1">TABLE</text><rect x="272" y="118" width="58" height="104" rx="6" fill="none" stroke="#c0341f" stroke-width="2.5"/><text x="301" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#26481;</text><text x="301" y="180" text-anchor="middle" fill="#cbb98a" font-size="10">EAST</text><text x="301" y="195" text-anchor="middle" fill="#ffb4a3" font-size="9">DEALER</text><circle cx="275" cy="170" r="4.5" fill="#c0341f"/><rect x="128" y="34" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="64" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21335;</text><text x="180" y="80" text-anchor="middle" fill="#cbb98a" font-size="10">SOUTH</text><rect x="30" y="118" width="58" height="104" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="59" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#35199;</text><text x="59" y="178" text-anchor="middle" fill="#cbb98a" font-size="10">WEST</text><rect x="128" y="252" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="282" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21271;</text><text x="180" y="298" text-anchor="middle" fill="#cbb98a" font-size="10">NORTH</text><g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle"><circle cx="318" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="318" y="134" fill="#0c3b2e">1</text><circle cx="220" cy="46" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="50" fill="#0c3b2e">2</text><circle cx="76" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="76" y="134" fill="#0c3b2e">3</text><circle cx="220" cy="264" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="268" fill="#0c3b2e">4</text></g></svg>
       <div class="cap"><b>Seating &amp; the winds, Vietnamese 4-player.</b> East's panel is outlined in red with the starting dot; the swept arrows run counterclockwise, East &#8594; South &#8594; West &#8594; North. This is the book's default seating layout, shared with Riichi, MCR, and others.</div>
+    </div>
+    <div class="note red"><b>Three directions in one setup</b> The break is counted one way, the deal runs the other way, and turns run back the first way. Keep them straight and the rest of setup is easy.</div>
+    <div class="diagram">
+      <svg viewBox="0 0 460 150" width="460" height="150">
+        <g font-family="sans-serif">
+          <rect x="20" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.5"/>
+          <text x="80" y="56" text-anchor="middle" font-size="12" fill="#c0341f" font-weight="bold">1. Break point</text>
+          <text x="80" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="80" y="100" text-anchor="middle" font-size="10" fill="#5b554a">count seats from East</text>
+          <rect x="170" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#cbb98a" stroke-width="1.5"/>
+          <text x="230" y="56" text-anchor="middle" font-size="12" fill="#cbb98a" font-weight="bold">2. Deal</text>
+          <text x="230" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">clockwise</text>
+          <text x="230" y="100" text-anchor="middle" font-size="10" fill="#5b554a">tiles leave the wall</text>
+          <rect x="320" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#1f7a4d" stroke-width="1.5"/>
+          <text x="380" y="56" text-anchor="middle" font-size="12" fill="#1f7a4d" font-weight="bold">3. Play</text>
+          <text x="380" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="380" y="100" text-anchor="middle" font-size="10" fill="#5b554a">turns pass round</text>
+          <text x="155" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+          <text x="305" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+        </g>
+      </svg>
+      <div class="cap"><b>The three directions.</b> Counting the break runs counterclockwise from East; dealing then runs clockwise from the break point; turns during play run counterclockwise again, matching the swept arrow in the seating diagram above. The deal and the play sweep opposite ways &#8211; this is the setup step beginners get wrong most often.</div>
     </div>
     <div class="rows">
       <div class="r"><b>Wall</b><span>Each player builds a wall two tiles high, 20 stacks long: 40 tiles per side, 160 total. The four sections push together with their right ends angled forward, forming a pinwheel around a small square in the middle.</span></div>
@@ -640,7 +757,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <rect x="270" y="50" width="18" height="140" rx="3" fill="#fcf9f1" stroke="#cbbf9f"/>
         <text x="306" y="120" text-anchor="middle" font-size="10" fill="#5b554a" font-family="sans-serif" transform="rotate(90 306 120)">EAST &#8211; 20 stacks &#215;2 = 40</text>
         <rect x="70" y="50" width="180" height="140" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>
-        <text x="160" y="124" text-anchor="middle" font-size="10" fill="#9b9486" font-family="sans-serif">closed square &#183; 160 tiles</text>
+        <text x="160" y="124" text-anchor="middle" font-size="10" fill="#9b9486" font-family="sans-serif">pinwheel arrangement &#183; 160 tiles</text>
       </svg>
       <div class="cap"><b>The pinwheel wall.</b> Each of the four players builds one 20-stack section; the sections meet at offset corners, leaving a square in the middle. Drawing runs along the wall from the break point.</div>
     </div>
@@ -692,14 +809,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cap"><b>The jump-draw finale.</b> Top row reads E, W, E; bottom row reads S, N, blank. Column 1 (E + S) and column 2 (W + N) are each taken as a pair, then East takes one more alone in column 3, reaching 14 while South, West, and North hold 13 each.</div>
     </div>
     <div class="codebar">Dealer = 14 tiles &#183; South &#183; West &amp; North = 13 tiles each</div>
-    <div class="note red"><b>Trap</b> Turn order moves counterclockwise, but tiles leave the wall in the opposite direction. Players advance one way; the wall is consumed the other.</div>
   </div>
 </section>
 
-<!-- 06 TURN & CALLS -->
-<section class="band on-ivory">
+<!-- 06 PLAYING A TURN -->
+<section id="s06" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <div class="sect-kicker">06 &#183; Playing a Turn</div>
     <h2>Draw, act, discard, react</h2>
     <h3 style="margin-top:0;">Your turn</h3>
     <div class="rows">
@@ -731,53 +847,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 07 SCORING -->
-<section class="band on-paper">
+<!-- 07 THE SPLIT-FUNCTION JOKERS -->
+<section id="s07" class="band on-paper">
   <div class="band-inner">
-    <div class="sect-kicker">07 &#183; Scoring</div>
-    <h2>Ph&#225;n in, points out</h2>
-    <p>Running bank, the same architecture as Riichi and Sanma: everyone begins the game with an equal 300-point pool of chips, and each hand's payment moves points directly between pools. The scoring unit is the <b>ph&#225;n</b>. The hand starts at half a point; each ph&#225;n doubles it. The doubling caps at six ph&#225;n, which becomes one <b>m&#7911;n</b>. Past that, every six ph&#225;n scored becomes another m&#7911;n, and any leftover ph&#225;n are a flat 6 points each &#8211; no longer doubled.</p>
-    <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px;">
-      <thead><tr style="background:var(--th, rgba(0,0,0,0.04));"><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Total ph&#225;n</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Base (single)</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Doubled</th></tr></thead>
-      <tbody>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">0</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td></tr>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2</td></tr>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4</td></tr>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">3</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">8</td></tr>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">8</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">16</td></tr>
-        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">5</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">16</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">32</td></tr>
-        <tr><td style="padding:7px 10px;"><b>each m&#7911;n (6)</b></td><td style="padding:7px 10px;"><b>32</b></td><td style="padding:7px 10px;"><b>64</b></td></tr>
-      </tbody>
-    </table>
-    <p class="muted">The half-point base rounds up when undoubled, so a 0-ph&#225;n hand is worth 1 point either way. Ph&#225;n left over after a m&#7911;n has formed are 6 points flat and never doubled. Which column applies depends on how the win came in.</p>
-    <h3>Settlement</h3>
-    <p>All three opponents settle with the winner, whether the win was by self-draw or deal-in. "Settles" means the points transfer from that player to the winner &#8211; some tables call this "paying," same thing.</p>
+    <div class="sect-kicker">07 &#183; The Split-Function Jokers</div>
+    <h2>Eight jokers, each covering its own slice</h2>
+    <p>Eight unique jokers in two colors, each covering a defined subset of tiles rather than substituting for anything and everything. A different mechanic from the Malaysian fei and the American joker &#8211; don't assume the rules transfer.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">Substituting inside your hand</div>
     <div class="rows">
-      <div class="r"><b>Self-draw (Ch&#7881; M&#243;)</b><span>All three opponents settle the doubled amount.</span></div>
-      <div class="r"><b>Deal-in (C&#7847;u Nh&#7853;n)</b><span>The discarder settles the doubled amount; the other two each settle the base (single) amount.</span></div>
-      <div class="r"><b>Additional ph&#225;n</b><span>The flat 6-points-per-ph&#225;n portion, beyond a m&#7911;n, is never doubled &#8211; every opponent settles it once.</span></div>
-      <div class="r"><b>Mosquito Hand</b><span>Always 1 point from each opponent, regardless of how it was won.</span></div>
+      <div class="r"><b>Runs, triplets, pairs</b><span>Any number of jokers may be used, as long as each joker covers the tile it stands for &#8211; a Dot Joker only inside a dot group, and so on.</span></div>
+      <div class="r"><b>Quads</b><span>Must be four natural copies of a tile. No jokers, ever. A <b>promoted quad</b> adds a natural fourth tile to a no-joker open triplet, drawing a replacement; a <b>closed quad</b> lays all four tiles at once, one face-down in the middle, also drawing a replacement.</span></div>
+      <div class="r"><b>The Flower Joker</b><span>Never substitutes for anything, despite sitting with the other jokers. It's a bonus tile only.</span></div>
     </div>
-    <div class="codebar">3 ph&#225;n (All Runs + Single Wait + seat flower), deal-in: base 4 &#183; discarder pays <b>8</b>, others pay <b>4</b> each &#183; winner receives <b>16</b></div>
-    <div class="codebar">5 ph&#225;n (Half Flush + Dragon Set + seat flower), self-draw: doubled 32 &#183; all three pay <b>32</b> each &#183; winner receives <b>96</b></div>
-    <div class="codebar">Big Three Dragons, 1 mủn 3 phán (9 total), deal-in: single = 32 + (3&#215;6) = 50 &#183; discarder pays doubled mủn (64) + 18 flat = <b>82</b> &#183; others pay <b>50</b> each &#183; winner receives <b>182</b></div>
-    <h3>Liability (b&#225;o) &#8211; one player can owe the whole hand</h3>
-    <p>To punish reckless feeding, certain dangerous situations make the feeder settle every player's share alone:</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">Playing it vs. banking it</div>
     <div class="rows">
-      <div class="r"><b>Nine-Tile (Cửu Chướng Báo)</b><span>A player has three open groups in one suit, of terminals, or of honours, and you feed the fourth (or deal in): you cover the whole hand if it scores Full Flush, All Terminals, or All Honours.</span></div>
-      <div class="r"><b>Three Dragons (Tam Nguyên Báo)</b><span>A player has open sets of two dragons and you feed the third: you cover the whole hand if it scores Big Three Dragons.</span></div>
-      <div class="r"><b>Four Winds (Tứ Hỉ Báo)</b><span>A player has open sets of three winds and you feed the fourth: you cover the whole hand for Little or Big Four Winds.</span></div>
-      <div class="r"><b>No Flowers, No Leaves</b><span>Deal in by discarding a flower or joker: you cover the whole hand at its value plus 1 mủn.</span></div>
-      <div class="r"><b>Exemption</b><span>If you were forced to discard a dangerous tile with no safe tile left, you settle only your own share. But if you created that position by calling away your safe tiles, you are not exempt.</span></div>
+      <div class="r"><b>Play it</b><span>Use the joker inside a group to complete your hand's shape. It contributes nothing beyond finishing that group &#8211; no bonus ph&#225;n for the joker itself while it sits there.</span></div>
+      <div class="r"><b>Bank it</b><span>Set the joker aside as a bonus tile instead, the way you would a flower. Each joker scores its own ph&#225;n once revealed this way &#8211; the exact value per joker is in Section 08.</span></div>
+      <div class="r"><b>Bouncing a joker back out</b><span>Drawing the real tile for a joker played in an open triplet lets you bounce that joker out, turning it into a bonus tile &#8211; runs can't be bounced this way. The Anything and Number Jokers may also be freely replaced on a later turn.</span></div>
     </div>
+    <div class="note gold"><b>The trade-off is the heart of the variant</b> A joker played inside your hand just finishes a group. The same joker set aside instead scores bonus ph&#225;n on its own. You can't have both from the same joker &#8211; every joker you draw is a choice.</div>
   </div>
 </section>
 
-<!-- 08 FAN CATALOG -->
-<section class="band on-ivory">
+<!-- 08 THE SCORING PATTERN CATALOG -->
+<section id="s08" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">08 &#183; The Ph&#225;n Catalog</div>
-    <h2>Every scoring pattern, complete</h2>
+    <div class="sect-kicker">08 &#183; The Scoring Pattern Catalog</div>
+    <h2>Every scoring pattern in standard play</h2>
+    <p>This catalogue is your hand's <b>Value</b>, itemized. Every pattern below adds ph&#225;n, and building toward a win means building toward these &#8211; there's no gate to clear, but the ph&#225;n decide the whole payout. Keep this section open while you decide what your hand is trying to become.</p>
+    <div class="rows" style="margin-bottom:16px;">
+      <div class="r"><b>Closed</b><span>Built only from your own draws, never claimed. Several scoring patterns, and all three Blessing hands, require staying closed.</span></div>
+      <div class="r"><b>Open</b><span>A group formed by calling a discard is open: laid face-up and locked.</span></div>
+    </div>
     <div class="legend">Ph&#225;n stack, with stated exceptions: a m&#7911;n-level wind or dragon hand suppresses the smaller ph&#225;n it already contains. Values under 6 are ph&#225;n; at 6 they become 1 m&#7911;n, and climb from there. This catalogue includes the full No Flowers, No Leaves family and the progressive-counting rule, both dropped from the shorter guide.</div>
     <h3 style="margin-top:0;">Honor Based</h3>
     <div class="cat">
@@ -858,16 +959,73 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 09 THE FULL GAME -->
-<section class="band on-paper">
+
+<!-- 09 SETTLEMENT -->
+<section id="s09" class="band on-paper">
   <div class="band-inner">
-    <div class="sect-kicker">09 &#183; The Full Game</div>
+    <div class="sect-kicker">09 &#183; Settlement</div>
+    <h2>Ph&#225;n in, points out</h2>
+    <p>Running bank, the same architecture as Riichi and Sanma: everyone begins the game with an equal 300-point pool of chips, and each hand's payment moves points directly between pools. The scoring unit is the <b>ph&#225;n</b>. The hand starts at half a point; each ph&#225;n doubles it. The doubling caps at six ph&#225;n, which becomes one <b>m&#7911;n</b>. Past that, every six ph&#225;n scored becomes another m&#7911;n, and any leftover ph&#225;n are a flat 6 points each &#8211; no longer doubled.</p>
+    <table style="width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px;">
+      <thead><tr style="background:var(--th, rgba(0,0,0,0.04));"><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Total ph&#225;n</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Base (single)</th><th style="text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-strong);">Doubled</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">0</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">1</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">2</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">3</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">8</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">4</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">8</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">16</td></tr>
+        <tr><td style="padding:7px 10px; border-bottom:1px solid var(--line);">5</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">16</td><td style="padding:7px 10px; border-bottom:1px solid var(--line);">32</td></tr>
+        <tr><td style="padding:7px 10px;"><b>each m&#7911;n (6)</b></td><td style="padding:7px 10px;"><b>32</b></td><td style="padding:7px 10px;"><b>64</b></td></tr>
+      </tbody>
+    </table>
+    <p class="muted">The half-point base rounds up when undoubled, so a 0-ph&#225;n hand is worth 1 point either way. Ph&#225;n left over after a m&#7911;n has formed are 6 points flat and never doubled. Which column applies depends on how the win came in.</p>
+    <h3>Who pays</h3>
+    <p>All three opponents settle with the winner, whether the win was by self-draw or deal-in. "Settles" means the points transfer from that player to the winner &#8211; some tables call this "paying," same thing.</p>
+    <div class="rows">
+      <div class="r"><b>Self-draw (Ch&#7881; M&#243;)</b><span>All three opponents settle the doubled amount.</span></div>
+      <div class="r"><b>Deal-in (C&#7847;u Nh&#7853;n)</b><span>The discarder settles the doubled amount; the other two each settle the base (single) amount.</span></div>
+      <div class="r"><b>Additional ph&#225;n</b><span>The flat 6-points-per-ph&#225;n portion, beyond a m&#7911;n, is never doubled &#8211; every opponent settles it once.</span></div>
+      <div class="r"><b>Mosquito Hand</b><span>Always 1 point from each opponent, regardless of how it was won.</span></div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; 3 ph&#225;n (All Runs + Single Wait + seat flower), deal-in</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Base</b><span>3 ph&#225;n &#8594; 4</span></div>
+        <div class="r"><b>Discarder settles</b><span>doubled = 8</span></div>
+        <div class="r"><b>Each other player settles</b><span>base = 4</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span>8 + 4 + 4 = <b>16</b></span></div>
+      </div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; 5 ph&#225;n (Half Flush + Dragon Set + seat flower), self-draw</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Base</b><span>5 ph&#225;n &#8594; doubled 32</span></div>
+        <div class="r"><b>Each of the three opponents settles</b><span>32</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span>32 &#215; 3 = <b>96</b></span></div>
+      </div>
+    </div>
+    <h3>Liability (b&#225;o) &#8211; one player can owe the whole hand</h3>
+    <p>To punish reckless feeding, certain dangerous situations make the feeder settle every player's share alone:</p>
+    <div class="rows">
+      <div class="r"><b>Nine-Tile (Cửu Chướng Báo)</b><span>A player has three open groups in one suit, of terminals, or of honours, and you feed the fourth (or deal in): you cover the whole hand if it scores Full Flush, All Terminals, or All Honours.</span></div>
+      <div class="r"><b>Three Dragons (Tam Nguyên Báo)</b><span>A player has open sets of two dragons and you feed the third: you cover the whole hand if it scores Big Three Dragons.</span></div>
+      <div class="r"><b>Four Winds (Tứ Hỉ Báo)</b><span>A player has open sets of three winds and you feed the fourth: you cover the whole hand for Little or Big Four Winds.</span></div>
+      <div class="r"><b>No Flowers, No Leaves</b><span>Deal in by discarding a flower or joker: you cover the whole hand at its value plus 1 mủn.</span></div>
+      <div class="r"><b>Exemption</b><span>If you were forced to discard a dangerous tile with no safe tile left, you settle only your own share. But if you created that position by calling away your safe tiles, you are not exempt.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 THE FULL GAME -->
+<section id="s10" class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">10 &#183; The Full Game</div>
     <h2>Rounds, ranking, and the finish</h2>
     <div class="rows">
-      <div class="r"><b>Dealer rotation</b><span>Dealer wins, or the hand is a draw: the dealer repeats, staying East. Anyone else wins: the deal passes one seat to the right, and seat winds are reassigned so the new dealer is East. Because the deal passes right, the table cycles through all four players as dealer over a round.</span></div>
+      <div class="r"><b>Dealer rotation</b><span>Dealer wins, or the hand is a draw: the dealer repeats, staying East. Anyone else wins: the deal passes one seat to the right &#8211; the opposite direction from turn order. For four players, that means North becomes the new dealer, not South: seat winds are reassigned so North is now East, and everyone else shifts to match. The table still cycles through all four seats as dealer over a round, just in the reverse order from how turns are taken.</span></div>
       <div class="r"><b>Round structure</b><span>A full game is four rounds, each with its own round wind: East, then South, then West, then North. A round ends once every player has dealt and the deal returns to the initial dealer. A full game runs at least 16 hands, more since every dealer repeat adds another.</span></div>
       <div class="r"><b>The wind indicator</b><span>A four-faced wind die, in its holder, sits at the initial dealer's left and stays there all game. Flip it to the new round wind at the start of each round.</span></div>
-      <div class="r"><b>Exhaustive draw</b><span>If the live wall is drawn down to the 26-tile dead wall with no winner, the hand is a draw: no points are exchanged, and the current dealer keeps the deal. There is no tenpai/noten reveal-and-payment step.</span></div>
+      <div class="r"><b>Exhaustive draw</b><span>If the live wall is drawn down to the 26-tile dead wall with no winner, the hand is a draw: no points are exchanged, and the current dealer keeps the deal. There is no other reveal or settlement step.</span></div>
       <div class="r"><b>Aborts</b><span>The standard game has only the one draw condition: the exhaustive draw at the dead wall. No nine-terminals or four-winds abort is part of the base rules.</span></div>
       <div class="r"><b>Dealer bonus</b><span>No per-repeat point bonus or continuance counter. The dealer's edge is positional rather than flat: as East, the dealer scores the East seat-wind set, can earn the dealer-only Blessing of Heaven, and feeds the round-and-seat-wind doubling when East is also the round wind.</span></div>
       <div class="r"><b>Ranking</b><span>Everyone started with 300 points; whoever holds the most at session end wins, and the rest rank by their chip totals. Settle any tie by table agreement.</span></div>
@@ -905,7 +1063,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
     <details class="faq-item">
       <summary>What happens if the hand ends in a draw?</summary>
-      <p>No points are exchanged, and the current dealer keeps the deal for the next hand &#8211; the same treatment as a dealer win. There's no tenpai/noten reveal-and-payment step.</p>
+      <p>No points are exchanged, and the current dealer keeps the deal for the next hand &#8211; the same treatment as a dealer win. There's no other reveal or settlement step.</p>
     </details>
     <details class="faq-item">
       <summary>How do phán and mủn actually relate &#8211; is a mủn just &#8220;6 phán&#8221;?</summary>
@@ -992,7 +1150,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "What happens if the hand ends in a draw?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No points are exchanged, and the current dealer keeps the deal for the next hand - the same treatment as a dealer win. There's no tenpai/noten reveal-and-payment step."
+        "text": "No points are exchanged, and the current dealer keeps the deal for the next hand - the same treatment as a dealer win. There's no other reveal or settlement step."
       }
     },
     {
@@ -1056,7 +1214,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <section class="srcband">
-  <p>This is the full chapter version, built from Bridget's collaborator reference (<i>How to Play Vietnamese Mahjong</i>, Revised Ed., 2026) and the accompanying Scoring (Classic) sheet.</p>
+  <p>This is a guide to Vietnamese Mahjong, built from Bridget's collaborator reference (<i>How to Play Vietnamese Mahjong</i>, Revised Ed., 2026) and the accompanying Scoring (Classic) sheet.</p>
 </section>
 
 <section class="fbband">
@@ -1092,6 +1250,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="book.html">Book</a></li>
       <li><a href="tiles.html">Tiles</a></li>
       <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://buymeacoffee.com/mahjongarchive" target="_blank" rel="noopener">Support</a></li>
     </ul>
   </div>
   <p>VIETNAMESE &#183; FULL CHAPTER</p>

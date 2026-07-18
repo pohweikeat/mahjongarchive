@@ -19,10 +19,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     3. .hero ghost kanji + kicker + h1 + sub + chips
     4. The "on" class in the nav dropdown (marks the current variant)
     5. Content inside each numbered section (structure stays identical)
-  Section order (fixed for all nine variants):
-    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
-    05 Setup - 06 The turn & the calls - 07 Scoring
-    08 Fan/yaku catalog - 09 The full game
+  Section order (base template, nine sections):
+    01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a hand
+    05 Setup - 06 Playing a Turn - 07 The Scoring Pattern Catalog
+    08 Settlement - 09 The full game
+  A variant with its own signature mechanic (a wildcard, a bonus-tile
+  family, etc.) gets an extra numbered section for it, positioned where
+  a reader needs the mechanic explained before it recurs elsewhere,
+  not folded into a fine-print aside. This is a per-variant decision,
+  confirmed with Edward before building, not a default.
+  (Riichi, 2026-07-17: ported to the new format. 02 was "Play Now," 06 was
+   "The Turn & the Calls," 07 was "Dora," 08 was "Scoring," 09 was "The
+   Yaku Catalog," in that order. The Yaku Catalog moved ahead of Dora and
+   Settlement (values a reader needs to check a han count now come before
+   the payment math that depends on them, and before Dora's own "can't
+   open the gate" warning, which lands better once the reader already
+   knows what does). Dora kept its own numbered section rather than being
+   folded into the Catalog, since it's Riichi's signature value mechanic,
+   not a single pattern - same principle as Malaysian's fei. Riichi's
+   actual order is now:
+     01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a Hand
+     05 Setup - 06 Playing a Turn - 07 The Scoring Pattern Catalog - 08 Dora
+     09 Settlement - 10 The Full Game
+   See WEBSITE_DESIGN_SYSTEM.md for the ruling.)
   Components available anywhere:
     .snap (key/value grid) - .rail (numbered quick-start)
     .rows/.r (definition rows) - .codebar (felt formula strip)
@@ -67,6 +86,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* ========================================================== */
   }
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{ scroll-behavior:smooth; }
   body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
 
   /* ---- NAV (shared with site) ---- */
@@ -155,10 +175,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
     text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
   .rail ol{ list-style:none; counter-reset:pn; }
-  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li{ counter-increment:pn; display:grid; grid-template-columns:26px 150px 1fr; gap:14px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
   .rail li b{ color:var(--ink); }
   .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
-    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+    font-weight:600; font-size:11px; color:var(--vp); }
+  @media (max-width:560px){ .rail li{ grid-template-columns:1fr; row-gap:2px; } }
+
+  /* ---- TABLE OF CONTENTS ---- */
+  .toc{ position:static; display:block; justify-content:normal; align-items:normal; background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:14px 20px; margin:28px auto 0; max-width:960px; }
+  .toc-label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--ink); margin-bottom:6px; }
+  .toc-grid{ display:grid; grid-template-columns:1fr; gap:0 8px; }
+  @media (min-width:640px){ .toc-grid{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:960px){ .toc-grid{ grid-template-columns:1fr 1fr 1fr; } }
+  .toc-item{ display:flex; align-items:baseline; gap:9px; padding:3px 8px; text-decoration:none;
+    border-radius:6px; transition:background 0.15s; }
+  .toc-item:hover{ background:rgba(29,26,21,0.05); }
+  .toc-num{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; font-weight:600; color:var(--vp); min-width:18px; flex-shrink:0; }
+  .toc-title{ font-size:13px; color:var(--ink); line-height:1.25; }
 
   /* ---- DEFINITION ROWS ---- */
   .rows{ border-top:1px solid var(--line-strong); }
@@ -182,6 +216,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
     font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
   .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.wnd{ color:var(--pin); }
+  .tile.wht .frm{ display:inline-block; width:14px; height:14px; border:2px solid var(--pin); border-radius:2px; box-sizing:border-box; }
   .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
   .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
   .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
@@ -285,6 +321,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-links{ display:none; }
     .nav-toggle{ display:block; }
     .band{ padding:56px 20px; }
+    .toc{ margin:20px 18px 0; }
     .snap{ grid-template-columns:112px 1fr; }
     .rows .r{ grid-template-columns:1fr; gap:3px; }
     .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
@@ -402,7 +439,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="hero">
   <div class="ghost">立</div>
-  <div class="kicker">How to Setup and Play</div>
+  <div class="kicker">How to Set Up and Play</div>
   <h1>Japanese Riichi</h1>
   <div class="sub">4-Player &#183; Riichi Declarations &amp; Red Fives &#183; The Competitive Standard</div>
   <div class="chips">
@@ -414,8 +451,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc-label">In This Chapter</div>
+  <div class="toc-grid">
+    <a href="#s01" class="toc-item"><span class="toc-num">01</span><span class="toc-title">Snapshot</span></a>
+    <a href="#s02" class="toc-item"><span class="toc-num">02</span><span class="toc-title">The Walkthrough</span></a>
+    <a href="#s03" class="toc-item"><span class="toc-num">03</span><span class="toc-title">Tiles</span></a>
+    <a href="#s04" class="toc-item"><span class="toc-num">04</span><span class="toc-title">Building a Hand</span></a>
+    <a href="#s05" class="toc-item"><span class="toc-num">05</span><span class="toc-title">Setup</span></a>
+    <a href="#s06" class="toc-item"><span class="toc-num">06</span><span class="toc-title">Playing a Turn</span></a>
+    <a href="#s07" class="toc-item"><span class="toc-num">07</span><span class="toc-title">The Scoring Pattern Catalog</span></a>
+    <a href="#s08" class="toc-item"><span class="toc-num">08</span><span class="toc-title">Dora</span></a>
+    <a href="#s09" class="toc-item"><span class="toc-num">09</span><span class="toc-title">Settlement</span></a>
+    <a href="#s10" class="toc-item"><span class="toc-num">10</span><span class="toc-title">The Full Game</span></a>
+  </div>
+</nav>
+
 <!-- 01 SNAPSHOT -->
-<section class="band on-paper">
+<section id="s01" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">01 &#183; Snapshot</div>
     <h2>The whole game at a glance</h2>
@@ -432,32 +485,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 02 PLAY NOW -->
-<section class="band on-ivory">
+<!-- 02 THE WALKTHROUGH -->
+<section id="s02" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">02 &#183; Play Now</div>
-    <h2>The 60-second on-ramp</h2>
+    <div class="sect-kicker">02 &#183; The Walkthrough</div>
+    <h2>Everything you need for your first hand</h2>
     <div class="rail">
-      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <div class="label">The Goal</div>
+      <div class="codebar" style="text-align:left;">Collect 14 tiles that form four sets of three plus one pair, worth at least 1 han from yaku alone, before anyone else does.</div>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px;">Requirements</div>
       <ol>
-        <li>Four players: East, South, West, North. Draw lots for seats; East deals and goes first.</li>
-        <li>136 tiles: three suits 1&#8211;9, four winds, three dragons. Set aside any flowers. Keep the red fives in if you want the common +1-han bonus; WRC leaves them out.</li>
-        <li>Build a wall 17 stacks long, 2 high per side. East rolls two dice to find the break.</li>
-        <li>Deal: dealer 14 tiles, everyone else 13. Flip one dora indicator on the dead wall.</li>
-        <li>East &#8594; South &#8594; West &#8594; North: draw one, discard one. Claim discards to pon, kan, or chii (next player only).</li>
-        <li>Win with four sets + a pair and at least one yaku. Closed and ready: declare riichi for 1,000.</li>
+        <li><b>Four players.</b> Seats are East, South, West, North; both seating and play run counterclockwise. Draw lots for seats; whoever draws East is the first dealer.</li>
+        <li><b>136 tiles.</b> Three suits 1&#8211;9 (four copies each), four winds and three dragons (four copies each). No flowers or bonus tiles. Red fives are a common house addition worth an extra han each; full rules in Section 03.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Setup</div>
+      <ol style="counter-reset:pn 2;">
+        <li><b>Deal.</b> The dealer takes 14 tiles; everyone else takes 13. One dora indicator is flipped from the dead wall before play starts. The wall-building and dealing procedure is in Section 05.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Gameplay</div>
+      <ol style="counter-reset:pn 3;">
+        <li><b>Take turns: draw one, discard one.</b> East goes first, then South, West, and North, counterclockwise. On your turn, draw one tile from the wall, then discard one face-up. Exception: East (with 14 tiles) discards on the first turn.</li>
+        <li><b>Claim discards (optional).</b> Claiming (pon, kan, or chii) skips your draw, not your discard: take the tile, then discard one from your hand. Full rules in Section 06.</li>
+        <li><b>Win.</b><span>Your hand must pass two checks: <b>Shape</b> (four sets plus a pair, or a special shape) and <b>Value</b> (at least 1 han, from yaku only; the patterns are in Section 07). Pass both, declare your win.</span></li>
       </ol>
     </div>
   </div>
 </section>
 
 <!-- 03 TILES -->
-<section class="band on-paper">
+<section id="s03" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">03 &#183; Tiles</div>
     <h2>What's on the table</h2>
     <div class="rows">
-      <div class="r"><b>Suits &#183; 108</b><span>Characters (manzu 萬), circles (pinzu 筒), bamboo (souzu 索). 1&#8211;9, four copies each. A character tile pairs its number with 萬; a circle tile shows that many dots; a bamboo tile shows that many sticks &#8211; except the 1 of bamboo, which commonly shows a bird instead of a single stick.</span></div>
+      <div class="r"><b>Suits &#183; 108</b><span>Characters (manzu 萬), dots (pinzu 筒), bamboo (souzu 索). 1&#8211;9, four copies each. A character tile pairs its number with 萬; a dot tile shows that many dots; a bamboo tile shows that many sticks &#8211; except the 1 of bamboo, which commonly shows a bird instead of a single stick.</span></div>
     </div>
     <div class="suitblock">
       <div class="suitrow">
@@ -477,7 +538,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="suitblock">
       <div class="suitrow">
-        <div class="suitlabel"><b>Circles</b><br><span class="cjk">筒</span> &#183; pinzu</div>
+        <div class="suitlabel"><b>Dots</b><br><span class="cjk">筒</span> &#183; pinzu</div>
         <div class="suitstrip">
           <span class="tile dot stacked"><span class="rk">1</span><span class="sym">&#9679;</span></span>
           <span class="tile dot stacked"><span class="rk">2</span><span class="sym">&#9679;</span></span>
@@ -511,16 +572,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. A triplet of dragons, your seat wind, or the round wind is a value honour (yakuhai): a yaku in its own right, and the cheapest path to clearing the one-yaku gate &#8211; which is why honours drive so much of Riichi strategy.</span></div>
     </div>
     <div class="tilegrid">
-      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">北</span><div class="lbl">North &#215;4</div></div>
       <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red Dragon &#215;4</div></div>
       <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green Dragon &#215;4</div></div>
-      <div class="tcell"><span class="tile wht">白</span><div class="lbl">White Dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile wht"><span class="frm"></span></span><div class="lbl">White Dragon &#215;4</div></div>
     </div>
     <div class="rows">
-      <div class="r"><b>Red fives &#183; 3</b><span>One red 5 per suit, physically distinct from the ordinary black 5s. Off under strict WRC play, but common at casual and online tables (Tenhou, Mahjong Soul). If your group plays with them, just swap one normal 5 in each suit for its red copy &#8211; nothing else in this chapter changes. Full scoring in Section 07.</span></div>
+      <div class="r"><b>Red fives &#183; 3</b><span>One red 5 per suit, physically distinct from the ordinary black 5s. Off under strict WRC play, but common at casual and online tables (Tenhou, Mahjong Soul). If your group plays with them, just swap one normal 5 in each suit for its red copy &#8211; nothing else in this chapter changes. Full scoring in Section 08.</span></div>
     </div>
     <div class="suitrow" style="border-color:rgba(192,52,31,0.32); background:var(--chun-bg, rgba(192,52,31,0.06));">
       <div class="suitlabel"><b>Red fives</b><br><span class="cjk">赤ドラ</span> &#183; aka dora</div>
@@ -535,18 +596,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- 04 BUILDING A HAND -->
-<section class="band on-ivory">
+<section id="s04" class="band on-ivory">
   <div class="band-inner">
     <div class="sect-kicker">04 &#183; Building a Hand</div>
-    <h2>Sequences, triplets, and quads</h2>
+    <h2>What a winning hand looks like</h2>
+    <p><b>The goal.</b> A winning hand is 14 tiles: four sets, plus one pair &#8211; or one of two special shapes. Between turns you hold 13; the 14th is the tile that completes your hand, whether you draw it yourself or claim it from a discard.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The sets &#183; you need four, any mix</div>
     <div class="rows">
-      <div class="r"><b>Sequence (chii)</b><span>Three consecutive tiles, one suit. Never wraps; no honours. Claimable only by the next player in turn.</span></div>
-      <div class="r"><b>Triplet (pon)</b><span>Three identical tiles. Any player may claim a discard for one.</span></div>
-      <div class="r"><b>Quad (kan)</b><span>Four identical tiles, concealed or melded. Each kan draws a dead-wall replacement and flips a new kan-dora. At most four kans per hand.</span></div>
-      <div class="r"><b>Pair</b><span>The single "eye": two identical tiles. Claimable from a discard only as the winning tile.</span></div>
-      <div class="r"><b>Closed vs. open</b><span>No melded groups = closed (a concealed kan still counts). Required by riichi, pinfu, and other CLOSED-only yaku.</span></div>
+      <div class="r"><b>Sequence (chii)</b><span>Three consecutive tiles, one suit. Never wraps (no 8-9-1), and honours never form one. Only the next player in turn may claim one from a discard.</span></div>
+      <div class="r"><b>Triplet (pon)</b><span>Three identical tiles. Any player may claim a discard to complete one.</span></div>
+      <div class="r"><b>Quad (kan)</b><span>Four identical tiles, concealed or melded, counting as a single set. Declaring one draws a replacement tile from the dead wall; how and when you can form one is in Section 06, and its dora consequences are in Section 08.</span></div>
     </div>
-    <p style="margin-top:14px;"><b>Complete hand:</b> four sets + one pair (14 tiles with the winning tile), any mix of sequences, triplets, and quads. Two special shapes bypass this structure entirely: Seven Pairs and Thirteen Orphans.</p>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Any combination of these counts. Your hand does not need one of each.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The pair &#183; exactly one</div>
+    <div class="rows">
+      <div class="r"><b>Pair</b><span>Two identical tiles, the hand's only non-set piece. Claimable from a discard solely as your winning tile, never mid-hand to build the pair itself.</span></div>
+    </div>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Two special shapes skip this four-sets-plus-pair structure entirely: Seven Pairs (seven different pairs, no sets at all) and Thirteen Orphans (one of every terminal and honour, plus a duplicate of any one). Both are defined fully as scoring patterns in Section 07.</p>
     <div class="note example">
       <span class="ex-label">Example &#183; a legal winning hand</span>
       <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -566,14 +632,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="tile man stacked"><span class="rk">7</span><span class="cjk sym">&#33836;</span></span><span class="tile man stacked"><span class="rk">7</span><span class="cjk sym">&#33836;</span></span>
         </span>
       </div>
-      <div class="ex-note">Three sequences (2&#8211;3&#8211;4 pin, 4&#8211;5&#8211;6 sou, 6&#8211;7&#8211;8 man), one triplet (3&#8211;3&#8211;3 pin), one pair (7&#8211;7 man) &#8211; 14 tiles, all 2&#8211;8. This is <b>All Simples (tanyao)</b>, 1 han, and it's enough on its own to clear the win gate below.</div>
+      <div class="ex-note">Three sequences (2&#8211;3&#8211;4 pin, 4&#8211;5&#8211;6 sou, 6&#8211;7&#8211;8 man), one triplet (3&#8211;3&#8211;3 pin), one pair (7&#8211;7 man): one legal mix among many, using every tile from 2 to 8. Counting the han:</div>
+      <div class="rows" style="border-top:none; margin-top:8px;">
+        <div class="r"><b>All Simples (tanyao)</b><span>1 han &#8211; no terminals or honours anywhere in the hand.</span></div>
+        <div class="r" style="border-bottom:none;"><b>Total</b><span><b>1 han</b> &#8211; clears the win gate on its own. No dora, no other yaku needed.</span></div>
+      </div>
     </div>
-    <div class="note red"><b>Win gate: at least one yaku</b> A structurally complete hand with no yaku cannot be declared as a win. You can be one tile from a full four-sets-and-a-pair and still be unable to declare, because the shape carries no named pattern. Easiest early yaku to reach: riichi, all simples, or a value-honour triplet.</div>
+    <p style="margin-top:14px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink);">To win, your hand must pass both checks</p>
+    <div class="rows">
+      <div class="r"><b>&#9312; Shape</b><span>Four sets + one pair, 14 tiles &#8211; or one of the two special shapes above.</span></div>
+      <div class="r"><b>&#9313; Value</b><span>Value is measured in <b>han</b>, this variant's scoring unit. Your hand needs at least 1 han, counting yaku only &#8211; dora never counts on its own. Every way to earn han is in Section 07.</span></div>
+    </div>
+    <p style="margin-top:10px; font-size:13px; line-height:1.55; color:var(--ink-soft);">A hand can pass Shape and still fail Value: a structurally complete hand with no yaku is not a legal win yet, even one tile from finishing. Keep improving it, or declare riichi and wait &#8211; full rules in Section 06.</p>
   </div>
 </section>
 
 <!-- 05 SETUP -->
-<section class="band on-paper">
+<section id="s05" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">05 &#183; Setup</div>
     <h2>Seats, wall, and the deal</h2>
@@ -583,6 +658,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="diagram">
       <svg viewBox="0 0 360 340" width="360" height="340"><rect x="20" y="20" width="320" height="300" rx="16" fill="#0c3b2e" stroke="#093024" stroke-width="3"/><path d="M 274.1 156.8 A 95 95 0 0 0 85.0 170.0 A 95 95 0 0 0 155.4 261.8" fill="none" stroke="#cbb98a" stroke-width="2" stroke-linecap="round" marker-end="url(#sa)"/><defs><marker id="sa" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#cbb98a"/></marker></defs><rect x="140" y="145" width="80" height="50" rx="6" fill="rgba(243,236,219,0.08)" stroke="#cbb98a" stroke-width="1"/><text x="180" y="174" text-anchor="middle" fill="#cbb98a" font-size="10" letter-spacing="1">TABLE</text><rect x="272" y="118" width="58" height="104" rx="6" fill="none" stroke="#c0341f" stroke-width="2.5"/><text x="301" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#26481;</text><text x="301" y="180" text-anchor="middle" fill="#cbb98a" font-size="10">EAST</text><text x="301" y="195" text-anchor="middle" fill="#ffb4a3" font-size="9">DEALER</text><circle cx="275" cy="170" r="4.5" fill="#c0341f"/><rect x="128" y="34" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="64" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21335;</text><text x="180" y="80" text-anchor="middle" fill="#cbb98a" font-size="10">SOUTH</text><rect x="30" y="118" width="58" height="104" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="59" y="160" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#35199;</text><text x="59" y="178" text-anchor="middle" fill="#cbb98a" font-size="10">WEST</text><rect x="128" y="252" width="104" height="58" rx="6" fill="none" stroke="#9fb8ac" stroke-width="1.5"/><text x="180" y="282" text-anchor="middle" fill="#f3ecdb" font-size="22" font-family="sans-serif">&#21271;</text><text x="180" y="298" text-anchor="middle" fill="#cbb98a" font-size="10">NORTH</text><g font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle"><circle cx="318" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="318" y="134" fill="#0c3b2e">1</text><circle cx="220" cy="46" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="50" fill="#0c3b2e">2</text><circle cx="76" cy="130" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="76" y="134" fill="#0c3b2e">3</text><circle cx="220" cy="264" r="9.5" fill="#bd8e2a" stroke="#093024" stroke-width="0.5"/><text x="220" y="268" fill="#0c3b2e">4</text></g></svg>
       <div class="cap"><b>Seating &amp; turn direction.</b> East's panel is outlined in red with the starting dot. The swept arrows run counterclockwise, East &#8594; South &#8594; West &#8594; North, before returning to East.</div>
+    </div>
+    <div class="note red"><b>Three directions in one setup</b> The break is counted one way, the deal runs the other way, and turns run back the first way. Keep them straight and the rest of setup is easy.</div>
+    <div class="diagram">
+      <svg viewBox="0 0 460 150" width="460" height="150">
+        <g font-family="sans-serif">
+          <rect x="20" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#c0341f" stroke-width="1.5"/>
+          <text x="80" y="56" text-anchor="middle" font-size="12" fill="#c0341f" font-weight="bold">1. Break point</text>
+          <text x="80" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="80" y="100" text-anchor="middle" font-size="10" fill="#5b554a">count seats from East</text>
+          <rect x="170" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#cbb98a" stroke-width="1.5"/>
+          <text x="230" y="56" text-anchor="middle" font-size="12" fill="#cbb98a" font-weight="bold">2. Deal</text>
+          <text x="230" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">clockwise</text>
+          <text x="230" y="100" text-anchor="middle" font-size="10" fill="#5b554a">tiles leave the wall</text>
+          <rect x="320" y="30" width="120" height="90" rx="10" fill="#fcf9f1" stroke="#1f7a4d" stroke-width="1.5"/>
+          <text x="380" y="56" text-anchor="middle" font-size="12" fill="#1f7a4d" font-weight="bold">3. Play</text>
+          <text x="380" y="80" text-anchor="middle" font-size="13" fill="#1d1a15" font-weight="bold">counterclockwise</text>
+          <text x="380" y="100" text-anchor="middle" font-size="10" fill="#5b554a">turns pass round</text>
+          <text x="155" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+          <text x="305" y="80" text-anchor="middle" font-size="16" fill="#9b9486">&#8594;</text>
+        </g>
+      </svg>
+      <div class="cap"><b>The three directions.</b> Counting the break runs counterclockwise from East; dealing then runs clockwise from the break point; turns during play run counterclockwise again, matching the swept arrow in the seating diagram above. The deal and the play sweep opposite ways &#8211; this is the setup step beginners get wrong most often.</div>
     </div>
     <div class="rows">
       <div class="r"><b>Wall</b><span>All 136 tiles are shuffled face down. Each player builds a wall section 17 stacks long, 2 tiles high &#8211; 34 tiles per side. The four sections are pushed together into a closed square.</span></div>
@@ -625,6 +722,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="rows">
       <div class="r"><b>Dead wall</b><span>Counting back from the break, the last 14 tiles of the wall form the dead wall (seven stacks); everything else is the live wall. It holds the dora indicators and supplies replacement tiles for kans, and always stays 14 tiles &#8211; each time a kan pulls a replacement from the break-side end, the last live tile slides onto the far end to top it back up.</span></div>
+      <div class="r"><b>Dora</b><span>A bonus indicator, flipped face-up from the dead wall at the start of the hand. Whatever tile comes next in sequence after it is the dora &#8211; hold a copy in your finished hand and it adds +1 han each, on top of your yaku. Dora never counts toward the win gate by itself; full rules, including the kan-dora and ura-dora that join it later, are in Section 08.</span></div>
     </div>
     <div class="diagram">
       <svg viewBox="0 0 560 210" width="560" height="210">
@@ -785,16 +883,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="codebar">After the deal: <b>East holds 14, South &#183; West &#183; North hold 13 each.</b></div>
     <div class="note red"><b>No pre-play exchange</b> Japanese Riichi has no flowers to reveal and replace, and no passing phase. Once the deal is complete and the initial dora indicator is flipped, play begins immediately with East's first discard.</div>
-    <div class="note green"><b>Trap</b> Turn order runs counterclockwise around the players, but tiles leave the wall clockwise from the break point. The two directions are opposite.</div>
   </div>
 </section>
 
-<!-- 06 TURN & CALLS -->
-<section class="band on-ivory">
+<!-- 06 PLAYING A TURN -->
+<section id="s06" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <div class="sect-kicker">06 &#183; Playing a Turn</div>
     <h2>Draw, act, discard, react</h2>
-    <div class="note green"><b>The classic trap</b> Turn order runs counterclockwise around the players, but tiles are drawn clockwise around the wall from the break. The two directions are opposite &#8211; don't let the wall's direction mislead you about whose turn comes next.</div>
     <h3>Your turn</h3>
     <div class="rows">
       <div class="r"><b>1 &#183; Draw</b><span>One tile from the live wall.</span></div>
@@ -802,7 +898,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="r"><b>3 &#183; Discard</b><span>One tile face-up in your row. The reaction window opens, and closes the moment the next player touches the wall.</span></div>
     </div>
     <h3>Declaring riichi</h3>
-    <p>Closed and tenpai (one tile from complete): say "riichi," discard the tile sideways, and stake a 1,000-point stick as your deposit &#8211; it goes to whoever wins the hand next. Your hand locks in; only a qualifying concealed kan may change it from there. Riichi is itself a yaku; winning within one uncalled go-around adds ippatsu, and a riichi win reveals the ura-dora. WRC allows declaring riichi even below 1,000 points, while furiten, and on the wall's very last tile.</p>
+    <div class="rows">
+      <div class="r"><b>Requirements</b><span>Closed and tenpai: one tile from a complete hand, with no calls made.</span></div>
+      <div class="r"><b>Declare</b><span>Say "riichi," discard your chosen tile sideways, and stake a 1,000-point stick as your deposit. It goes to whoever wins the hand next.</span></div>
+      <div class="r"><b>Locked in</b><span>Your hand is fixed from this point on. Only a qualifying concealed kan may still change it.</span></div>
+      <div class="r"><b>Rewards</b><span>Riichi is itself a yaku, worth 1 han on its own. Win within one uncalled go-around and you also gain ippatsu; winning at all reveals the ura-dora.</span></div>
+      <div class="r"><b>WRC exceptions</b><span>Declaring is still allowed below 1,000 points, while furiten, and on the wall's very last tile.</span></div>
+    </div>
     <h3>Reactions to a discard</h3>
     <p>A reaction window opens on each discard and closes the moment the next player draws. Only the most recently discarded tile can be claimed, and you cannot claim your own discard.</p>
     <div class="rows">
@@ -825,86 +927,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 07 DORA -->
-<section class="band on-paper">
+<!-- 07 YAKU CATALOG -->
+<section id="s07" class="band on-paper">
   <div class="band-inner">
-    <div class="sect-kicker">07 &#183; Dora</div>
-    <h2>Bonus tiles, not a set type</h2>
-    <p>At the deal, one tile on the dead wall is flipped face-up as the dora indicator. The indicator does not score itself &#8211; it points to the tile that does: the next tile in sequence after it. Every dora tile in your final hand is worth +1 han, on top of anything else the hand already earns.</p>
-    <h3 style="margin-top:0;">Reading an indicator</h3>
-    <div class="rows">
-      <div class="r"><b>Suit tile</b><span>The next number up, wrapping 9 back to 1. An indicator of 4-pin points to 5-pin as the dora.</span></div>
-      <div class="r"><b>Wind</b><span>East &#8594; South &#8594; West &#8594; North &#8594; East. An indicator of East points to South.</span></div>
-      <div class="r"><b>Dragon</b><span>Green &#8594; Red &#8594; White &#8594; Green. An indicator of Green points to Red.</span></div>
+    <div class="sect-kicker">07 &#183; The Scoring Pattern Catalog</div>
+    <h2>Every scoring pattern in standard play</h2>
+    <p>This catalog is your hand's <b>Value</b>, itemized. Every pattern below is a yaku: a named hand pattern worth a set number of han. Clearing the win gate means qualifying for at least one yaku on this list &#8211; keep this section open while you decide what your hand is trying to become.</p>
+    <div class="rows" style="margin-bottom:16px;">
+      <div class="r"><b>Closed</b><span>No melded groups anywhere in your hand &#8211; a concealed kan still counts as closed. Required for riichi, pinfu, and every other CLOSED-marked yaku below.</span></div>
+      <div class="r"><b>Open</b><span>The moment you claim a pon, kan, or chii from a discard, your hand becomes open. CLOSED-only yaku are unavailable for the rest of the hand; yaku marked &#8595; still score, just for one han less.</span></div>
     </div>
-    <h3>Three more dora families</h3>
-    <div class="rows">
-      <div class="r"><b>Kan-dora</b><span>One extra indicator flips for every kan made during the hand, by anyone.</span></div>
-      <div class="r"><b>Ura-dora</b><span>Hidden indicators sitting beneath the face-up ones, revealed only if you declared riichi and won.</span></div>
-      <div class="r"><b>Red fives (aka dora)</b><span>If your table plays with them, each red 5 in hand is +1 han, on top of normal dora. WRC tournaments leave these out; most casual and online tables (Tenhou, Mahjong Soul) keep them in.</span></div>
-    </div>
-    <div class="note red"><b>Dora cannot open the gate</b> A hand whose only value is dora, including red fives, is not a legal win. You still need at least one real yaku first &#8211; dora and red fives only inflate a hand that already qualifies.</div>
-  </div>
-</section>
-
-<!-- 08 SCORING -->
-<section class="band on-ivory">
-  <div class="band-inner">
-    <div class="sect-kicker">08 &#183; Scoring</div>
-    <h2>Han, fu, and the payments they set</h2>
-    <p>Running bank: each player starts a hanchan with 30,000 points (WRC; many casual tables use 25,000). Every hand moves points between the four pools; no money is ever part of the rules. A hand's value is built from two units that multiply together: <b>han</b> (from yaku and dora, roughly doubling per han) and <b>fu</b> (minipoints, which only matter below 5 han &#8211; from 5 han up, fu is ignored entirely).</p>
-    <div class="codebar">base = <b>fu &#215; 2^(2+han)</b>, capped at 2,000 &nbsp;&#183;&nbsp; &#215; seat &amp; win type &nbsp;&#183;&nbsp; round up to 100</div>
-    <h3>Counting han first</h3>
-    <p>Han is a running tally: every yaku your hand qualifies for (Section 09), at its listed value, plus +1 for every dora tile (Section 07). An open hand loses a han on any yaku marked &#8595;. Once you have the total: 1&#8211;4 han needs a fu count below; 5+ han skips fu entirely and reads straight off the limit tiers.</p>
-    <h3>Counting fu (only for 1&#8211;4 han hands)</h3>
-    <div class="rows">
-      <div class="r"><b>Base &#8211; 20</b><span>Every hand starts here, with two shortcut shapes that skip everything else: Seven Pairs is always 25 fu, flat. Pinfu is 20 fu on a self-draw, 30 fu on ron &#8211; if either applies, you're done.</span></div>
-      <div class="r"><b>How you won</b><span>+10 for ron on a closed hand (menzen kafu). +2 for self-draw (tsumo) &#8211; unless the hand is pinfu, which never takes this 2.</span></div>
-      <div class="r"><b>Triplets &amp; kans</b><span>Sequences score 0. For each triplet or kan, start at 2 and double for each condition: &#215;2 concealed, &#215;2 terminal or honour, &#215;4 if it's a kan. A concealed terminal triplet is 2&#215;2&#215;2 = 8; a concealed honour kan is 32.</span></div>
-      <div class="r"><b>The pair</b><span>+2 if the pair is a dragon, your seat wind, or the round wind. +4 if it's a double wind (both seat and round). Any other pair is 0.</span></div>
-      <div class="r"><b>The wait</b><span>+2 for a single-sided wait: an edge wait (the 3 of a 1-2, or the 7 of an 8-9), a closed/middle wait (the gap inside a sequence), or a pair wait. A plain two-sided wait is 0 &#8211; that's what lets pinfu reach zero.</span></div>
-      <div class="r"><b>Round up</b><span>Round the total up to the next 10: 22 &#8594; 30, 32 &#8594; 40, 40 stays 40.</span></div>
-    </div>
-    <div class="note green"><b>The shortcut most players actually use</b> After a few games you recognize the common results on sight: 20 fu is pinfu + self-draw &#183; 25 fu is seven pairs, always &#183; 30 fu is most open or simple hands, and pinfu by ron &#183; 40 fu is a concealed triplet or a closed-ron hand &#183; 50&#8211;110 is rare, mostly honour triplets and kans &#8211; count those out by hand.</div>
-    <h3>Limits (5+ han: fu is ignored)</h3>
-    <div class="rows">
-      <div class="r"><b>5 han</b><span>Mangan (満貫) &#183; base 2,000</span></div>
-      <div class="r"><b>6&#8211;7 han</b><span>Haneman (跳満) &#183; base 3,000</span></div>
-      <div class="r"><b>8&#8211;10 han</b><span>Baiman (倍満) &#183; base 4,000</span></div>
-      <div class="r"><b>11&#8211;12 han</b><span>Sanbaiman (三倍満) &#183; base 6,000</span></div>
-      <div class="r"><b>13+ han</b><span>Counted yakuman (yonbaiman) &#183; base 8,000 &#183; does not stack with a true yakuman</span></div>
-      <div class="r"><b>Yakuman</b><span>Base 8,000 per yakuman. WRC allows no double yakuman for special waits.</span></div>
-    </div>
-    <p class="muted">WRC kiriage: 4 han 30 fu and 3 han 60 fu both round up to mangan.</p>
-    <h3>Two worked examples</h3>
-    <div class="codebar">
-      Example A &#8211; closed, won by ron, riichi + 1 dora<br>
-      Han: Riichi (1) + All Simples (1) + 1 dora (1) = <b>3 han</b><br>
-      Fu: base 20 + closed ron 10 + one concealed simple triplet 4 + closed wait 2 = 36 &#8594; round up to <b>40 fu</b><br>
-      Result: <b>3 han 40 fu</b>
-    </div>
-    <div class="codebar">
-      Example B &#8211; the easy case: pinfu, self-draw, riichi<br>
-      Han: Riichi + Pinfu + Fully Concealed (tsumo) = <b>3 han</b><br>
-      Fu: pinfu self-draw is fixed at <b>20 fu</b><br>
-      Result: <b>3 han 20 fu</b>
-    </div>
-    <h3>Settlement</h3>
-    <div class="rows">
-      <div class="r"><b>Ron</b><span>The discarder settles the whole amount alone: 4&#215; base on a non-dealer win, 6&#215; base on a dealer win.</span></div>
-      <div class="r"><b>Tsumo</b><span>All three others settle. Non-dealer win: East pays 2&#215; base, the other two pay 1&#215; each. Dealer win: each of the three pays 2&#215; base.</span></div>
-      <div class="r"><b>Honba</b><span>+300 per continuance counter, added on top: +100 from each player on tsumo, +300 from the discarder alone on ron. The winner also collects every riichi deposit sitting on the table.</span></div>
-      <div class="r"><b>Liability (pao)</b><span>Feeding the final piece of Big Dragons, Big Winds, or Four Quads: the liable player settles that yakuman in full on a self-draw, or splits it with the discarder on ron.</span></div>
-    </div>
-    <div class="note gold"><b>Optional &#8211; converting points to a table stake</b> Tables that want to track a stake can agree a flat rate per point before play starts. This is a table convention layered on top of the score, never part of the rules.</div>
-  </div>
-</section>
-
-<!-- 09 YAKU CATALOG -->
-<section class="band on-paper">
-  <div class="band-inner">
-    <div class="sect-kicker">09 &#183; The Yaku Catalog</div>
-    <h2>Every scoring pattern, complete</h2>
     <div class="legend">CLOSED = closed hands only &nbsp;&#183;&nbsp; &#8595; = one han less when open</div>
     <h3 style="margin-top:0;">Honor Based</h3>
     <div class="cat">
@@ -977,8 +1009,92 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+
+<!-- 08 DORA -->
+<section id="s08" class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">08 &#183; Dora</div>
+    <h2>Bonus tiles, not a set type</h2>
+    <p>At the deal, one tile on the dead wall is flipped face-up as the dora indicator. The indicator does not score itself &#8211; it points to the tile that does: the next tile in sequence after it. Every dora tile in your final hand is worth +1 han, on top of anything else the hand already earns.</p>
+    <h3 style="margin-top:0;">Reading an indicator</h3>
+    <div class="rows">
+      <div class="r"><b>Suit tile</b><span>The next number up, wrapping 9 back to 1. An indicator of 4-pin points to 5-pin as the dora.</span></div>
+      <div class="r"><b>Wind</b><span>East &#8594; South &#8594; West &#8594; North &#8594; East. An indicator of East points to South.</span></div>
+      <div class="r"><b>Dragon</b><span>Green &#8594; Red &#8594; White &#8594; Green. An indicator of Green points to Red.</span></div>
+    </div>
+    <h3>Three more dora families</h3>
+    <div class="rows">
+      <div class="r"><b>Kan-dora</b><span>One extra indicator flips for every kan made during the hand, by anyone.</span></div>
+      <div class="r"><b>Ura-dora</b><span>Hidden indicators sitting beneath the face-up ones, revealed only if you declared riichi and won.</span></div>
+      <div class="r"><b>Red fives (aka dora)</b><span>If your table plays with them, each red 5 in hand is +1 han, on top of normal dora. WRC tournaments leave these out; most casual and online tables (Tenhou, Mahjong Soul) keep them in.</span></div>
+    </div>
+    <div class="note red"><b>Dora cannot open the gate</b> A hand whose only value is dora, including red fives, is not a legal win. You still need at least one real yaku first &#8211; dora and red fives only inflate a hand that already qualifies.</div>
+  </div>
+</section>
+
+<!-- 09 SETTLEMENT -->
+<section id="s09" class="band on-paper">
+  <div class="band-inner">
+    <div class="sect-kicker">09 &#183; Settlement</div>
+    <h2>Han, fu, and the payments they set</h2>
+    <p>Running bank: each player starts a hanchan with 30,000 points (WRC; many casual tables use 25,000). Every hand moves points between the four pools; no money is ever part of the rules. A hand's value is built from two units that multiply together: <b>han</b> (from yaku and dora, roughly doubling per han) and <b>fu</b> (minipoints, which only matter below 5 han &#8211; from 5 han up, fu is ignored entirely).</p>
+    <div class="codebar">base = <b>fu &#215; 2^(2+han)</b>, capped at 2,000 &nbsp;&#183;&nbsp; &#215; seat &amp; win type &nbsp;&#183;&nbsp; round up to 100</div>
+    <h3>Counting han first</h3>
+    <p>Han is a running tally: every yaku your hand qualifies for (Section 07), at its listed value, plus +1 for every dora tile (Section 08). An open hand loses a han on any yaku marked &#8595;. Once you have the total: 1&#8211;4 han needs a fu count below; 5+ han skips fu entirely and reads straight off the limit tiers.</p>
+    <h3>Counting fu (only for 1&#8211;4 han hands)</h3>
+    <div class="rows">
+      <div class="r"><b>Base &#8211; 20</b><span>Every hand starts here, with two shortcut shapes that skip everything else: Seven Pairs is always 25 fu, flat. Pinfu is 20 fu on a self-draw, 30 fu on ron &#8211; if either applies, you're done.</span></div>
+      <div class="r"><b>How you won</b><span>+10 for ron on a closed hand (menzen kafu). +2 for self-draw (tsumo) &#8211; unless the hand is pinfu, which never takes this 2.</span></div>
+      <div class="r"><b>Triplets &amp; kans</b><span>Sequences score 0. For each triplet or kan, start at 2 and double for each condition: &#215;2 concealed, &#215;2 terminal or honour, &#215;4 if it's a kan. A concealed terminal triplet is 2&#215;2&#215;2 = 8; a concealed honour kan is 32.</span></div>
+      <div class="r"><b>The pair</b><span>+2 if the pair is a dragon, your seat wind, or the round wind. +4 if it's a double wind (both seat and round). Any other pair is 0.</span></div>
+      <div class="r"><b>The wait</b><span>+2 for a single-sided wait: an edge wait (the 3 of a 1-2, or the 7 of an 8-9), a closed/middle wait (the gap inside a sequence), or a pair wait. A plain two-sided wait is 0 &#8211; that's what lets pinfu reach zero.</span></div>
+      <div class="r"><b>Round up</b><span>Round the total up to the next 10: 22 &#8594; 30, 32 &#8594; 40, 40 stays 40.</span></div>
+    </div>
+    <div class="note green"><b>The shortcut most players actually use</b> After a few games you recognize the common results on sight: 20 fu is pinfu + self-draw &#183; 25 fu is seven pairs, always &#183; 30 fu is most open or simple hands, and pinfu by ron &#183; 40 fu is a concealed triplet or a closed-ron hand &#183; 50&#8211;110 is rare, mostly honour triplets and kans &#8211; count those out by hand.</div>
+    <h3>Limits (5+ han: fu is ignored)</h3>
+    <div class="rows">
+      <div class="r"><b>5 han</b><span>Mangan (満貫) &#183; base 2,000</span></div>
+      <div class="r"><b>6&#8211;7 han</b><span>Haneman (跳満) &#183; base 3,000</span></div>
+      <div class="r"><b>8&#8211;10 han</b><span>Baiman (倍満) &#183; base 4,000</span></div>
+      <div class="r"><b>11&#8211;12 han</b><span>Sanbaiman (三倍満) &#183; base 6,000</span></div>
+      <div class="r"><b>13+ han</b><span>Counted yakuman (yonbaiman) &#183; base 8,000 &#183; does not stack with a true yakuman</span></div>
+      <div class="r"><b>Yakuman</b><span>Base 8,000 per yakuman. WRC allows no double yakuman for special waits.</span></div>
+    </div>
+    <p class="muted">WRC kiriage: 4 han 30 fu and 3 han 60 fu both round up to mangan.</p>
+    <h3>Two worked examples</h3>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; closed, ron, riichi + 1 dora (non-dealer)</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Han</b><span>Riichi (1) + All Simples (1) + 1 dora (1) = 3 han</span></div>
+        <div class="r"><b>Fu</b><span>base 20 + closed ron 10 + one concealed simple triplet 4 + closed wait 2 = 36 &#8594; round up to 40 fu</span></div>
+        <div class="r"><b>Base</b><span>40 fu &#215; 2^(2+3) = 1,280</span></div>
+        <div class="r"><b>Settlement</b><span>discarder pays 4&#215; base = 5,120 &#8594; round up to 5,200</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span><b>5,200</b></span></div>
+      </div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; the easy case &#8211; pinfu, self-draw, riichi (non-dealer)</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Han</b><span>Riichi + Pinfu + Fully Concealed (tsumo) = 3 han</span></div>
+        <div class="r"><b>Fu</b><span>pinfu self-draw is fixed at 20 fu</span></div>
+        <div class="r"><b>Base</b><span>20 fu &#215; 2^(2+3) = 640</span></div>
+        <div class="r"><b>Settlement</b><span>dealer pays 2&#215; base = 1,280 &#8594; round up to 1,300; the other two each pay 1&#215; base = 640 &#8594; round up to 700</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner receives</b><span>1,300 + 700 + 700 = <b>2,700</b></span></div>
+      </div>
+    </div>
+    <h3>Settlement</h3>
+    <div class="rows">
+      <div class="r"><b>Ron</b><span>The discarder settles the whole amount alone: 4&#215; base on a non-dealer win, 6&#215; base on a dealer win.</span></div>
+      <div class="r"><b>Tsumo</b><span>All three others settle. Non-dealer win: East pays 2&#215; base, the other two pay 1&#215; each. Dealer win: each of the three pays 2&#215; base.</span></div>
+      <div class="r"><b>Honba</b><span>+300 per continuance counter, added on top: +100 from each player on tsumo, +300 from the discarder alone on ron. The winner also collects every riichi deposit sitting on the table.</span></div>
+      <div class="r"><b>Liability (pao)</b><span>Feeding the final piece of Big Dragons, Big Winds, or Four Quads: the liable player settles that yakuman in full on a self-draw, or splits it with the discarder on ron.</span></div>
+    </div>
+    <div class="note gold"><b>Optional &#8211; converting points to a table stake</b> Tables that want to track a stake can agree a flat rate per point before play starts. This is a table convention layered on top of the score, never part of the rules.</div>
+  </div>
+</section>
+
 <!-- 10 THE FULL GAME -->
-<section class="band on-ivory">
+<section id="s10" class="band on-ivory">
   <div class="band-inner">
     <div class="sect-kicker">10 &#183; The Full Game</div>
     <h2>Rounds, ranking, and the finish</h2>
@@ -988,7 +1104,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="note green"><b>Tonpuusen &#8211; the short game</b> Many casual and online tables play a tonpuusen (East round only) for a quicker session. WRC's competitive standard is the full East + South hanchan.</div>
     <h3>Exhaustive draw</h3>
-    <p>If the live wall runs out with no winner, players reveal whether they are tenpai (ready) or noten, declaring in turn from East. The noten side collectively pays the tenpai side:</p>
+    <p>If the live wall runs out with no winner, players reveal whether they are tenpai (ready) or noten (not), declaring in turn from East. The noten side collectively pays the tenpai side:</p>
     <div class="rows">
       <div class="r"><b>1 noten player</b><span>Pays 3,000 &#8211; each of the three tenpai players collects 1,000.</span></div>
       <div class="r"><b>2 noten players</b><span>Each pays 1,500 &#8211; each of the two tenpai players collects 1,500.</span></div>
@@ -1000,7 +1116,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="rows">
       <div class="r"><b>When it ends</b><span>The hanchan ends when the South round's final hand resolves, or when a time limit is reached.</span></div>
       <div class="r"><b>No agari-yame</b><span>East cannot stop the game by winning the last hand while in the lead. Under a time limit, when the gong sounds, players finish the current hand and play one more (or two, if a hand had just ended).</span></div>
-      <div class="r"><b>Aborts</b><span>None under WRC: no nine-terminals, four-winds, or four-kong aborts. No fifth kong is allowed. No nagashi mangan. No bankruptcy: play continues below zero.</span></div>
+      <div class="r"><b>Aborts</b><span>None under WRC: no nine-terminals, four-winds, or four-kan aborts. No fifth kan is allowed. No nagashi mangan. No bankruptcy: play continues below zero.</span></div>
     </div>
     <h3>Determining the winner</h3>
     <p>Players rank by final points, adjusted by uma placement bonuses (+15,000 / +5,000 / &#8722;5,000 / &#8722;15,000, split on ties). The break-even point is 30,000, with no oka. Across a tournament, the player with the highest sum of hanchan scores wins; recommended tiebreakers are most first places, then fewest fourth places, then highest single hanchan.</p>
@@ -1019,8 +1135,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Yes, but only a guest wind &#8211; one that's neither your seat wind nor the round wind. Dragons and valued winds are never allowed, because those pairs already carry their own yaku value on their own, and pinfu specifically requires a &#8220;valueless&#8221; pair. If your pair is a dragon or a valued wind, the hand doesn't qualify for pinfu (though the pair might still score its own separate yaku).</p>
     </details>
     <details class="faq-item">
-      <summary>I called chi to complete one of my sequences &#8211; does my hand still count as pinfu?</summary>
-      <p>No. Pinfu requires the <i>entire</i> hand to be fully concealed, not just the pair or the wait. Calling chi still leaves every set as a sequence, so the shape looks right, but any call &#8211; chi included &#8211; breaks the closed status pinfu depends on. It's not that chi specifically is banned; it's that pinfu is really &#8220;all sequences + closed,&#8221; and chi ends &#8220;closed.&#8221;</p>
+      <summary>I called chii to complete one of my sequences &#8211; does my hand still count as pinfu?</summary>
+      <p>No. Pinfu requires the <i>entire</i> hand to be fully concealed, not just the pair or the wait. Calling chii still leaves every set as a sequence, so the shape looks right, but any call &#8211; chii included &#8211; breaks the closed status pinfu depends on. It's not that chii specifically is banned; it's that pinfu is really &#8220;all sequences + closed,&#8221; and chii ends &#8220;closed.&#8221;</p>
     </details>
     <details class="faq-item">
       <summary>If two players can both ron the same discard, do they both win?</summary>
@@ -1028,11 +1144,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
     <details class="faq-item">
       <summary>After calling a tile to complete a sequence, can I discard the tile from the other end of that same run?</summary>
-      <p>No. This is called swap-calling (kuikae), and it's forbidden two ways: you can't claim a tile and immediately discard that exact same tile back, and you can't claim a tile to complete a sequence and then discard the tile from the other end of that same run. For example, calling a 1-circle to meld 1-2-3 circle and then discarding a 4-circle right after isn't allowed &#8211; it's functionally the same swap.</p>
+      <p>No. This is called swap-calling (kuikae), and it's forbidden two ways: you can't claim a tile and immediately discard that exact same tile back, and you can't claim a tile to complete a sequence and then discard the tile from the other end of that same run. For example, calling a 1-dot to meld 1-2-3 dot and then discarding a 4-dot right after isn't allowed &#8211; it's functionally the same swap.</p>
     </details>
     <details class="faq-item">
-      <summary>Can I rob a concealed kong (ankan) the way I can rob an open one?</summary>
-      <p>No. Robbing the kong (chankan) only applies to a kong made by adding a tile to an already-exposed pung &#8211; that's the one moment where the completing tile is out in the open before it's folded into the meld. A concealed kong is placed all at once, straight from your hand, so there's no equivalent moment to rob. Declaring an ankan is always safe from chankan.</p>
+      <summary>Can I rob a concealed kan (ankan) the way I can rob an open one?</summary>
+      <p>No. Robbing the kan (chankan) only applies to a kan made by adding a tile to an already-exposed pon &#8211; that's the one moment where the completing tile is out in the open before it's folded into the meld. A concealed kan is placed all at once, straight from your hand, so there's no equivalent moment to rob. Declaring an ankan is always safe from chankan.</p>
     </details>
     <details class="faq-item">
       <summary>Does this ruleset use red fives (aka dora)?</summary>
@@ -1064,10 +1180,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     },
     {
       "@type": "Question",
-      "name": "I called chi to complete one of my sequences - does my hand still count as pinfu?",
+      "name": "I called chii to complete one of my sequences - does my hand still count as pinfu?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Pinfu requires the entire hand to be fully concealed, not just the pair or the wait. Calling chi still leaves every set as a sequence, so the shape looks right, but any call - chi included - breaks the closed status pinfu depends on. It's not that chi specifically is banned; it's that pinfu is really \"all sequences + closed,\" and chi ends \"closed.\""
+        "text": "No. Pinfu requires the entire hand to be fully concealed, not just the pair or the wait. Calling chii still leaves every set as a sequence, so the shape looks right, but any call - chii included - breaks the closed status pinfu depends on. It's not that chii specifically is banned; it's that pinfu is really \"all sequences + closed,\" and chii ends \"closed.\""
       }
     },
     {
@@ -1083,15 +1199,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "After calling a tile to complete a sequence, can I discard the tile from the other end of that same run?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. This is called swap-calling (kuikae), and it's forbidden two ways: you can't claim a tile and immediately discard that exact same tile back, and you can't claim a tile to complete a sequence and then discard the tile from the other end of that same run. For example, calling a 1-circle to meld 1-2-3 circle and then discarding a 4-circle right after isn't allowed - it's functionally the same swap."
+        "text": "No. This is called swap-calling (kuikae), and it's forbidden two ways: you can't claim a tile and immediately discard that exact same tile back, and you can't claim a tile to complete a sequence and then discard the tile from the other end of that same run. For example, calling a 1-dot to meld 1-2-3 dot and then discarding a 4-dot right after isn't allowed - it's functionally the same swap."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I rob a concealed kong (ankan) the way I can rob an open one?",
+      "name": "Can I rob a concealed kan (ankan) the way I can rob an open one?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Robbing the kong (chankan) only applies to a kong made by adding a tile to an already-exposed pung - that's the one moment where the completing tile is out in the open before it's folded into the meld. A concealed kong is placed all at once, straight from your hand, so there's no equivalent moment to rob. Declaring an ankan is always safe from chankan."
+        "text": "No. Robbing the kan (chankan) only applies to a kan made by adding a tile to an already-exposed pon - that's the one moment where the completing tile is out in the open before it's folded into the meld. A concealed kan is placed all at once, straight from your hand, so there's no equivalent moment to rob. Declaring an ankan is always safe from chankan."
       }
     },
     {
@@ -1123,7 +1239,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <section class="srcband">
-  <p>This is the full chapter version, built from the World Riichi Championship (WRC) 2025 competition rules.</p>
+  <p>This is a guide to Japanese Riichi Mahjong, built from the World Riichi Championship (WRC) 2025 competition rules.</p>
 </section>
 
 <section class="fbband">
@@ -1159,6 +1275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="book.html">Book</a></li>
       <li><a href="tiles.html">Tiles</a></li>
       <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://buymeacoffee.com/mahjongarchive" target="_blank" rel="noopener">Support</a></li>
     </ul>
   </div>
   <p>JAPANESE RIICHI &#183; FULL CHAPTER</p>

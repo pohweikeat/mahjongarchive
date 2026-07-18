@@ -19,10 +19,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     3. .hero ghost kanji + kicker + h1 + sub + chips
     4. The "on" class in the nav dropdown (marks the current variant)
     5. Content inside each numbered section (structure stays identical)
-  Section order (fixed for all nine variants):
-    01 Snapshot - 02 Play now - 03 Tiles - 04 Building a hand
-    05 Setup - 06 The turn & the calls - 07 Scoring
-    08 Fan/yaku catalog - 09 The full game
+  Section order (base template, nine sections):
+    01 Snapshot - 02 The Walkthrough - 03 Tiles - 04 Building a hand
+    05 Setup - 06 Playing a Turn - 07 The Scoring Pattern Catalog
+    08 Settlement - 09 The full game
+  A variant with its own signature mechanic (a wildcard, a bonus-tile
+  family, etc.) gets an extra numbered section for it. This is a
+  per-variant decision, confirmed with Edward before building, not a
+  default. Taiwanese has no such mechanic and uses the plain
+  nine-section template, same as Hong Kong.
+  (Taiwanese, 2026-07-17: ported to the new format. 02 was "Play Now,"
+   06 was "The Turn & the Calls," 07 was "Scoring," 08 was "The Tai
+   Catalog," in that order. Catalog and Settlement swapped, same
+   reasoning as every other port. Taiwanese is structurally unique
+   among every variant ported so far: it has no win gate at all (any
+   structurally complete hand is a legal win; tai is counted after
+   winning, not to qualify it) and uses five sets plus a pair, not
+   four. Building a Hand's win-gate block is a single Shape check
+   here, not the usual Shape+Value pair &#8211; there is no artificial
+   second check bolted on to match the template. Two pre-existing
+   wrong cross-references were also found and fixed while porting
+   (Section 03's Big Three Dragons and Eight Immortals mentions both
+   pointed at "Section 09," which was never correct even under the
+   old numbering &#8211; both patterns live in the catalog). See
+   WEBSITE_DESIGN_SYSTEM.md for the ruling.)
   Components available anywhere:
     .snap (key/value grid) - .rail (numbered quick-start)
     .rows/.r (definition rows) - .codebar (felt formula strip)
@@ -67,6 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* ========================================================== */
   }
   *{box-sizing:border-box; margin:0; padding:0;}
+  html{ scroll-behavior:smooth; }
   body{ background:var(--paper); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
 
   /* ---- NAV (shared with site) ---- */
@@ -155,10 +176,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .rail .label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:13px; letter-spacing:0.06em;
     text-transform:uppercase; margin-bottom:10px; color:var(--ink); }
   .rail ol{ list-style:none; counter-reset:pn; }
-  .rail li{ counter-increment:pn; display:flex; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
+  .rail li{ counter-increment:pn; display:grid; grid-template-columns:26px 150px 1fr; gap:14px; align-items:baseline; padding:9px 0; border-top:1px solid var(--line); font-size:13px; line-height:1.55; color:var(--ink-soft); }
   .rail li b{ color:var(--ink); }
   .rail li::before{ content:counter(pn, decimal-leading-zero); font-family:"Spline Sans Mono", monospace;
-    font-weight:600; font-size:11px; color:var(--vp); min-width:22px; padding-top:2px; }
+    font-weight:600; font-size:11px; color:var(--vp); }
+  @media (max-width:560px){ .rail li{ grid-template-columns:1fr; row-gap:2px; } }
+
+  /* ---- TABLE OF CONTENTS ---- */
+  .toc{ position:static; display:block; justify-content:normal; align-items:normal; background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:14px 20px; margin:28px auto 0; max-width:960px; }
+  .toc-label{ font-family:"Bricolage Grotesque"; font-weight:800; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--ink); margin-bottom:6px; }
+  .toc-grid{ display:grid; grid-template-columns:1fr; gap:0 8px; }
+  @media (min-width:640px){ .toc-grid{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:960px){ .toc-grid{ grid-template-columns:1fr 1fr 1fr; } }
+  .toc-item{ display:flex; align-items:baseline; gap:9px; padding:3px 8px; text-decoration:none;
+    border-radius:6px; transition:background 0.15s; }
+  .toc-item:hover{ background:rgba(29,26,21,0.05); }
+  .toc-num{ font-family:"Spline Sans Mono", monospace; font-size:10.5px; font-weight:600; color:var(--vp); min-width:18px; flex-shrink:0; }
+  .toc-title{ font-size:13px; color:var(--ink); line-height:1.25; }
 
   /* ---- DEFINITION ROWS ---- */
   .rows{ border-top:1px solid var(--line-strong); }
@@ -182,6 +217,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background:linear-gradient(#fff,#f3ecd9); border:1px solid #cbbf9f; box-shadow:0 1px 0 rgba(0,0,0,0.06);
     font-family:"Noto Sans CJK JP","Noto Sans CJK SC","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:16px; line-height:1; color:var(--ink); vertical-align:middle; margin:1px; }
   .tile.red{ color:var(--chun); } .tile.grn{ color:var(--hatsu); } .tile.wht{ color:var(--pin); }
+  .tile.wnd{ color:var(--pin); }
+  .tile.wht .frm{ display:inline-block; width:14px; height:14px; border:2px solid var(--pin); border-radius:2px; box-sizing:border-box; }
   .tile.dot{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--pin); }
   .tile.man{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--chun); }
   .tile.bam{ font-family:"Spline Sans Mono",monospace; font-size:13px; font-weight:700; color:var(--hatsu); }
@@ -285,6 +322,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .nav-links{ display:none; }
     .nav-toggle{ display:block; }
     .band{ padding:56px 20px; }
+    .toc{ margin:20px 18px 0; }
     .snap{ grid-template-columns:112px 1fr; }
     .rows .r{ grid-template-columns:1fr; gap:3px; }
     .cat .y{ grid-template-columns:1fr auto; grid-template-rows:auto auto; align-items:center; }
@@ -402,7 +440,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="hero">
   <div class="ghost">台</div>
-  <div class="kicker">How to Setup and Play</div>
+  <div class="kicker">How to Set Up and Play</div>
   <h1>Taiwanese Mahjong</h1>
   <div class="sub">4 Players &#183; Five Sets and a Pair &#183; Bigger Hands, Faster Wins</div>
   <div class="chips">
@@ -414,8 +452,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<nav class="toc" aria-label="Table of contents">
+  <div class="toc-label">In This Chapter</div>
+  <div class="toc-grid">
+    <a href="#s01" class="toc-item"><span class="toc-num">01</span><span class="toc-title">Snapshot</span></a>
+    <a href="#s02" class="toc-item"><span class="toc-num">02</span><span class="toc-title">The Walkthrough</span></a>
+    <a href="#s03" class="toc-item"><span class="toc-num">03</span><span class="toc-title">Tiles</span></a>
+    <a href="#s04" class="toc-item"><span class="toc-num">04</span><span class="toc-title">Building a Hand</span></a>
+    <a href="#s05" class="toc-item"><span class="toc-num">05</span><span class="toc-title">Setup</span></a>
+    <a href="#s06" class="toc-item"><span class="toc-num">06</span><span class="toc-title">Playing a Turn</span></a>
+    <a href="#s07" class="toc-item"><span class="toc-num">07</span><span class="toc-title">The Scoring Pattern Catalog</span></a>
+    <a href="#s08" class="toc-item"><span class="toc-num">08</span><span class="toc-title">Settlement</span></a>
+    <a href="#s09" class="toc-item"><span class="toc-num">09</span><span class="toc-title">The Full Game</span></a>
+  </div>
+</nav>
+
 <!-- 01 SNAPSHOT -->
-<section class="band on-paper">
+<section id="s01" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">01 &#183; Snapshot</div>
     <h2>The whole game at a glance</h2>
@@ -432,27 +485,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 02 PLAY NOW -->
-<section class="band on-ivory">
+<!-- 02 THE WALKTHROUGH -->
+<section id="s02" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">02 &#183; Play Now</div>
-    <h2>The 60-second on-ramp</h2>
+    <div class="sect-kicker">02 &#183; The Walkthrough</div>
+    <h2>Everything you need for your first hand</h2>
     <div class="rail">
-      <div class="label">&#9654; The minimum to start a legal hand</div>
+      <div class="label">The Goal</div>
+      <div class="codebar" style="text-align:left;">Collect 17 tiles that form five sets of three plus one pair, before anyone else does. There is no minimum score to clear &#8211; any complete hand is a legal win.</div>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px;">Requirements</div>
       <ol>
-        <li>Four players: East, South, West, North. East is the first dealer and plays first.</li>
-        <li>Use the full 144-tile set: three suits 1&#8211;9 (characters, dots, bamboo), four winds, three dragons, and the eight flower/season bonus tiles.</li>
-        <li>Each player builds a wall 18 stacks long, 2 high. The dealer throws two dice to find where the wall is broken.</li>
-        <li>Deal 16 tiles to each player in four-tile batches, four times around; the dealer then takes one more, starting on 17. Reveal any flowers or seasons and draw replacements before play.</li>
-        <li>East &#8594; South &#8594; West &#8594; North: draw, then discard. Claim a discard to chow (only from the player just before you), pung, or kong.</li>
-        <li>Win with five sets + a pair. There is no minimum to win: any complete hand pays, scored as the base plus its tai. On a discard win the discarder pays alone; on a self-draw all three opponents pay.</li>
+        <li><b>Four players.</b> Seats are East, South, West, North; both seating and play run counterclockwise. Draw lots for seats; whoever draws East is the first dealer.</li>
+        <li><b>144 tiles.</b> Three suits 1&#8211;9 (four copies each), four winds and three dragons (four copies each), plus eight flower and season bonus tiles. Full rules for the bonus tiles are in Section 03.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Setup</div>
+      <ol style="counter-reset:pn 2;">
+        <li><b>Deal.</b> The dealer takes 17 tiles; the other three players take 16 each. The wall-building and dealing procedure is in Section 05.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Pre-Game</div>
+      <ol style="counter-reset:pn 3;">
+        <li><b>Set bonus tiles aside.</b> Reveal any flowers or seasons dealt to you and draw replacements immediately, continuing until you hold none. East goes first, then South, West, North.</li>
+      </ol>
+      <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:16px 0 2px; padding-top:12px; border-top:1px solid var(--line);">Gameplay</div>
+      <ol style="counter-reset:pn 4;">
+        <li><b>Take turns: draw one, discard one.</b> East goes first, then South, West, North, counterclockwise. On your turn, draw one tile from the wall, then discard one face-up. Exception: East (with 17 tiles) discards on the first turn.</li>
+        <li><b>Claim discards (optional).</b> Claiming (chow, pung, or kong) skips your draw, not your discard: take the tile, then discard one from your hand. Chow is restricted to your upstream seat only. Full rules in Section 06.</li>
+        <li><b>Win.</b> Your hand must be five sets plus a pair &#8211; that's the only check. There's no minimum score to clear; the tai your hand earns (Section 07) decides how much it pays, not whether you may declare.</li>
       </ol>
     </div>
   </div>
 </section>
 
 <!-- 03 TILES -->
-<section class="band on-paper">
+<section id="s03" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">03 &#183; Tiles</div>
     <h2>What's on the table</h2>
@@ -509,19 +574,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="rows">
-      <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. A triplet of your own seat wind or of the round wind scores; so does any dragon triplet. All three dragon triplets together is a limit-level hand (Section 09).</span></div>
+      <div class="r"><b>Honours &#183; 28</b><span>Four each of the winds 東南西北 and dragons 中發白. A triplet of your own seat wind or of the round wind scores; so does any dragon triplet. All three dragon triplets together is a limit-level hand (Section 07).</span></div>
     </div>
     <div class="tilegrid">
-      <div class="tcell"><span class="tile cjk">東</span><div class="lbl">East &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">南</span><div class="lbl">South &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">西</span><div class="lbl">West &#215;4</div></div>
-      <div class="tcell"><span class="tile cjk">北</span><div class="lbl">North &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">東</span><div class="lbl">East &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">南</span><div class="lbl">South &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">西</span><div class="lbl">West &#215;4</div></div>
+      <div class="tcell"><span class="tile cjk wnd">北</span><div class="lbl">North &#215;4</div></div>
       <div class="tcell"><span class="tile cjk red">中</span><div class="lbl">Red dragon &#215;4</div></div>
       <div class="tcell"><span class="tile cjk grn">發</span><div class="lbl">Green dragon &#215;4</div></div>
-      <div class="tcell"><span class="tile wht">白</span><div class="lbl">White dragon &#215;4</div></div>
+      <div class="tcell"><span class="tile wht"><span class="frm"></span></span><div class="lbl">White dragon &#215;4</div></div>
     </div>
     <div class="rows">
-      <div class="r"><b>Flowers &amp; seasons &#183; 8</b><span>Four flowers (梅蘭竹菊), four seasons (春夏秋冬), each numbered 1&#8211;4 and tied to a seat wind. Take no part in building sets: set aside on draw, replaced immediately. A flower or season matching your seat wind (正花) scores 1 tai; a complete set of four is a flower kong (花槓, 2 tai); holding all eight at once is its own win (Section 09).</span></div>
+      <div class="r"><b>Flowers &amp; seasons &#183; 8</b><span>Four flowers (梅蘭竹菊), four seasons (春夏秋冬), each numbered 1&#8211;4 and tied to a seat wind. Take no part in building sets: set aside on draw, replaced immediately. A flower or season matching your seat wind (正花) scores 1 tai; a complete set of four is a flower kong (花槓, 2 tai); holding all eight at once is its own win (Section 07).</span></div>
     </div>
     <div class="tilegrid">
       <div class="tcell"><span class="tile cjk" style="color:var(--gold);">梅</span><div class="lbl">Plum (1, East)</div></div>
@@ -538,18 +603,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- 04 BUILDING A HAND -->
-<section class="band on-ivory">
+<section id="s04" class="band on-ivory">
   <div class="band-inner">
     <div class="sect-kicker">04 &#183; Building a Hand</div>
-    <h2>Sets, the pair, and the extra tile</h2>
+    <h2>What a winning hand looks like</h2>
+    <p><b>The goal.</b> A winning hand is 17 tiles: five sets, plus one pair &#8211; one set more than the four-set variants. Between turns you hold 16; the 17th is the tile that completes your hand, whether you draw it yourself or claim it from a discard.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The sets &#183; you need five, any mix</div>
     <div class="rows">
-      <div class="r"><b>Sequence (chow)</b><span>Three consecutive tiles, same suit. Honours never form sequences. Claimable from a discard only by the next player to act, and only from the seat just before them in turn order &#8211; your upstream seat. You may always form a chow from your own draws.</span></div>
+      <div class="r"><b>Sequence (chow)</b><span>Three consecutive tiles, same suit. Honours never form sequences. Claimable from a discard only by the next player to act, and only from the seat just before them &#8211; your upstream seat. You may always form one from your own draws.</span></div>
       <div class="r"><b>Triplet (pung)</b><span>Three identical tiles, any suit or honour. Any player may claim a discard to complete one.</span></div>
-      <div class="r"><b>Quad (kong)</b><span>Four identical tiles: concealed, or a fourth tile added to a pung you already exposed. Draw one replacement from the tail of the wall, then discard.</span></div>
-      <div class="r"><b>Pair</b><span>Two identical tiles, the hand's single non-set component.</span></div>
-      <div class="r"><b>Concealed vs. exposed</b><span>A set is exposed the moment you claim a discard for it; until then your hand is concealed. Winning with no chow, pung, or exposed kong at all is fully concealed and scores extra; self-drawing on top of that scores again.</span></div>
+      <div class="r"><b>Quad (kong)</b><span>Four identical tiles: concealed, or a fourth tile added to a pung you already exposed. Draw one replacement tile, then discard; full rules for where replacements come from are in Section 05.</span></div>
     </div>
-    <p style="margin-top:14px;"><b>Complete hand:</b> five sets + one pair, 16 tiles (17 with the winning tile) &#8211; one set more than the four-set variants. Holding all eight flowers and seasons at once is its own separate win, bypassing this structure entirely.</p>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Any combination of these counts. Your hand does not need one of each.</p>
+    <div style="font-family:'Spline Sans Mono', monospace; font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--vp); margin:18px 0 2px;">The pair &#183; exactly one</div>
+    <div class="rows">
+      <div class="r"><b>Pair</b><span>Two identical tiles, the hand's only non-set piece.</span></div>
+    </div>
+    <p style="margin-top:8px; font-size:13px; line-height:1.55; color:var(--ink-soft);">Holding all eight flowers and seasons at once is its own separate win, bypassing this five-sets-plus-pair structure entirely &#8211; defined fully as a scoring pattern in Section 07.</p>
     <div class="note example">
       <span class="ex-label">Example &#183; a legal winning hand</span>
       <div class="ex-hand" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
@@ -566,20 +636,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="tile cjk red">中</span><span class="tile cjk red">中</span><span class="tile cjk red">中</span>
         </span>
         <span class="grp" style="display:inline-flex; gap:1px;">
-          <span class="tile cjk">東</span><span class="tile cjk">東</span><span class="tile cjk">東</span>
+          <span class="tile cjk wnd">東</span><span class="tile cjk wnd">東</span><span class="tile cjk wnd">東</span>
         </span>
         <span class="grp" style="display:inline-flex; gap:1px;">
           <span class="tile cjk grn">發</span><span class="tile cjk grn">發</span>
         </span>
       </div>
-      <div class="ex-note">Five sets and a pair &#8211; 17 tiles: three runs of dots, a Red Dragon triplet, an East triplet, and a Green Dragon pair. Taiwanese sets no minimum, so this hand is a legal win the instant it's complete; the tai it scores (Section 09) only decide how much it pays.</div>
+      <div class="ex-note">Three runs of dots, a Red Dragon triplet, an East triplet, and a Green Dragon pair: one legal mix among many. Counting the tai:</div>
+      <div class="rows" style="border-top:none; margin-top:8px;">
+        <div class="r"><b>Dragon Triplet</b><span>1 tai &#8211; the Red Dragon triplet, always worth this regardless of seat.</span></div>
+        <div class="r" style="border-bottom:none;"><b>Seat or round wind?</b><span>The East triplet adds 1 more tai if East is your seat wind, another 1 if East is the round wind &#8211; 2 tai if it's both. Depends on where you're sitting, not fixed by the hand alone.</span></div>
+      </div>
     </div>
-    <div class="note red"><b>Win gate: none</b> A structurally complete hand is always a legal win, however little it scores beyond the base. This is the opposite of Hong Kong's 3-faan gate or Riichi's one-yaku rule: you count the hand after winning, not to qualify the win.</div>
+    <div class="note red"><b>No win gate</b> A structurally complete hand is always a legal win, however little it scores beyond the base. This is the opposite of Hong Kong's 3-faan gate or Riichi's one-yaku rule: you count the hand after winning, not to qualify the win.</div>
+    <p style="margin-top:14px; font-family:'Bricolage Grotesque'; font-weight:800; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink);">To win, your hand needs just one check</p>
+    <div class="rows">
+      <div class="r"><b>Shape</b><span>Five sets + one pair, 17 tiles.</span></div>
+    </div>
   </div>
 </section>
 
 <!-- 05 SETUP -->
-<section class="band on-paper">
+<section id="s05" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">05 &#183; Setup</div>
     <h2>Seats, wall, and the deal</h2>
@@ -819,10 +897,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 06 TURN & CALLS -->
-<section class="band on-ivory">
+<!-- 06 PLAYING A TURN -->
+<section id="s06" class="band on-ivory">
   <div class="band-inner">
-    <div class="sect-kicker">06 &#183; The Turn &amp; the Calls</div>
+    <div class="sect-kicker">06 &#183; Playing a Turn</div>
     <h2>Draw, act, discard, react</h2>
     <h3 style="margin-top:0;">Your turn</h3>
     <div class="rows">
@@ -832,7 +910,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="r"><b>3 &#183; Discard</b><span>One tile face-up into the centre. Your turn ends; the other players may now react.</span></div>
     </div>
     <h3>Declaring ready</h3>
-    <p>A concealed hand one tile from completion may declare itself ready, locking the hand: you may not change your tiles afterward without forfeiting the win. The dealer declaring ready before the first discard is heavenly ready (8 tai); a non-dealer declaring on an uninterrupted first turn is earthly ready (4 tai).</p>
+    <div class="rows">
+      <div class="r"><b>Requirements</b><span>Concealed and one tile from a complete hand.</span></div>
+      <div class="r"><b>Declare</b><span>Lock your hand as-is. You may not change your tiles afterward without forfeiting the win.</span></div>
+      <div class="r"><b>Named cases</b><span>The dealer declaring before the first discard is heavenly ready (8 tai); a non-dealer declaring on an uninterrupted first turn is earthly ready (4 tai).</span></div>
+    </div>
     <h3>Reactions to a discard</h3>
     <div class="rows">
       <div class="r"><b>Pung</b><span>Any player holding a matching pair claims the discard for a triplet, then discards.</span></div>
@@ -854,38 +936,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- 07 SCORING -->
-<section class="band on-paper">
+<!-- 07 SCORING PATTERN CATALOG -->
+<section id="s07" class="band on-paper">
   <div class="band-inner">
-    <div class="sect-kicker">07 &#183; Scoring</div>
-    <h2>Base plus tai, the payments they set</h2>
-    <p>Direct payout: no starting point pool, no running bank. Every win pays in two parts: a flat <b>base</b> (&#24213;), the same on every hand, plus a bonus for the hand's quality, measured in <b>tai</b> (&#21488;). Add them together and you have the payment &#8211; that's the whole system. Like a taxi fare: the base is the flag-fall everyone pays just for winning, and each tai adds a fixed amount on top, however far the "ride" goes.</p>
-    <div class="codebar">payment = <b>base + (tai value &#215; tai count)</b> &nbsp;&#183;&nbsp; this book uses base <b>1,000</b>, tai value <b>200</b> (tournament figures)</div>
-    <div class="note gold"><b>One word, two meanings &#8211; don't get tripped up</b> The word <i>tai</i> is used for two different things: the name of the unit ("this hand is worth 3 tai") and shorthand for the cash value of one tai ("our tai is 200"). When you score, you count how many tai the hand earns, then multiply that count by what one tai is worth. Two separate numbers, same word.</div>
-    <p class="muted">Your table only has to agree the base and tai value once, before play starts &#8211; any round numbers work.</p>
-    <h3>Settlement</h3>
-    <div class="rows">
-      <div class="r"><b>Discard win</b><span>The player who discarded the winning tile settles the whole payment alone. The other two settle nothing.</span></div>
-      <div class="r"><b>Self-draw</b><span>All three opponents each settle the full payment.</span></div>
-      <div class="r"><b>Dealer line</b><span>The dealer adds +1 tai to the hand whether the dealer wins or settles.</span></div>
+    <div class="sect-kicker">07 &#183; The Scoring Pattern Catalog</div>
+    <h2>Every scoring pattern in standard play</h2>
+    <p>This catalog is your hand's <b>Value</b>, itemized. Every pattern below adds tai to your payout, but none of them are required to win &#8211; Building a Hand's Shape check is the only thing that decides whether your hand is legal. Keep this section open while you total up what your hand earns.</p>
+    <div class="rows" style="margin-bottom:16px;">
+      <div class="r"><b>Concealed</b><span>No set claimed from a discard anywhere in your hand. Winning fully concealed scores its own tai on top (Fully concealed, below), and self-drawing on top of that scores again (Concealed self-draw).</span></div>
+      <div class="r"><b>Exposed</b><span>A set becomes exposed the moment you claim a discard for it.</span></div>
     </div>
-    <div class="codebar">3 tai, discard win: 1,000 + 200&#215;3 = <b>1,600</b> &#183; the discarder alone pays 1,600</div>
-    <div class="codebar">6 tai, dealer self-draw: 1,000 + 200&#215;6 = <b>2,200</b> &#183; each of the three opponents pays 2,200, winner collects 6,600</div>
-    <div class="codebar">Big Four Winds (16 tai), non-dealer self-draw: 1,000 + 200&#215;16 = <b>4,200</b> &#183; each of the three opponents pays 4,200, winner collects 12,600</div>
-    <h3>Dealer bonus &amp; repeat</h3>
-    <div class="rows">
-      <div class="r"><b>Scoring</b><span>The dealer line is +1 tai on every hand involving the dealer, win or lose.</span></div>
-      <div class="r"><b>Seat</b><span>The community-default rule keeps the dealer on the seat after a win or a dead draw; the deal passes only when a non-dealer wins. Each consecutive repeat adds its own +1 tai, accumulating. Some tables instead rotate the deal after every hand regardless of who won &#8211; agree which before you start.</span></div>
-    </div>
-    <div class="note green"><b>Common escalation &#8211; 連N拉N</b> Many tables make a repeating dealer more dangerous each time by adding both a 連 line and a matching 拉 (拉莊) line, so the Nth straight deal is worth 2N extra tai. Treat the doubling as a widespread option to agree on, not a default.</div>
-  </div>
-</section>
-
-<!-- 08 FAN CATALOG -->
-<section class="band on-ivory">
-  <div class="band-inner">
-    <div class="sect-kicker">08 &#183; The Tai Catalog</div>
-    <h2>Every scoring pattern, complete</h2>
     <div class="legend">Tai stack: identify every pattern the hand satisfies and add them up. When a hand can be read more than one way, read it the way that scores highest.</div>
     <h3 style="margin-top:0;">Seat &amp; Scoring Modifiers</h3>
     <div class="cat">
@@ -954,18 +1014,56 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+
+<!-- 08 SETTLEMENT -->
+<section id="s08" class="band on-ivory">
+  <div class="band-inner">
+    <div class="sect-kicker">08 &#183; Settlement</div>
+    <h2>Base plus tai, the payments they set</h2>
+    <p>Direct payout: no starting point pool, no running bank. Every win pays in two parts: a flat <b>base</b> (&#24213;), the same on every hand, plus a bonus for the hand's quality, measured in <b>tai</b> (&#21488;). Add them together and you have the payment &#8211; that's the whole system. Like a taxi fare: the base is the flag-fall everyone pays just for winning, and each tai adds a fixed amount on top, however far the "ride" goes.</p>
+    <div class="codebar">payment = <b>base + (tai value &#215; tai count)</b> &nbsp;&#183;&nbsp; this book uses base <b>1,000</b>, tai value <b>200</b> (tournament figures)</div>
+    <div class="note gold"><b>One word, two meanings &#8211; don't get tripped up</b> The word <i>tai</i> is used for two different things: the name of the unit ("this hand is worth 3 tai") and shorthand for the cash value of one tai ("our tai is 200"). When you score, you count how many tai the hand earns, then multiply that count by what one tai is worth. Two separate numbers, same word.</div>
+    <p class="muted">Your table only has to agree the base and tai value once, before play starts &#8211; any round numbers work.</p>
+    <h3>Settlement</h3>
+    <div class="rows">
+      <div class="r"><b>Discard win</b><span>The player who discarded the winning tile settles the whole payment alone. The other two settle nothing.</span></div>
+      <div class="r"><b>Self-draw</b><span>All three opponents each settle the full payment.</span></div>
+      <div class="r"><b>Dealer line</b><span>The dealer adds +1 tai to the hand whether the dealer wins or settles.</span></div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; 3 tai, discard win</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Payment</b><span>1,000 + 200 &#215; 3 = 1,600</span></div>
+        <div class="r" style="border-bottom:none;"><b>Discarder alone pays</b><span><b>1,600</b></span></div>
+      </div>
+    </div>
+    <div class="note example">
+      <span class="ex-label">Worked example &#183; 6 tai, dealer self-draw</span>
+      <div class="rows" style="border-top:none;">
+        <div class="r"><b>Payment</b><span>1,000 + 200 &#215; 6 = 2,200</span></div>
+        <div class="r" style="border-bottom:none;"><b>Winner collects</b><span>2,200 &#215; 3 = <b>6,600</b></span></div>
+      </div>
+    </div>
+    <h3>Dealer bonus &amp; repeat</h3>
+    <div class="rows">
+      <div class="r"><b>Seat</b><span>Each consecutive repeat the dealer holds the seat adds its own +1 tai, on top of the dealer's usual +1, accumulating with every hand. Which retention rule decides how long that streak runs is set in Section 05.</span></div>
+    </div>
+    <div class="note green"><b>Common escalation &#8211; 連N拉N</b> Many tables make a repeating dealer more dangerous each time by adding both a 連 line and a matching 拉 (拉莊) line, so the Nth straight deal is worth 2N extra tai. Treat the doubling as a widespread option to agree on, not a default.</div>
+  </div>
+</section>
+
 <!-- 09 THE FULL GAME -->
-<section class="band on-paper">
+<section id="s09" class="band on-paper">
   <div class="band-inner">
     <div class="sect-kicker">09 &#183; The Full Game</div>
     <h2>Rounds, ranking, and the finish</h2>
     <div class="rows">
-      <div class="r"><b>Dealer rotation</b><span>The community default keeps the dealer on the seat after a win or a dead draw; the deal passes counterclockwise only when a non-dealer wins. Each consecutive repeat adds its own tai (Section 07). Some tables instead rotate the deal after every hand regardless of who won &#8211; agree which before you start.</span></div>
+      <div class="r"><b>Dealer rotation</b><span>When the deal passes to a new dealer, South becomes the next East and every seat wind shifts one position counterclockwise &#8211; East &#8594; South &#8594; West &#8594; North &#8594; back to East. Which retention rule decides when the deal passes is set in Section 05; the community default keeps East on a win or dead draw, passing only when a non-dealer wins.</span></div>
       <div class="r"><b>Round structure</b><span>A full game is one round-set: the prevailing wind advances East &#8594; South &#8594; West &#8594; North, and within each wind the deal passes around all four seats. That's the source of the 16-hand minimum: four seats &#215; four winds. Under dealer retention a round-set usually runs longer than 16 hands, since a repeated deal delays the wind from advancing.</span></div>
     </div>
     <div class="note gold"><b>When does the round wind advance?</b> The prevailing wind moves on only once the deal has completed its full pass through all four seats &#8211; that is, when the original first dealer would come back around to East. Under the rotate-every-hand variant that's exactly every four hands; under the standard dealer-retention rule it can take longer.</div>
     <div class="rows">
-      <div class="r"><b>Exhaustive draw</b><span>If the live wall runs down with no winner, the hand is a dead draw: no winner, no payment. There is no tenpai/noten reveal-and-payment step. By the standard rule the dealer keeps the seat.</span></div>
+      <div class="r"><b>Exhaustive draw</b><span>If the live wall runs down with no winner, the hand is a dead draw: no winner, no payment, no other reveal step. By the standard rule the dealer keeps the seat.</span></div>
       <div class="r"><b>Penalties</b><span>False win: an invalid declaration; the offender compensates all three opponents. Dead hand: wrong tile count or an illegal exposure; that player cannot win for the rest of the hand, but play continues for the others. Missed win: passing a winning tile temporarily locks you out of winning on its copies. Ready broken: changing a hand after declaring ready forfeits it.</span></div>
       <div class="r"><b>Aborts</b><span>None beyond the exhaustive draw: no nine-terminals abort, no four-winds abort. A hand only ends without a winner when the wall runs out.</span></div>
       <div class="r"><b>Session end</b><span>The game ends when the last hand of the North wind resolves, completing one round-set. Casual groups often agree to play several round-sets, or stop on a time limit; tournaments typically play two to three round-sets per match.</span></div>
@@ -1011,7 +1109,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
     <details class="faq-item">
       <summary>What happens if the hand ends in a draw?</summary>
-      <p>No tenpai/noten reveal-and-payment step &#8211; nobody pays for being unready. The dealer keeps the seat on a dead draw under the standard rule (same as after a win), and a fresh hand begins.</p>
+      <p>No other reveal or settlement step &#8211; nobody pays for being unready. The dealer keeps the seat on a dead draw under the standard rule (same as after a win), and a fresh hand begins.</p>
     </details>
     <details class="faq-item">
       <summary>Which direction does dealing go &#8211; same as seating and play?</summary>
@@ -1098,7 +1196,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "What happens if the hand ends in a draw?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No tenpai/noten reveal-and-payment step - nobody pays for being unready. The dealer keeps the seat on a dead draw under the standard rule (same as after a win), and a fresh hand begins."
+        "text": "No other reveal or settlement step - nobody pays for being unready. The dealer keeps the seat on a dead draw under the standard rule (same as after a win), and a fresh hand begins."
       }
     },
     {
@@ -1138,7 +1236,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <section class="srcband">
-  <p>This is the full chapter version, built from <i>How_to_Setup_Taiwanese_Mahjong.pdf</i> for setup.</p>
+  <p>This is a guide to Taiwanese Mahjong, built from <i>How_to_Setup_Taiwanese_Mahjong.pdf</i> for setup.</p>
 </section>
 
 <section class="fbband">
@@ -1174,6 +1272,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="book.html">Book</a></li>
       <li><a href="tiles.html">Tiles</a></li>
       <li><a href="https://instagram.com/mahjongarchive" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://buymeacoffee.com/mahjongarchive" target="_blank" rel="noopener">Support</a></li>
     </ul>
   </div>
   <p>TAIWANESE &#183; FULL CHAPTER</p>
