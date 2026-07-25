@@ -892,7 +892,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <h3>Sequence Based</h3>
     <div class="cat">
-      <div class="y"><span class="nm">All Runs<span class="jp">Phình</span></span><span class="ds">Four runs and a pair, any pair.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">All Runs<span class="jp">Phình</span></span><span class="ds">Four runs and a pair. The pair cannot be your seat wind, the round wind, or any dragon.</span><span class="pill f1">1</span></div>
     </div>
     <h3>Triplet Based</h3>
     <div class="cat">
@@ -913,7 +913,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <h3>Special Hands</h3>
     <div class="cat">
-      <div class="y"><span class="nm">Seven Pairs<span class="jp">Pe Pe</span></span><span class="ds">Seven pairs instead of four groups and a pair.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Seven Pairs<span class="jp">Pe Pe</span></span><span class="ds">Seven pairs instead of four groups and a pair.</span><span class="pill max">1 mủn</span></div>
       <div class="y"><span class="nm">Thirteen Orphans<span class="jp">Thập Tam Thái Bảo</span></span><span class="ds">One of each 1, 9, wind, and dragon, plus a duplicate of any. +1 mủn no jokers; +1 mủn if Single Wait and Fully Closed.</span><span class="pill max">13</span></div>
       <div class="y"><span class="nm">Nine Gates<span class="jp">Cửu Tử Liên Hoàn</span></span><span class="ds">One suit in the pattern 111 2345678 999, no open groups. +1 mủn no jokers; +1 mủn if Single Wait and Fully Closed.</span><span class="pill max">3 mủn</span></div>
       <div class="y"><span class="nm">Throwing Flowers/Jokers<span class="jp">Không Hoa Không Lá</span></span><span class="ds">Win on a number tile after safely discarding three flowers/jokers with none dealt to you &#8211; no standard shape required. +1 mủn for the fifth such discard and each after.</span><span class="pill max">1 mủn</span></div>
@@ -925,7 +925,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h3>Win Manner &amp; Timing</h3>
     <div class="cat">
       <div class="y"><span class="nm">Mosquito Hand<span class="jp">Muỗi</span></span><span class="ds">Four groups plus a pair with no phán from any source. A valid win, paying exactly 1 from each opponent.</span><span class="pill f1">0</span></div>
-      <div class="y"><span class="nm">Single Wait<span class="jp">Xuyên</span></span><span class="ds">The winning tile completes the hand's only wait. No other natural tile could complete it; the winning tile itself may be a joker.</span><span class="pill f1">1</span></div>
+      <div class="y"><span class="nm">Single Wait<span class="jp">Xuyên</span></span><span class="ds">The winning tile completes the hand's only wait and must be self-drawn. No other natural tile could complete it; the winning tile itself may be a joker.</span><span class="pill f1">1</span></div>
       <div class="y"><span class="nm">Fully Closed Hand<span class="jp">Bất Cầu Nhần</span></span><span class="ds">No open groups, won by self-draw. Closed quads are allowed.</span><span class="pill f1">1</span></div>
       <div class="y"><span class="nm">All Called<span class="jp">Toàn Cầu Nhần</span></span><span class="ds">All four groups completed by calling, no closed groups, won by deal-in. +1 phán with no jokers.</span><span class="pill f3">3</span></div>
       <div class="y"><span class="nm">No-Jokers Mosquito<span class="jp">Muỗi Không Khung</span></span><span class="ds">A would-be 0-phán hand completed without any jokers at all.</span><span class="pill max">1 mủn</span></div>
@@ -988,7 +988,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="r"><b>Mosquito Hand</b><span>Always 1 point from each opponent, regardless of how it was won.</span></div>
     </div>
     <div class="note example">
-      <span class="ex-label">Worked example &#183; 3 ph&#225;n (All Runs + Single Wait + seat flower), deal-in</span>
+      <span class="ex-label">Worked example &#183; 3 ph&#225;n (All Runs + Win on Last Tile + seat flower), deal-in</span>
       <div class="rows" style="border-top:none;">
         <div class="r"><b>Base</b><span>3 ph&#225;n &#8594; 4</span></div>
         <div class="r"><b>Discarder settles</b><span>doubled = 8</span></div>
@@ -1043,11 +1043,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="faq-list">
     <details class="faq-item">
       <summary>Can my pair be a dragon or wind tile in an All Runs (Phình) hand?</summary>
-      <p>Yes &#8211; Vietnamese's All Runs pattern is the most permissive version of this rule across all nine variants. It's just four runs and a pair, any pair, with no restriction on the pair tile at all.</p>
+      <p>Not freely. The pair cannot be your seat wind, the round wind, or any dragon. A wind that is neither your seat wind nor the round wind is fine, and so is any number tile.</p>
     </details>
     <details class="faq-item">
       <summary>Does the wait type or win method matter for All Runs?</summary>
-      <p>No &#8211; there's no required wait shape, and it scores the same whether you win by self-draw or by someone's discard.</p>
+      <p>Not for All Runs itself. It has no required wait shape and scores the same on a self-draw or on someone's discard. But if you want to stack Single Wait (Xuyên) on top of it, that pattern does require a self-draw, so the combined hand does.</p>
     </details>
     <details class="faq-item">
       <summary>If two players could both declare a win on the same discard, do they both win?</summary>
@@ -1110,7 +1110,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "Can my pair be a dragon or wind tile in an All Runs (Phình) hand?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes - Vietnamese's All Runs pattern is the most permissive version of this rule across all nine variants. It's just four runs and a pair, any pair, with no restriction on the pair tile at all."
+        "text": "Not freely. The pair cannot be your seat wind, the round wind, or any dragon. A wind that is neither your seat wind nor the round wind is fine, and so is any number tile."
       }
     },
     {
@@ -1118,7 +1118,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       "name": "Does the wait type or win method matter for All Runs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No - there's no required wait shape, and it scores the same whether you win by self-draw or by someone's discard."
+        "text": "Not for All Runs itself. It has no required wait shape and scores the same on a self-draw or on someone's discard. But if you want to stack Single Wait (Xuyên) on top of it, that pattern does require a self-draw, so the combined hand does."
       }
     },
     {
